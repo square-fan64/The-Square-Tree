@@ -156,7 +156,7 @@ addLayer("a", {
 		"achievements",
 	],
 })
-addLayer("⯀", { // Replace "m" with your layer ID
+addLayer("sq", { // Replace "m" with your layer ID
     name: "Square, Celestial of Squares",
     symbol: "⯀",
     position: 1,
@@ -184,12 +184,12 @@ addLayer("⯀", { // Replace "m" with your layer ID
     type: "none", // <-- Disables the prestige reset button completely
     row: 1,
     branches: ["s"], // Optional: connects to a previous layer
-    layerShown() { return hasUpgrade("p", 13) || player.⯀.unlocked }, // Unlock condition
+    layerShown() { return hasUpgrade("p", 13) || player.sq.unlocked }, // Unlock condition
     
     // Generate points passively every second
     update(diff) {
-        if (player.⯀.unlocked) {
-            player.⯀.points = player.⯀.points.add(new Decimal(1).times(diff))
+        if (player.sq.unlocked) {
+            player.sq.points = player.sq.points.add(new Decimal(1).times(diff))
         }
     },
 
