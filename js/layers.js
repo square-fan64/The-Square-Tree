@@ -66,20 +66,21 @@ addLayer("s", {
     },
 },
 })
+// 1. Change "s" to "p" on your Prestige layer (around line 83)
 addLayer("p", {
-    name: "prestige",
-    symbol: "P",
-    position: 0,
+    name: "prestige", // optional, only used in a few places, If absent it just uses the layer id.
+    symbol: "P", // This appears on the layer's node. Default is the id with the first letter capitalized
+    position: 0, // Horizontal position within a row. By default it uses the layer id and sorts in alphabetical order
     startData() { return {
         unlocked: false,
         points: new Decimal(0),
     }},
-    color: "#31AEB0",
-    requires: new Decimal(100), // Cost in squares to unlock/reset
-    resource: "prestige points",
-    baseResource: "squares",
-    baseAmount() { return player.s.points },
-    type: "normal",
+    color: "#4BDC13",
+    requires: new Decimal(10), // Can be a function that takes requirement increases into account
+    resource: "prestige points", // Name of prestige currency
+    baseResource: "squares", // Name of resource prestige is based on
+    baseAmount() { return player.s.points }, // Get the current amount of baseResource
+    type: "normal", // normal: cost to gain currency depends on amount gained. static: cost depends on how much you already have
     exponent: 0.5,
     gainMult() {
         let mult = new Decimal(1)
@@ -91,20 +92,20 @@ addLayer("p", {
     row: 1, // Places it in the second row (below squares)
     branches: ["s"], // Draws a connecting line to the square layer
     hotkeys: [
-        {key: "p", description: "P: Reset for prestige points", onPress(){ if (canReset(this.layer)) doReset(this.layer) }},
+        { key: "p", description: "P: Reset for prestige points", onPress() { if (canReset(this.layer)) doReset(this.layer) } },
     ],
-    layerShown(){ return hasUpgrade("s", 15) || player.p.unlocked },
+    layerShown() { return hasUpgrade("s", 15) || player.p.unlocked },
     upgrades: {
         11: {
             title: "Prestige Boost",
             description: "Double your point gain.",
             cost: new Decimal(1),
         },
-		        12: {
+        12: {
             title: "Dejá Vú",
             description: "Prestige Points also boost points!",
             cost: new Decimal(2), // Must be capital 'D'
-			tooltip: "Formula: (x+1)^0.5",
+            tooltip: "Formula: (x+1)^0.5",
             effect() {
                 return player.p.points.add(1).pow(0.5)
             },
@@ -115,9 +116,10 @@ addLayer("p", {
             description: "Unlock the Celestial named Square and its layer.",
             cost: new Decimal(4),
             onPurchase() {
-            player.sq.unlocked = true
-          },
-       },
+                player.sq.unlocked = true
+            },
+        },
+    }
 })
 // --------------NON-RESSETABLE------------------------------------------------
 addLayer("a", {
@@ -159,37 +161,33 @@ addLayer("a", {
 		"achievements",
 	],
 })
-addLayer("sq", { // Keep "sq" (or use "c") so it doesn't overwrite layer "s"!
+addLayer("sq", {
     name: "Square, Celestial of Squares",
     symbol: "⯀",
     position: 1,
     startData() { return {
-        unlocked: false, // Set to true if unlocked from the start
+        unlocked: false,
         points: new Decimal(0),
     }},
     infoboxes: {
         guide: {
-            title: "Square, Celestial of Squares (credit to icecreamdude for the celestial feature concept)",
+            title: "How this layer works",
             body() { return "Here is how this layer works!" },
         },
     },
-
     tabFormat: [
-        "main-display",      // Shows "You have X ???" at the top
-        "blank",             // Adds a small vertical gap
-        ["infobox", "guide"], // <-- Your expandable guide box
+        "main-display",
         "blank",
-        "upgrades",          // Shows your upgrades below the guide
+        ["infobox", "guide"],
+        "blank",
+        "upgrades",
     ],
-
     color: "#00FFFF",
     resource: "square power",
-    type: "none", // <-- Disables the prestige reset button completely
+    type: "none",
     row: 1,
-    branches: ["s"], // Optional: connects to a previous layer
-    layerShown() { return hasUpgrade("p", 13) || (player.sq && player.sq.unlocked) }, // Safe unlock condition
-
-    // Generate points passively every second
+    branches: ["p"], // Fixed: connects to Prestige ("p") instead of "s"
+    layerShown() { return hasUpgrade("p", 13) || (player.sq && player.sq.unlocked) },
     update(diff) {
         if (!player.sq.unlocked && hasUpgrade("p", 13)) {
             player.sq.unlocked = true
@@ -201,7 +199,8 @@ addLayer("sq", { // Keep "sq" (or use "c") so it doesn't overwrite layer "s"!
     upgrades: {
         // Add upgrades, buyables, or milestones here
     },
-	doReset(resettingLayer) {
-    // Keep sq unlocked and prevent accidental resets if needed
-},
+    doReset(resettingLayer) {
+        if (layers[resettingLayer].row <= this.row) return;
+        layerDataReset("sq", ["unlocked"])
+    },
 })
