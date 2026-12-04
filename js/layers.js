@@ -183,7 +183,7 @@ addLayer("sq", { // Replace "m" with your layer ID
     ],
 
     color: "#00FFFF",
-    resource: "???",
+    resource: "square power",
     type: "none", // <-- Disables the prestige reset button completely
     row: 1,
     branches: ["s"], // Optional: connects to a previous layer
