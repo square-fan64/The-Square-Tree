@@ -55,7 +55,7 @@ addLayer("s", {
             },
             effectDisplay() { return format(upgradeEffect(this.layer, this.id)) + "x" },
         },
-		13: {
+		15: {
              title: "Self-Replication",
              description: "Points boost their own generation.",
              cost: new Decimal(5),
