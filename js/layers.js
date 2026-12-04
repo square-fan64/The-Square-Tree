@@ -57,7 +57,7 @@ addLayer("s", {
         },
 		15: {
              title: "Square of Replication",
-             description: "Points boost their own generation.",
+             description: "Points boost their own generation. Also unlock Prestige",
              cost: new Decimal(25),
              effect() {
                  return player.points.add(1).pow(0.1)
@@ -65,6 +65,42 @@ addLayer("s", {
     effectDisplay() { return format(upgradeEffect(this.layer, this.id)) + "x" },
     },
 },
+})
+addLayer("p", {
+    name: "prestige",
+    symbol: "P",
+    position: 0,
+    startData() { return {
+        unlocked: false,
+        points: new Decimal(0),
+    }},
+    color: "#31AEB0",
+    requires: new Decimal(100), // Cost in squares to unlock/reset
+    resource: "prestige points",
+    baseResource: "squares",
+    baseAmount() { return player.s.points },
+    type: "normal",
+    exponent: 0.5,
+    gainMult() {
+        let mult = new Decimal(1)
+        return mult
+    },
+    gainExp() {
+        return new Decimal(1)
+    },
+    row: 1, // Places it in the second row (below squares)
+    branches: ["s"], // Draws a connecting line to the square layer
+    hotkeys: [
+        {key: "p", description: "P: Reset for prestige points", onPress(){ if (canReset(this.layer)) doReset(this.layer) }},
+    ],
+    layerShown(){ return hasUpgrade("s", 15) || player.p.unlocked },
+    upgrades: {
+        11: {
+            title: "Prestige Boost",
+            description: "Double your point gain.",
+            cost: new Decimal(1),
+        },
+    },
 })
 // ---------------------------------------------------------------
 addLayer("a", {
