@@ -104,7 +104,7 @@ addLayer("p", {
             title: "Dejá Vú",
             description: "Prestige Points also boost points!",
             cost: new Decimal(2), // Must be capital 'D'
-			tooltip: "Formula: 1+(x^0.5)",
+			tooltip: "Formula: (x+1)^0.5",
             effect() {
                 return player.p.points.add(1).pow(0.5)
             },
@@ -201,4 +201,7 @@ addLayer("sq", { // Keep "sq" (or use "c") so it doesn't overwrite layer "s"!
     upgrades: {
         // Add upgrades, buyables, or milestones here
     },
+	doReset(resettingLayer) {
+    // Keep sq unlocked and prevent accidental resets if needed
+},
 })
