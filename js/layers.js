@@ -104,7 +104,7 @@ addLayer("p", {
 			title: "Dejá Vú",
 			description: "Prestige Points also boost points!",
 			cost: new decimal(2),
-			effectDisplay() { return format(upgradeEffect(this.layer, this.id)) + "x" },
+			effectDisplay() { return player.s.points.add(1).pow(0.5) },
         },
 })
 // ---------------------------------------------------------------
