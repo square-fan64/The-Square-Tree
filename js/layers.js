@@ -93,10 +93,10 @@ addLayer("a", {
             onComplete() { player.a.points = player.a.points.add(1) },
         },
     },
-    tabFormat: [
-        "blank",
-        ["display-text", function() { return "Achievements: " + player.a.achievements.length + "/" + (Object.keys(tmp.a.achievements).length - 2) }]
-        "blank", "blank",
-        "achievements",
-    ],
+	tabFormat: [
+		"blank",
+		["display-text", function() { return "Achievements: " + player.a.achievements.length + "/" + (Object.keys(tmp.a.achievements).length - 2) }],
+		"blank", "blank",
+		"achievements",
+	],
 })
