@@ -55,7 +55,17 @@ addLayer("s", {
             },
             effectDisplay() { return format(upgradeEffect(this.layer, this.id)) + "x" },
         },
+		13: {
+             title: "Self-Replication",
+             description: "Points boost their own generation.",
+             cost: new Decimal(5),
+             effect() {
+                 return player.points.add(1).pow(0.15)
     },
+    effectDisplay() { 
+        return format(upgradeEffect(this.layer, this.id)) + "x" 
+    },
+},
 })
 
 addLayer("a", {
