@@ -111,10 +111,13 @@ addLayer("p", {
             effectDisplay() { return format(upgradeEffect(this.layer, this.id)) + "x" },
         },
         13: {
-			title: "Oh dear, this again.",
-			description: "Unlock the Celestial named Square and its layer.",
-			cost: new Decimal(4)
-        },
+            title: "Oh dear, this again.",
+            description: "Unlock the Celestial named Square and its layer.",
+            cost: new Decimal(4),
+            onPurchase() {
+            player.sq.unlocked = true
+          },
+       },
 })
 // --------------NON-RESSETABLE------------------------------------------------
 addLayer("a", {
