@@ -1,5 +1,4 @@
 let modInfo = {
-	let modInfo = {
 	name: "The Square Tree",
 	id: "thesquaretree",
 	author: "square-fan64",
