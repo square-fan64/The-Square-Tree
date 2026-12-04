@@ -10,7 +10,7 @@ addLayer("s", {
     requires: new Decimal(10), // Can be a function that takes requirement increases into account
     resource: "squares", // Name of prestige currency
     baseResource: "particle", // Name of resource prestige is based on
-    baseAmount() {return player.points}, // Get the current amount of baseResource
+    baseAmount() {return player.particles}, // Get the current amount of baseResource
     type: "normal", // normal: cost to gain currency depends on amount gained. static: cost depends on how much you already have
     exponent: 0.5, // Prestige currency exponent
     gainMult() { // Calculate the multiplier for main currency from bonuses
@@ -25,4 +25,17 @@ addLayer("s", {
         {key: "s", description: "S: Reset for SQUARES!", onPress(){if (canReset(this.layer)) doReset(this.layer)}},
     ],
     layerShown(){return true}
+})
+    layerShown(){return true},
+    upgrades: {
+        11: {
+            title: "Square of Genericness",
+            description: "Gain 1 point every second.",
+            cost: new Decimal(1),
+            // Optional: include the 3 lines below ONLY if it should cost "particles" (base points) instead of "squares":
+            // currencyDisplayName: "particles",
+            // currencyInternalName: "points",
+            // currencyLocation() { return player },
+        },
+    },
 })
