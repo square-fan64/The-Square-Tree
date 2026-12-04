@@ -75,7 +75,7 @@ addLayer("p", {
         unlocked: false,
         points: new Decimal(0),
     }},
-    color: "#4BDC13",
+    color: "#3293A8", // Teal-ish.
     requires: new Decimal(10), // Can be a function that takes requirement increases into account
     resource: "prestige points", // Name of prestige currency
     baseResource: "squares", // Name of resource prestige is based on
@@ -171,8 +171,8 @@ addLayer("sq", {
     }},
     infoboxes: {
         guide: {
-            title: "How this layer works",
-            body() { return "Here is how this layer works!" },
+            title: "Square, Celestial of Science (1). // CREDIT TO ICECREAMDUDES FOR THE FEATURE OF CELESTIALS //",
+            body() { return "This celestial HAS been helping Atomic, and would research on all things he found. Quite obvious since... he has a science badge. :P" },
         },
     },
     tabFormat: [
@@ -185,8 +185,8 @@ addLayer("sq", {
     color: "#00FFFF",
     resource: "square power",
     type: "none",
-    row: 1,
-    branches: ["p"], // Fixed: connects to Prestige ("p") instead of "s"
+    row: 0,
+    branches: ["s"], // Fixed: connects to Prestige ("p") instead of "s"
     layerShown() { return hasUpgrade("p", 13) || (player.sq && player.sq.unlocked) },
     update(diff) {
         if (!player.sq.unlocked && hasUpgrade("p", 13)) {
