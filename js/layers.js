@@ -4,7 +4,7 @@ addLayer("s", {
     position: 0,
     startData() { return {
         unlocked: true,
-        points: new Decimal(0),
+		points: new Decimal(0),
     }},
     color: "#00FFFF",
     requires: new Decimal(10),
@@ -15,6 +15,7 @@ addLayer("s", {
     exponent: 0.5,
     gainMult() {
         let mult = new Decimal(1)
+        if (hasUpgrade("s", 14)) mult = mult.times(upgradeEffect("s", 14))
         return mult
     },
     gainExp() {
@@ -39,29 +40,22 @@ addLayer("s", {
                 return player.s.points.add(1).pow(0.5)
             },
             effectDisplay() { return format(upgradeEffect(this.layer, this.id)) + "x" },
+        },
         13: {
-            title: "Square of Boostment"
-            description: "Gain ×1.5 more points"
+            title: "Square of Boostment",
+            description: "Gain ×1.5 more points",
             cost: new Decimal(5),
         },
-      // 1. Inside gainMult() of layer "s":
-gainMult() {
-    let mult = new Decimal(1)
-    if (hasUpgrade("s", 14)) mult = mult.times(upgradeEffect("s", 14))
-    return mult
-},
-
-// 2. Inside upgrades: { ... } of layer "s":
-14: {
-    title: "Square of Squares",
-    description: "Boosts square gain based on your points.",
-    cost: new Decimal(10),
-    effect() {
-        return player.points.add(1).pow(0.15) // Adjust 0.15 to change the scaling rate
+        14: {
+            title: "Square of Squares",
+            description: "Boosts square gain based on your points.",
+            cost: new Decimal(10),
+            effect() {
+                return player.points.add(1).pow(0.15)
+            },
+            effectDisplay() { return format(upgradeEffect(this.layer, this.id)) + "x" },
+        },
     },
-    effectDisplay() { return format(upgradeEffect(this.layer, this.id)) + "x" },
-},
-
 })
 
 addLayer("a", {
