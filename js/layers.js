@@ -56,9 +56,9 @@ addLayer("s", {
             effectDisplay() { return format(upgradeEffect(this.layer, this.id)) + "x" },
         },
 		15: {
-             title: "Self-Replication",
+             title: "Square of Replication",
              description: "Points boost their own generation.",
-             cost: new Decimal(5),
+             cost: new Decimal(25),
              effect() {
                  return player.points.add(1).pow(0.15)
     },
@@ -67,7 +67,7 @@ addLayer("s", {
     },
 },
 })
-
+// ---------------------------------------------------------------
 addLayer("a", {
     startData() { return {
         unlocked: true,
