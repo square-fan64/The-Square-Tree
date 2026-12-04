@@ -57,8 +57,8 @@ addLayer("a", {
         },
         12: {
             name: "Where are you going with those?!",
-            done() { return player.points.gte(20) },
-            tooltip: "Get your first 20 points.",
+            done() { return player.particles.gte(20) },
+            tooltip: "Get your first 20 particles.",
             onComplete() { player.a.points = player.a.points.add(1) },
         },
     },
