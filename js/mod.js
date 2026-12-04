@@ -45,7 +45,6 @@ function getPointGen() {
 	if (hasUpgrade("s", 11)) gain = gain.add(1) // Adds +1 point/sec when bought
 	return gain
 }
-}
 
 // You can add non-layer related variables that should to into "player" and be saved here, along with default values
 function addedPlayerData() { return {
