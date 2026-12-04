@@ -4,13 +4,13 @@ addLayer("s", {
     position: 0, // Horizontal position within a row. By default it uses the layer id and sorts in alphabetical order
     startData() { return {
         unlocked: true,
-		points: new Decimal(0),
+        points: new Decimal(0),
     }},
     color: "#00FFFF",
     requires: new Decimal(10), // Can be a function that takes requirement increases into account
     resource: "squares", // Name of prestige currency
     baseResource: "particle", // Name of resource prestige is based on
-    baseAmount() {return player.particles}, // Get the current amount of baseResource
+    baseAmount() {return player.points}, // Get the current amount of baseResource
     type: "normal", // normal: cost to gain currency depends on amount gained. static: cost depends on how much you already have
     exponent: 0.5, // Prestige currency exponent
     gainMult() { // Calculate the multiplier for main currency from bonuses
@@ -24,18 +24,16 @@ addLayer("s", {
     hotkeys: [
         {key: "s", description: "S: Reset for SQUARES!", onPress(){if (canReset(this.layer)) doReset(this.layer)}},
     ],
-    layerShown(){return true}
-})
     layerShown(){return true},
     upgrades: {
         11: {
             title: "Square of Genericness",
             description: "Gain 1 point every second.",
             cost: new Decimal(1),
-            // Optional: include the 3 lines below ONLY if it should cost "particles" (base points) instead of "squares":
-            // currencyDisplayName: "particles",
-            // currencyInternalName: "points",
-            // currencyLocation() { return player },
+        },
+    },
+})
+// The barrier between sub-layers and layers -----------------------------------------------------------------------
 addLayer("a", {
     startData() { return {
         unlocked: true,
@@ -57,7 +55,7 @@ addLayer("a", {
         },
         12: {
             name: "Where are you going with those?!",
-            done() { return player.particles.gte(20) },
+            done() { return player.points.gte(20) },
             tooltip: "Get your first 20 particles.",
             onComplete() { player.a.points = player.a.points.add(1) },
         },
@@ -68,7 +66,4 @@ addLayer("a", {
         "blank", "blank",
         "achievements",
     ],
-})
-        },
-    },
 })
