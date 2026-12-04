@@ -60,7 +60,7 @@ addLayer("s", {
              description: "Points boost their own generation.",
              cost: new Decimal(25),
              effect() {
-                 return player.points.add(1).pow(0.15)
+                 return player.points.add(1).pow(0.1)
     },
     effectDisplay() { return format(upgradeEffect(this.layer, this.id)) + "x" },
     },
