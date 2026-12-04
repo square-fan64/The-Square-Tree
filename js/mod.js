@@ -42,7 +42,8 @@ function getPointGen() {
 		return new Decimal(0)
 
 	let gain = new Decimal(1)
-	if (hasUpgrade("s", 11)) gain = gain.add(1) // Adds +1 point/sec when bought
+	if (hasUpgrade("s", 11)) gain = gain.add(1)
+	if (hasUpgrade("s", 12)) gain = gain.times(upgradeEffect("s", 12))
 	return gain
 }
 
