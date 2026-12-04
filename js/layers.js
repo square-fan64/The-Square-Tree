@@ -36,6 +36,39 @@ addLayer("s", {
             // currencyDisplayName: "particles",
             // currencyInternalName: "points",
             // currencyLocation() { return player },
+addLayer("a", {
+    startData() { return {
+        unlocked: true,
+        points: new Decimal(0),
+    }},
+    color: "yellow",
+    resource: "achievement power",
+    row: "side",
+    tooltip() { // Optional: shows achievement count when hovering over the side icon
+        return ("Achievements")
+    },
+    achievementPopups: true,
+    achievements: {
+        11: {
+            name: "First Square!",
+            done() { return player.s.points.gte(1) }, // Condition to unlock
+            tooltip: "Get 1 square.", // Text shown on hover
+            onComplete() { player.a.points = player.a.points.add(1) }, // Optional: grants +1 achievement point
+        },
+        12: {
+            name: "Where are you going with those?!",
+            done() { return player.points.gte(20) },
+            tooltip: "Get your first 20 points.",
+            onComplete() { player.a.points = player.a.points.add(1) },
+        },
+    },
+    tabFormat: [
+        "blank",
+        ["display-text", function() { return "Achievements: " + player.a.achievements.length + "/" + (Object.keys(tmp.a.achievements).length - 2) }],
+        "blank", "blank",
+        "achievements",
+    ],
+})
         },
     },
 })
