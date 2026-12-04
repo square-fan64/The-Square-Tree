@@ -100,7 +100,12 @@ addLayer("p", {
             description: "Double your point gain.",
             cost: new Decimal(1),
         },
-    },
+		12: {
+			title: "Dejá Vú",
+			description: "Prestige Points also boost points!",
+			cost: new decimal(2),
+			effectDisplay() { return format(upgradeEffect(this.layer, this.id)) + "x" },
+        },
 })
 // ---------------------------------------------------------------
 addLayer("a", {
