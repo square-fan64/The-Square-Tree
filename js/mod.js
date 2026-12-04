@@ -50,9 +50,9 @@ function getPointGen() {
 	if (hasUpgrade('s', 11)) gain = gain.add(1)
 	if (hasUpgrade('s', 12)) gain = gain.times(upgradeEffect('s', 12))
 	if (hasUpgrade('s', 13)) gain = gain.times(1.5)
-	if (hasUpgrade('s', 15)) gain = gain.times(upgradeEffect('s', 15)) // Make sure this if-check is here!
+	if (hasUpgrade('s', 15)) gain = gain.times(upgradeEffect('s', 15))
 	if (hasUpgrade('p', 11)) gain = gain.times(2)
-    if (hasUpgrade('p', 12)) gain = gain.times(upgradeEffect('p', 12)) // It's simple. I'm getting used to this now.
+	if (hasUpgrade('p', 12)) gain = gain.times(upgradeEffect('p', 12))
 	return gain
 }
 
