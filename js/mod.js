@@ -1,7 +1,7 @@
 let modInfo = {
-	name: "The ??? Tree",
-	author: "nobody",
-	pointsName: "points",
+	name: "The Square Tree",
+	author: "square-fan64",
+	pointsName: "particles",
 	modFiles: ["layers.js", "tree.js"],
 
 	discordName: "",
