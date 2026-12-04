@@ -191,6 +191,7 @@ addLayer("sq", { // Replace "m" with your layer ID
     
     // Generate points passively every second
     update(diff) {
+		if (!player.sq.unlocked && hasUpgrade("p", 13)) { player.sq.unlocked = true }
         if (player.sq.unlocked) {
             player.sq.points = player.sq.points.add(new Decimal(1).times(diff))
         }
