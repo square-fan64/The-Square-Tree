@@ -129,7 +129,7 @@ addLayer("a", {
             onComplete() { player.a.points = player.a.points.add(1) },
         },
 		13: {
-			name: "I'm having Dejá Vú."
+			name: "I'm having Dejá Vú.",
 			done() { return player.p.points.gte(1) },
 		    tooltip: "Prestige ONCE.",
 		    onComplete() { player.a.points = player.a.points.add(1) },
