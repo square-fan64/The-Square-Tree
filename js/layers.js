@@ -110,10 +110,13 @@ addLayer("p", {
             },
             effectDisplay() { return format(upgradeEffect(this.layer, this.id)) + "x" },
         },
-
+        13: {
+			title: "Oh dear, this again.",
+			description: "Unlock the Celestial named Square and its layer."
+			cost: new Decimal(4)
         },
 })
-// ---------------------------------------------------------------
+// --------------NON-RESSETABLE------------------------------------------------
 addLayer("a", {
     startData() { return {
         unlocked: true,
@@ -144,7 +147,7 @@ addLayer("a", {
 			done() { return player.p.points.gte(1) },
 		    tooltip: "Prestige ONCE.",
 		    onComplete() { player.a.points = player.a.points.add(1) },
-	    },
+		},
     },
 	tabFormat: [
 		"blank",
@@ -152,4 +155,43 @@ addLayer("a", {
 		"blank", "blank",
 		"achievements",
 	],
+})
+addLayer("⯀", { // Replace "m" with your layer ID
+    name: "Square, Celestial of Squares",
+    symbol: "⯀",
+    position: 1,
+    startData() { return {
+        unlocked: false, // Set to true if unlocked from the start
+        points: new Decimal(0),
+    }},
+	infoboxes: {
+    guide: {
+        title: "Square, Celestial of Squares",
+        body() {
+            return "Square, the Celestial of Squares, has appeared. He'll sort the milestones"
+        },
+        // Optional styling:
+        // style: { "border-color": "#00FFFF" },
+        // titleStyle: { "background-color": "#00FFFF", "color": "#000000" },
+        // bodyStyle: { "background-color": "#111111" },
+    },
+},
+
+    color: "#00FFFF",
+    resource: "???",
+    type: "none", // <-- Disables the prestige reset button completely
+    row: 1,
+    branches: ["s"], // Optional: connects to a previous layer
+    layerShown() { return hasUpgrade("p", 13) || player.m.unlocked }, // Unlock condition
+    
+    // Generate points passively every second
+    update(diff) {
+        if (player.m.unlocked) {
+            player.m.points = player.m.points.add(new Decimal(1).times(diff))
+        }
+    },
+
+    upgrades: {
+        // Add upgrades, buyables, or milestones here
+    },
 })
