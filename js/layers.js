@@ -159,7 +159,7 @@ addLayer("a", {
 		"achievements",
 	],
 })
-addLayer("sq", { // Replace "m" with your layer ID
+addLayer("sq", { // Keep "sq" (or use "c") so it doesn't overwrite layer "s"!
     name: "Square, Celestial of Squares",
     symbol: "⯀",
     position: 1,
@@ -167,7 +167,7 @@ addLayer("sq", { // Replace "m" with your layer ID
         unlocked: false, // Set to true if unlocked from the start
         points: new Decimal(0),
     }},
-	    infoboxes: {
+    infoboxes: {
         guide: {
             title: "Square, Celestial of Squares (credit to icecreamdude for the celestial feature concept)",
             body() { return "Here is how this layer works!" },
@@ -175,11 +175,11 @@ addLayer("sq", { // Replace "m" with your layer ID
     },
 
     tabFormat: [
-        "main-display",        // Shows "You have X ???" at the top
-        "blank",               // Adds a small vertical gap
-        ["infobox", "guide"],  // <-- Your expandable guide box
+        "main-display",      // Shows "You have X ???" at the top
+        "blank",             // Adds a small vertical gap
+        ["infobox", "guide"], // <-- Your expandable guide box
         "blank",
-        "upgrades",            // Shows your upgrades below the guide
+        "upgrades",          // Shows your upgrades below the guide
     ],
 
     color: "#00FFFF",
@@ -187,16 +187,17 @@ addLayer("sq", { // Replace "m" with your layer ID
     type: "none", // <-- Disables the prestige reset button completely
     row: 1,
     branches: ["s"], // Optional: connects to a previous layer
-    layerShown() { return hasUpgrade("p", 13) || player.sq.unlocked }, // Unlock condition
-    
+    layerShown() { return hasUpgrade("p", 13) || (player.sq && player.sq.unlocked) }, // Safe unlock condition
+
     // Generate points passively every second
     update(diff) {
-		if (!player.sq.unlocked && hasUpgrade("p", 13)) { player.sq.unlocked = true }
+        if (!player.sq.unlocked && hasUpgrade("p", 13)) {
+            player.sq.unlocked = true
+        }
         if (player.sq.unlocked) {
             player.sq.points = player.sq.points.add(new Decimal(1).times(diff))
         }
     },
-
     upgrades: {
         // Add upgrades, buyables, or milestones here
     },
