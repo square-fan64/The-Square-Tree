@@ -112,7 +112,7 @@ addLayer("p", {
         },
         13: {
 			title: "Oh dear, this again.",
-			description: "Unlock the Celestial named Square and its layer."
+			description: "Unlock the Celestial named Square and its layer.",
 			cost: new Decimal(4)
         },
 })
