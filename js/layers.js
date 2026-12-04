@@ -164,18 +164,20 @@ addLayer("⯀", { // Replace "m" with your layer ID
         unlocked: false, // Set to true if unlocked from the start
         points: new Decimal(0),
     }},
-	infoboxes: {
-    guide: {
-        title: "Square, Celestial of Squares",
-        body() {
-            return "Square, the Celestial of Squares, has appeared. He'll sort the milestones"
+	    infoboxes: {
+        guide: {
+            title: "Square, Celestial of Squares (credit to icecreamdude for the celestial feature concept)",
+            body() { return "Here is how this layer works!" },
         },
-        // Optional styling:
-        // style: { "border-color": "#00FFFF" },
-        // titleStyle: { "background-color": "#00FFFF", "color": "#000000" },
-        // bodyStyle: { "background-color": "#111111" },
     },
-},
+
+    tabFormat: [
+        "main-display",        // Shows "You have X ???" at the top
+        "blank",               // Adds a small vertical gap
+        ["infobox", "guide"],  // <-- Your expandable guide box
+        "blank",
+        "upgrades",            // Shows your upgrades below the guide
+    ],
 
     color: "#00FFFF",
     resource: "???",
