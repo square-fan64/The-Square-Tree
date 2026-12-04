@@ -184,12 +184,12 @@ addLayer("⯀", { // Replace "m" with your layer ID
     type: "none", // <-- Disables the prestige reset button completely
     row: 1,
     branches: ["s"], // Optional: connects to a previous layer
-    layerShown() { return hasUpgrade("p", 13) || player.m.unlocked }, // Unlock condition
+    layerShown() { return hasUpgrade("p", 13) || player.⯀.unlocked }, // Unlock condition
     
     // Generate points passively every second
     update(diff) {
-        if (player.m.unlocked) {
-            player.m.points = player.m.points.add(new Decimal(1).times(diff))
+        if (player.⯀.unlocked) {
+            player.⯀.points = player.⯀.points.add(new Decimal(1).times(diff))
         }
     },
 
