@@ -40,11 +40,28 @@ addLayer("s", {
             },
             effectDisplay() { return format(upgradeEffect(this.layer, this.id)) + "x" },
         13: {
-            title: "We're locked in."
+            title: "Square of Boostment"
             description: "Gain ×1.5 more points"
             cost: new Decimal(5),
         },
+      // 1. Inside gainMult() of layer "s":
+gainMult() {
+    let mult = new Decimal(1)
+    if (hasUpgrade("s", 14)) mult = mult.times(upgradeEffect("s", 14))
+    return mult
+},
+
+// 2. Inside upgrades: { ... } of layer "s":
+14: {
+    title: "Square of Squares",
+    description: "Boosts square gain based on your points.",
+    cost: new Decimal(10),
+    effect() {
+        return player.points.add(1).pow(0.15) // Adjust 0.15 to change the scaling rate
     },
+    effectDisplay() { return format(upgradeEffect(this.layer, this.id)) + "x" },
+},
+
 })
 
 addLayer("a", {
