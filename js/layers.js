@@ -39,6 +39,10 @@ addLayer("s", {
                 return player.s.points.add(1).pow(0.5)
             },
             effectDisplay() { return format(upgradeEffect(this.layer, this.id)) + "x" },
+        13: {
+            title: "We're locked in."
+            description: "Gain ×1.5 more points"
+            cost: new Decimal(5),
         },
     },
 })
