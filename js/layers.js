@@ -30,8 +30,18 @@ addLayer("s", {
             title: "Square of Genericness",
             description: "Gain 1 point every second.",
             cost: new Decimal(1),
+        }, // <--- ADD THIS MISSING CLOSING BRACE
+        12: {
+            title: "Square of Expansion",
+            description: "Multiply point gain based on your squares.",
+            cost: new Decimal(2),
+            effect() {
+                return player.s.points.add(1).pow(0.5) // Example: sqrt(squares + 1)
+            },
+            effectDisplay() { return format(upgradeEffect(this.layer, this.id)) + "x" },
         },
     },
+,
 })
 // The barrier between sub-layers and layers -----------------------------------------------------------------------
 addLayer("a", {
