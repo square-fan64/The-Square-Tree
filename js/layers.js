@@ -66,6 +66,9 @@ addLayer("s", {
 			title: "Square of Returns",
 			description: "×3 Point gain. Meh.",
 			cost: new Decimal(250),
+			unlocked() { return hasMilestone("sq". 0) }
+		},
+			
     },
 },
 })
