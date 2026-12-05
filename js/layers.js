@@ -209,6 +209,31 @@ addLayer("h", {
         });
     }
 },
+12: {
+	title: "v0.2: Square, the Celestial of Science, unlocked.",
+    display: "Load a save right after buying prestige upgrade 13",
+	canClick() { return true },
+	onClick() {
+		  loadPresetSave((p) => {
+            // Set Square layer progress
+            p.s.unlocked = true;
+            p.s.points = new Decimal(0);
+            p.s.total = new Decimal(1);
+            p.s.best = new Decimal(1);
+            p.s.upgrades =; // Unlocks Prestige
+
+            // Set Prestige layer progress
+            p.p.unlocked = true;
+            p.p.points = new Decimal(1);
+
+			p.sq.unlocked = true;
+			p.sq.points = new Decimal(0);
+            // Grant relevant achievements
+            p.h.achievements = ["11", "12", "13"];
+            p.h.points = new Decimal(3);
+        });
+    }
+},
         tabFormat: [
             ["microtabs", "stuff"],
         ],
