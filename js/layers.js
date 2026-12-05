@@ -180,27 +180,42 @@ addLayer("sq", {
         "blank",
         ["infobox", "guide"],
         "blank",
+        "milestones",
+        "blank",
         "upgrades",
     ],
     color: "#00FFFF",
     resource: "square power",
     type: "none",
     row: 0,
-    branches: ["s"], // Fixed: connects to Prestige ("p") instead of "s"
+    branches: ["s"],
     layerShown() { return hasUpgrade("p", 13) || (player.sq && player.sq.unlocked) },
     update(diff) {
         if (!player.sq.unlocked && hasUpgrade("p", 13)) {
             player.sq.unlocked = true
         }
-        if (player.sq.unlocked) {
+        if (hasMilestone("sq", 1)) {
             player.sq.points = player.sq.points.add(new Decimal(1).times(diff))
         }
     },
+    milestones: {
+        0: {
+            requirementDescription: "10 Prestige Points",
+            effectDescription: "Unlock SOME Square upgrades",
+            done() { return player.p.points.gte(10) }
+        },
+        1: {
+            requirementDescription: "1e6 Squares",
+            effectDescription: "Generate 1 square power per second.",
+            done() { return player.points.gte(1000000) }, // Change this condition to whatever unlocks your 2nd milestone
+            unlocked() { return hasMilestone("sq", 0) }
+        },
+    },
     upgrades: {
-        // Add upgrades, buyables, or milestones here
+        // Add upgrades or buyables here
     },
     doReset(resettingLayer) {
         if (layers[resettingLayer].row <= this.row) return;
-        layerDataReset("sq", ["unlocked"])
+        layerDataReset("sq", ["unlocked", "milestones"])
     },
 })
