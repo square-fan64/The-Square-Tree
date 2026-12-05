@@ -62,7 +62,10 @@ addLayer("s", {
              effect() {
                  return player.points.add(1).pow(0.1)
     },
-    effectDisplay() { return format(upgradeEffect(this.layer, this.id)) + "x" },
+		16: {
+			title: "Square of Returns",
+			description: "×3 Point gain. Meh.",
+			cost: new Decimal(250),
     },
 },
 })
