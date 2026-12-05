@@ -131,45 +131,73 @@ addLayer("p", {
     }
 })
 // --------------NON-RESSETABLE------------------------------------------------
-addLayer("a", {
+addLayer("h", {
     startData() { return {
         unlocked: true,
         points: new Decimal(0),
     }},
-    color: "yellow",
+    color: "white",
     resource: "achievement power",
     row: "side",
     tooltip() {
-        return ("Achievements")
+        return ("The Hub")
     },
     achievementPopups: true,
-    achievements: {
-        11: {
-            name: "First Square!",
-            done() { return player.s.points.gte(1) },
-            tooltip: "Get 1 square.",
-            onComplete() { player.a.points = player.a.points.add(1) },
+          achievements: {
+            11: {
+                name: "First Square!",
+                done() { return player.s.points.gte(1) },
+                tooltip: "Get 1 square.",
+                onComplete() { player.h.points = player.h.points.add(1) },
+            },
+            12: {
+                name: "Where are you going with those?!",
+                done() { return player.points.gte(20) },
+                tooltip: "Get your first 20 points.",
+                onComplete() { player.h.points = player.h.points.add(1) },
+            },
+            13: {
+                name: "I'm having Dejá Vú.",
+                done() { return player.p.points.gte(1) },
+                tooltip: "Prestige ONCE.",
+                onComplete() { player.h.points = player.h.points.add(1) },
+            },
         },
-        12: {
-            name: "Where are you going with those?!",
-            done() { return player.points.gte(20) },
-            tooltip: "Get your first 20 points.",
-            onComplete() { player.a.points = player.a.points.add(1) },
+        microtabs: {
+            stuff: {
+                "Achievements": {
+                    content: [
+                        "blank",
+                        ["display-text", function() { return "Achievements: " + player.h.achievements.length + "/" + (Object.keys(tmp.h.achievements).length - 2) }],
+                        "blank",
+                        "blank",
+                        "achievements",
+                    ],
+                },
+                "Savebank": {
+                    content: [
+                        "blank",
+                        ["display-text", "Click a preset save below to load that point in the game."],
+                        "blank",
+                        "clickables",
+                    ],
+                },
+            },
         },
-		13: {
-			name: "I'm having Dejá Vú.",
-			done() { return player.p.points.gte(1) },
-		    tooltip: "Prestige ONCE.",
-		    onComplete() { player.a.points = player.a.points.add(1) },
-		},
-    },
-	tabFormat: [
-		"blank",
-		["display-text", function() { return "Achievements: " + player.a.achievements.length + "/" + (Object.keys(tmp.a.achievements).length - 2) }],
-		"blank", "blank",
-		"achievements",
-	],
-})
+        clickables: {
+            11: {
+                title: "v0.1: Prestige Unlocked",
+                display: "Load a save right after unlocking Prestige.",
+                canClick() { return true },
+                onClick() {
+                    importSave("PASTE_YOUR_SAVE_STRING_HERE")
+                },
+            },
+        },
+        tabFormat: [
+            ["microtabs", "stuff"],
+        ],
+)}
 addLayer("sq", {
     name: "Square, Celestial of Squares",
     symbol: "⯀",
