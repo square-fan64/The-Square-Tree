@@ -174,6 +174,9 @@ addLayer("sq", {
     name: "Square, Celestial of Squares",
     symbol: "⯀",
     position: 1,
+	tooltip() {
+		return ("Square, celestial of Science")
+	},
     startData() { return {
         unlocked: false,
         points: new Decimal(0),
