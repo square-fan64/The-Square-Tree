@@ -216,7 +216,7 @@ addLayer("sq", {
         1: {
             requirementDescription: "1e6 Squares",
             effectDescription: "Generate 1 square power per second.",
-            done() { return player.points.gte(1000000) }, // Change this condition to whatever unlocks your 2nd milestone
+            done() { return player.s.points.gte(10000) },
             unlocked() { return hasMilestone("sq", 0) }
         },
     },
