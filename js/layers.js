@@ -73,7 +73,6 @@ unlocked() { return hasMilestone("sq", 0) }
 		},
 			
     },
-},
 })
 // 1. Change "s" to "p" on your Prestige layer (around line 83)
 addLayer("p", {
@@ -190,14 +189,14 @@ addLayer("h", {
                 display: "Load a save right after unlocking Prestige.",
                 canClick() { return true },
                 onClick() {
-                    importSave("PASTE_YOUR_SAVE_STRING_HERE")
+                    importSave("")
                 },
             },
         },
         tabFormat: [
             ["microtabs", "stuff"],
         ],
-)}
+})
 addLayer("sq", {
     name: "Square, Celestial of Squares",
     symbol: "⯀",
@@ -245,7 +244,7 @@ addLayer("sq", {
             done() { return player.p.points.gte(10) }
         },
         1: {
-            requirementDescription: "1e6 Squares",
+            requirementDescription: "1e4 Squares",
             effectDescription: "Generate 1 square power per second.",
             done() { return player.s.points.gte(10000) },
             unlocked() { return hasMilestone("sq", 0) }
