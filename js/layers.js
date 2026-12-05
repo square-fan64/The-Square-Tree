@@ -59,14 +59,17 @@ addLayer("s", {
              title: "Square of Replication",
              description: "Points boost their own generation. Also unlock Prestige",
              cost: new Decimal(25),
-             effect() {
-                 return player.points.add(1).pow(0.1)
+            effect() {
+    return player.points.add(1).pow(0.1)
+},
+effectDisplay() { return format(upgradeEffect(this.layer, this.id)) + "x" },
+
     },
 		16: {
 			title: "Square of Returns",
 			description: "×3 Point gain. Meh.",
 			cost: new Decimal(250),
-			unlocked() { return hasMilestone("sq". 0) }
+unlocked() { return hasMilestone("sq", 0) }
 		},
 			
     },
