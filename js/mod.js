@@ -13,14 +13,17 @@ let modInfo = {
 
 // Set your version in num and name
 let VERSION = {
-	num: "0.1",
+	num: "0.2",
 	name: "The Squares have arrived!",
 }
 
 let changelog = `<h1>Changelog:</h1><br>
+      <h3>v0.2: The Square's Update</h3><br>
+	  - Added Square, the celestial of Science... one of them. <br>
+	  - Added its milestones.<br>
       <h3>v0.1</h3><br>
 		- Added Prestige<br>
-		- Added its upgrades.
+		- Added its upgrades.<br>
 
        <h3>v0.0</h3><br>
 		- Added Squares<br>
