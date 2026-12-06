@@ -274,8 +274,8 @@ progress() {
     },
     baseStyle: { "background-color": "#222222" },
     textStyle: { "color": "#FFFFFF" }, // Fixed "colour" -> "color" (white reads better on blue)
+     },
 },
-
     tabFormat: [
         ["microtabs", "stuff"],
     ],
