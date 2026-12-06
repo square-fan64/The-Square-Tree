@@ -264,8 +264,9 @@ function loadPresetSave(setupFn) {
     // 1. Generate a brand-new player object using the CURRENT game version's structure
     let freshPlayer = getStartPlayer();
     
-    // 2. Keep the player on the Savebank tab so the UI doesn't jump away
+       // 2. Keep the player on the Savebank tab so the UI doesn't jump away
     freshPlayer.tab = "tree-tab";
+    if (!freshPlayer.subtabs.h) freshPlayer.subtabs.h = {};
     freshPlayer.subtabs.h.stuff = "Savebank";
 
     // 3. Apply the specific progress for this checkpoint
