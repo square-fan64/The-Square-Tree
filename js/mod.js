@@ -84,11 +84,11 @@ function update(diff) {
 		newsTimer = 0
 		currentNews = newsList[Math.floor(Math.random() * newsList.length)]
 	}
-
+}
 // Display extra things at the top of the page
 var displayThings = [
     function() { return "Best points: " + format(player.bestPoints) },
-    function() { return "Total points: " + format(player.totalPoints) }
+    function() { return "Total points: " + format(player.totalPoints) },
     function() { return "<marquee style='width: 500px; border: 1px solid white; padding: 3px;'>" + currentNews + "</marquee>" }
 ]
 
