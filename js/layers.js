@@ -262,10 +262,10 @@ addLayer("h", {
     direction: RIGHT,
     width: 300,
     height: 30,
-    progress() {
-        // Replace 10 with the point requirement for your "p" layer
-        return player.s.points.div(25)
-    },
+progress() {
+    return player.s.points.div(25).min(1)
+},
+
     display() {
         return "Prestige Progress: " + format(player.s.points) + " / 25"
     },
