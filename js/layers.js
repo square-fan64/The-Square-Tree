@@ -162,27 +162,90 @@ addLayer("h", {
                 onComplete() { player.h.points = player.h.points.add(1) },
             },
         },
-        microtabs: {
-            stuff: {
-                "Achievements": {
-                    content: [
-                        "blank",
-                        ["display-text", function() { return "Achievements: " + player.h.achievements.length + "/" + (Object.keys(tmp.h.achievements).length - 2) }],
-                        "blank",
-                        "blank",
-                        "achievements",
-                    ],
-                },
-                "Savebank": {
-                    content: [
-                        "blank",
-                        ["display-text", "Click a preset save below to load that point in the game."],
-                        "blank",
-                        "clickables",
-                    ],
-                },
+         microtabs: {
+        stuff: {
+            "Achievements": {
+                content: [
+                    "blank",
+                    ["display-text", function() { return "Achievements: " + player.h.achievements.length + "/" + (Object.keys(tmp.h.achievements).length - 2) }],
+                    "blank",
+                    "blank",
+                    "achievements",
+                ],
+            },
+            "Savebank": {
+                content: [
+                    "blank",
+                    ["display-text", "Click a preset save below to load that point in the game."],
+                    "blank",
+                    "clickables",
+                ],
+            },
+            "Statistics": {
+                content: [
+                    "blank",
+                    ["display-text", "See all stuff here!"],
+                    "blank",
+                    ["display-text", function() { return "Total Time Played: " + formatTime(player.timePlayed) }],
+                    ["display-text", function() { return "Best Points: " + format(player.bestPoints) }],
+                    ["display-text", function() { return "Total Points: " + format(player.totalPoints) }],
+                    "blank",
+                    ["bar", "prestigeProgress"],
+                    "blank",
+                    ["display-text", function() {
+                        let p = player.points
+                        if (p.lte(0)) return "If every point were a Planck volume, you wouldn't have anything yet."
+                        if (p.gte("1e100000")) {
+                            let secs = p.log10().div(3)
+                            return "If you wrote 3 numbers a second, it would take you " + formatTime(secs) + " to write down your point amount."
+                        }
+                        if (p.lt("2.82e9")) return "If every point were " + format(Decimal.div("2.82e9", p)) + " cubic attometers, you would have enough to make a proton."
+                        if (p.lt("2.82e18")) return "If every point were " + format(Decimal.div("2.82e18", p)) + " cubic zeptometers, you would have enough to make a proton."
+                        if (p.lt("2.82e27")) return "If every point were " + format(Decimal.div("2.82e27", p)) + " cubic yoctometers, you would have enough to make a proton."
+                        if (p.lt("6.68e59")) return "If every point were " + format(Decimal.div("6.68e59", p)) + " Planck volumes, you would have enough to make a proton."
+
+                        const tiers = [
+                            ["2.37e62", "6.68e59", "protons"],
+                            ["1.71e75", "2.37e62", "nuclei"],
+                            ["1.18e84", "1.71e75", "Hydrogen atoms"],
+                            ["2.13e88", "1.18e84", "viruses"],
+                            ["1.47e94", "2.13e88", "red blood cells"],
+                            ["1.18e97", "1.47e94", "grains of sand"],
+                            ["8.42e98", "1.18e97", "grains of rice"],
+                            ["1.78e101", "8.42e98", "teaspoons"],
+                            ["2.37e104", "1.78e101", "bottles of wine"],
+                            ["5.92e107", "2.37e104", "fridge-freezers"],
+                            ["6.16e110", "5.92e107", "Olympic-sized swimming pools"],
+                            ["7.81e112", "6.16e110", "Great Pyramids of Giza"],
+                            ["1.18e117", "7.81e112", "Great Walls of China"],
+                            ["1.07e122", "1.18e117", "large asteroids"],
+                            ["2.56e125", "1.07e122", "dwarf planets"],
+                            ["3.62e128", "2.56e125", "Earths"],
+                            ["3.34e131", "3.62e128", "Jupiters"],
+                            ["1.18e137", "3.34e131", "Suns"],
+                            ["1.89e141", "1.18e137", "red giant stars"],
+                            ["4.02e149", "1.89e141", "hypergiant stars"],
+                            ["4.02e152", "4.02e149", "nebulas"],
+                            ["7.81e159", "4.02e152", "Oort clouds"],
+                            ["7.81e165", "7.81e159", "Local Bubbles"],
+                            ["1.18e173", "7.81e165", "galaxies"],
+                            ["2.37e177", "1.18e173", "Local Groups"],
+                            ["8.05e184", "2.37e177", "Sculptor Voids"],
+                            ["2.37e217", "8.05e184", "observable universes"],
+                            ["4.26e412", "2.37e217", "Normal Dimensions"],
+                        ]
+
+                        for (let [limit, divisor, name] of tiers) {
+                            if (p.lt(limit)) {
+                                return "If every point were a Planck volume, you would have enough to make " + format(p.div(divisor)) + " " + name + "."
+                            }
+                        }
+                        return "If every point were a Planck volume, you would have enough to make " + format(p.div("4.26e412")) + " Infinity Dimensions."
+                    }],
+                ],
             },
         },
+    },
     clickables: {
         11: {
             title: "???",
@@ -193,7 +256,24 @@ addLayer("h", {
                 });
             }
         }
-    }, // <-- This closing brace + comma is missing!
+    },
+    bars: {
+        prestigeProgress: {
+            direction: RIGHT,
+            width: 300,
+            height: 30,
+            progress() {
+                // Replace 10 with the point requirement for your "p" layer
+                return player.s.points.div(25)
+            },
+            display() {
+                return "Prestige Progress: " + format(player.s.points) + " / 25"
+            },
+            fillStyle: {
+                "background-color": "#4BDC13"
+            },
+        },
+    },
     tabFormat: [
         ["microtabs", "stuff"],
     ],
