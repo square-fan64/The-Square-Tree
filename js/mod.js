@@ -81,12 +81,16 @@ function update(diff) {
     let gain = getPointGen().times(diff)
     if (gain.gt(0)) player.totalPoints = player.totalPoints.add(gain)
     if (player.points.gt(player.bestPoints)) player.bestPoints = player.points
-		newsTimer += diff
-	if (newsTimer >= 8) {
-		newsTimer = 0
-		currentNews = newsList[Math.floor(Math.random() * newsList.length)]
-	}
+    newsTimer += diff
+    if (newsTimer >= 8) {
+        newsTimer = 0
+        let availableNews = newsList.filter(item => item !== currentNews)
+        if (availableNews.length > 0) {
+            currentNews = availableNews[Math.floor(Math.random() * availableNews.length)]
+        }
+    }
 }
+
 // Display extra things at the top of the page
 var displayThings = [
     function() { return "Best points: " + format(player.bestPoints) },
