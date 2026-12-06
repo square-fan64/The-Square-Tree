@@ -259,23 +259,23 @@ addLayer("h", {
     },
     bars: {
         prestigeProgress: {
-            direction: RIGHT,
-            width: 300,
-            height: 30,
-            progress() {
-                // Replace 10 with the point requirement for your "p" layer
-                return player.s.points.div(25)
-            },
-            display() {
-                return "Prestige Progress: " + format(player.s.points) + " / 25"
-            },
-            fillStyle: {
-                "background-color": "#4BDC13"
-            },
-			baseStyle: { "background-color": "#222222" },
-			textStyle: { "colour": "#21323B" },
-        },
+    direction: RIGHT,
+    width: 300,
+    height: 30,
+    progress() {
+        // Replace 10 with the point requirement for your "p" layer
+        return player.s.points.div(25)
     },
+    display() {
+        return "Prestige Progress: " + format(player.s.points) + " / 25"
+    },
+    fillStyle: {
+        "background-color": "#0088FF" // Changed to blue
+    },
+    baseStyle: { "background-color": "#222222" },
+    textStyle: { "color": "#FFFFFF" }, // Fixed "colour" -> "color" (white reads better on blue)
+},
+
     tabFormat: [
         ["microtabs", "stuff"],
     ],
