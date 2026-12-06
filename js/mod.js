@@ -62,11 +62,22 @@ function getPointGen() {
 
 // You can add non-layer related variables that should to into "player" and be saved here, along with default values
 function addedPlayerData() { return {
+    bestPoints: new Decimal(0),
+    totalPoints: new Decimal(0),
 }}
+
+function update(diff) {
+    let gain = getPointGen().times(diff)
+    if (gain.gt(0)) player.totalPoints = player.totalPoints.add(gain)
+    if (player.points.gt(player.bestPoints)) player.bestPoints = player.points
+}
 
 // Display extra things at the top of the page
 var displayThings = [
+    function() { return "Best points: " + format(player.bestPoints) },
+    function() { return "Total points: " + format(player.totalPoints) }
 ]
+
 
 // Determines when the game "ends"
 function isEndgame() {
