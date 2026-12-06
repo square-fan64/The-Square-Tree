@@ -183,19 +183,20 @@ addLayer("h", {
                 },
             },
         },
-        clickables: {
-11: {
-    title: "???",
-    display: "Coming Soon...",
-    canClick() { return true },
-    onClick() {
-        loadPresetSave((p) => {
-        });
-    }
-},
-        tabFormat: [
-            ["microtabs", "stuff"],
-        ],
+    clickables: {
+        11: {
+            title: "???",
+            display: "Coming Soon...",
+            canClick() { return true },
+            onClick() {
+                loadPresetSave((p) => {
+                });
+            }
+        }
+    }, // <-- This closing brace + comma is missing!
+    tabFormat: [
+        ["microtabs", "stuff"],
+    ],
 })
 addLayer("sq", {
     name: "Square, Celestial of Squares",
