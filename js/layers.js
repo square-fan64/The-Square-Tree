@@ -256,8 +256,8 @@ addLayer("h", {
                 });
             }
         }
-    },
-    bars: {
+  }, // <--- Make sure there is a comma after the closing brace of microtabs!
+bars: {
         prestigeProgress: {
     direction: RIGHT,
     width: 300,
