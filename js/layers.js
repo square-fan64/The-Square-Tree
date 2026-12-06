@@ -84,7 +84,7 @@ addLayer("p", {
         points: new Decimal(0),
     }},
     color: "#3293A8", // Teal-ish.
-    requires: new Decimal(10), // Can be a function that takes requirement increases into account
+    requires: new Decimal(25), // Can be a function that takes requirement increases into account
     resource: "prestige points", // Name of prestige currency
     baseResource: "squares", // Name of resource prestige is based on
     baseAmount() { return player.s.points }, // Get the current amount of baseResource
