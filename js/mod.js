@@ -65,17 +65,31 @@ function addedPlayerData() { return {
     bestPoints: new Decimal(0),
     totalPoints: new Decimal(0),
 }}
+var newsList = [
+	"Welcome to The Square Tree!",
+	"Squares have four equal sides. Probably.",
+	"Keep grinding points for the Celestial of Science...",
+	"The 9th Celestial is a lie.",
+	"NEVER confuse Square with the fact he's Atomic, which he's NOT!"
+]
+var currentNews = newsList[0]
+var newsTimer = 0
 
 function update(diff) {
     let gain = getPointGen().times(diff)
     if (gain.gt(0)) player.totalPoints = player.totalPoints.add(gain)
     if (player.points.gt(player.bestPoints)) player.bestPoints = player.points
-}
+		newsTimer += diff
+	if (newsTimer >= 8) {
+		newsTimer = 0
+		currentNews = newsList[Math.floor(Math.random() * newsList.length)]
+	}
 
 // Display extra things at the top of the page
 var displayThings = [
     function() { return "Best points: " + format(player.bestPoints) },
     function() { return "Total points: " + format(player.totalPoints) }
+    function() { return "<marquee style='width: 500px; border: 1px solid white; padding: 3px;'>" + currentNews + "</marquee>" }
 ]
 
 
