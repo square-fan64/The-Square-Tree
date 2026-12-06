@@ -70,7 +70,9 @@ var newsList = [
 	"Squares have four equal sides. Probably.",
 	"Keep grinding points for the Celestial of Science...",
 	"The 9th Celestial is a lie.",
-	"NEVER confuse Square with the fact he's Atomic, which he's NOT!"
+	"NEVER confuse Square with the fact he's Atomic, which he's NOT!",
+	"I have to say, Prestige as the 2nd layer is crazy. Total Celestial Incremental reference right there.",
+	"Tip #1: Hold S to automatically gain Squares. This can also be done with Prestige, which is P. It cannot be done with non-prestige layers."
 ]
 var currentNews = newsList[0]
 var newsTimer = 0
