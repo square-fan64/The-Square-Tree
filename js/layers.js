@@ -272,6 +272,8 @@ addLayer("h", {
             fillStyle: {
                 "background-color": "#4BDC13"
             },
+			baseStyle: { "background-color": "#222222" },
+			textStyle: { "colour": "#21323B" },
         },
     },
     tabFormat: [
