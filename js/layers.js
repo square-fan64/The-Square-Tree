@@ -186,7 +186,7 @@ addLayer("h", {
     clickables: {
         11: {
             title: "???",
-            display: "Coming Soon...",
+            display: "DO NOT CLICK. WILL RESET PROGRESS.",
             canClick() { return true },
             onClick() {
                 loadPresetSave((p) => {
