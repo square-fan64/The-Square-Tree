@@ -77,36 +77,31 @@ var newsList = [
 ]
 var currentNews = newsList[0]
 var newsTimer = 0
-var seenNews = [currentNews] // Track messages already shown
+var seenNews = [currentNews]
 
 function update(diff) {
-    let gain = getPointGen().times(diff)
-    if (gain.gt(0)) player.totalPoints = player.totalPoints.add(gain)
-    if (player.points.gt(player.bestPoints)) player.bestPoints = player.points
-    
-    newsTimer += diff
-    if (newsTimer >= 8) {
-        newsTimer = 0
-        
-        // Reset the seen list once all messages have been shown
-        if (seenNews.length >= newsList.length) {
-            seenNews = [currentNews]
-        }
-        
-        // Only pick from messages not yet in seenNews
-        let availableNews = newsList.filter(item => !seenNews.includes(item))
-        if (availableNews.length > 0) {
-            currentNews = availableNews[Math.floor(Math.random() * availableNews.length)]
-            seenNews.push(currentNews)
-        }
-    }
+	let gain = getPointGen().times(diff)
+	if (gain.gt(0)) player.totalPoints = player.totalPoints.add(gain)
+	if (player.points.gt(player.bestPoints)) player.bestPoints = player.points
+	newsTimer += diff
+	if (newsTimer >= 8) {
+		newsTimer = 0
+		if (seenNews.length >= newsList.length) {
+			seenNews = [currentNews]
+		}
+		let availableNews = newsList.filter(item => !seenNews.includes(item))
+		if (availableNews.length > 0) {
+			currentNews = availableNews[Math.floor(Math.random() * availableNews.length)]
+			seenNews.push(currentNews)
+		}
+	}
 }
 
 // Display extra things at the top of the page
 var displayThings = [
-    function() { return "Best points: " + format(player.bestPoints) },
-    function() { return "Total points: " + format(player.totalPoints) },
-    function() { return "<marquee style='width: 500px; border: 1px solid white; padding: 3px;'>" + currentNews + "</marquee>" }
+	function() { return "Best points: " + format(player.bestPoints) },
+	function() { return "Total points: " + format(player.totalPoints) },
+	function() { return "<marquee style='width: 500px; border: 1px solid white; padding: 3px;'>" + currentNews + "</marquee>" }
 ]
 
 
