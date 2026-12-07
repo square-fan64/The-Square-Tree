@@ -72,21 +72,32 @@ var newsList = [
 	"The 9th Celestial is a lie.",
 	"NEVER confuse Square with the fact he's Atomic, which he's NOT!",
 	"I have to say, Prestige as the 2nd layer is crazy. Total Celestial Incremental reference right there.",
-	"Tip #1: Hold S to automatically gain Squares. This can also be done with Prestige, which is P. It cannot be done with non-prestige layers."
+	"Tip #1: Hold S to automatically gain Squares. This can also be done with Prestige, which is P. It cannot be done with non-prestige layers.",
+	"Don't EVEN think about saying 'There's too much references', else Square's fan would go 'I HATE REFERENCES!'"
 ]
 var currentNews = newsList[0]
 var newsTimer = 0
+var seenNews = [currentNews] // Track messages already shown
 
 function update(diff) {
     let gain = getPointGen().times(diff)
     if (gain.gt(0)) player.totalPoints = player.totalPoints.add(gain)
     if (player.points.gt(player.bestPoints)) player.bestPoints = player.points
+    
     newsTimer += diff
     if (newsTimer >= 8) {
         newsTimer = 0
-        let availableNews = newsList.filter(item => item !== currentNews)
+        
+        // Reset the seen list once all messages have been shown
+        if (seenNews.length >= newsList.length) {
+            seenNews = [currentNews]
+        }
+        
+        // Only pick from messages not yet in seenNews
+        let availableNews = newsList.filter(item => !seenNews.includes(item))
         if (availableNews.length > 0) {
             currentNews = availableNews[Math.floor(Math.random() * availableNews.length)]
+            seenNews.push(currentNews)
         }
     }
 }
