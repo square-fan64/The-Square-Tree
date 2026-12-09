@@ -334,11 +334,14 @@ addLayer("sq", {
         },
     },
     upgrades: {
-        // Add upgrades or buyables here
+        11: {
+			title: "Seriously?",
+			description: "Okay, +1/s. How do we know? I'm crazy.",
+			cost: new Decimal(30)
     },
     doReset(resettingLayer) {
         if (layers[resettingLayer].row <= this.row) return;
-        layerDataReset("sq", ["unlocked", "milestones"])
+        layerDataReset("sq", ["unlocked", "milestones", "upgrades"])
     },
 })
 // Put this helper function at the top or bottom of layers.js
