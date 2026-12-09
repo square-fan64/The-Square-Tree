@@ -73,7 +73,7 @@ var newsList = [
 	"NEVER confuse Square with the fact he's Atomic, which he's NOT!",
 	"I have to say, Prestige as the 2nd layer is crazy. Total Celestial Incremental reference right there.",
 	"Tip #1: Hold S to automatically gain Squares. This can also be done with Prestige, which is P. It cannot be done with non-prestige layers.",
-	"Don't EVEN think about saying 'There's too much references', else Square's fan would go 'I HATE REFERENCES!'"
+	"Don't EVEN think about saying 'There's too much references', else Square's fan would go 'I HATE REFERENCES!'",
 ]
 var currentNews = newsList[0]
 var newsTimer = 0
@@ -84,7 +84,7 @@ function update(diff) {
 	if (gain.gt(0)) player.totalPoints = player.totalPoints.add(gain)
 	if (player.points.gt(player.bestPoints)) player.bestPoints = player.points
 	newsTimer += diff
-	if (newsTimer >= 8) {
+	if (newsTimer >= 20) {
 		newsTimer = 0
 		if (seenNews.length >= newsList.length) {
 			seenNews = [currentNews]
