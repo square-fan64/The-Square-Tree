@@ -102,6 +102,9 @@ var displayThings = [
 	function() { return "Best points: " + format(player.bestPoints) },
 	function() { return "Total points: " + format(player.totalPoints) },
 	function() { return "<marquee style='width: 500px; border: 1px solid white; padding: 3px;'>" + currentNews + "</marquee>" }
+	function() { 
+    return `<div class="news-box"><span class="news-text">${currentNews}</span></div>` 
+}
 ]
 
 
