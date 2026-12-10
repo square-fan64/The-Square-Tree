@@ -67,27 +67,33 @@ function addedPlayerData() { return {
     totalPoints: new Decimal(0),
 }}
 var newsList = [
-	"Welcome to The Square Tree!",
-	"Squares have four equal sides. Probably.",
-	"Keep grinding points for the Celestial of Science...",
-	"The 9th Celestial is a lie.",
-	"NEVER confuse Square with the fact he's Atomic, which he's NOT!",
-	"I have to say, Prestige as the 2nd layer is crazy. Total Celestial Incremental reference right there.",
-	"Tip #1: Hold S to automatically gain Squares. This can also be done with Prestige, which is P. It cannot be done with non-prestige layers.",
-	"Don't EVEN think about saying 'There's too much references', else Square's fan would go 'I HATE REFERENCES!'"
+    { text: "Welcome to The Square Tree!", time: 10 },
+    { text: "Squares have four equal sides. Probably.", time: 12 },
+    { text: "Keep grinding points for the Celestial of Science...", time: 15 },
+    { text: "The 9th Celestial is a lie.", time: 8 },
+    { text: "NEVER confuse Square with the fact he's Atomic, which he's NOT!", time: 16 },
+    { text: "I have to say, Prestige as the 2nd layer is crazy. Total Celestial Incremental reference right there.", time: 20 },
+    { text: "Tip #1: Hold S to automatically gain Squares. This can also be done with Prestige, which is P. It cannot be done with non-prestige layers.", time: 25 },
+    { text: "Don't EVEN think about saying 'There's too much references', else Square's fan would go 'I HATE REFERENCES!'", time: 22 }
 ]
+
 var currentNews = newsList[Math.floor(Math.random() * newsList.length)]
 var newsTimer = 0
 var seenNews = [currentNews]
+function getNewsDuration(text) {
+    // Gives 3 seconds base time + 0.12 seconds per character (minimum 8 seconds)
+    return Math.max(8, 3 + text.length * 0.12)
+}
 
 
 function update(diff) {
 	let gain = getPointGen().times(diff)
 	if (gain.gt(0)) player.totalPoints = player.totalPoints.add(gain)
 	if (player.points.gt(player.bestPoints)) player.bestPoints = player.points
-	newsTimer += diff
-	if (newsTimer >= 20) {
-		newsTimer = 0
+
+    newsTimer += diff
+    if (newsTimer >= currentNews.time) {
+        newsTimer = 0
 		if (seenNews.length >= newsList.length) {
 			seenNews = [currentNews]
 		}
@@ -106,7 +112,13 @@ var displayThings = [
 	function() {
 		return `<div class="news-box"><span class="news-text">${currentNews}</span></div>`
 	}
-]
+]    // Inside update(diff):
+    newsTimer += diff
+    if (newsTimer >= currentNews.time) {
+        newsTimer = 0
+        // ... keep the rest of your news selection logic the same ...
+    }
+
 
 
 // Determines when the game "ends"
