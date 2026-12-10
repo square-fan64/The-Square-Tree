@@ -76,9 +76,10 @@ var newsList = [
 	"Tip #1: Hold S to automatically gain Squares. This can also be done with Prestige, which is P. It cannot be done with non-prestige layers.",
 	"Don't EVEN think about saying 'There's too much references', else Square's fan would go 'I HATE REFERENCES!'"
 ]
-var currentNews = newsList[0]
+var currentNews = newsList[Math.floor(Math.random() * newsList.length)]
 var newsTimer = 0
 var seenNews = [currentNews]
+
 
 function update(diff) {
 	let gain = getPointGen().times(diff)
@@ -102,10 +103,9 @@ function update(diff) {
 var displayThings = [
 	function() { return "Best points: " + format(player.bestPoints) },
 	function() { return "Total points: " + format(player.totalPoints) },
-	function() { return "<marquee style='width: 500px; border: 1px solid white; padding: 3px;'>" + currentNews + "</marquee>" },
-	function() { 
-    return `<div class="news-box"><span class="news-text">${currentNews}</span></div>` 
-}
+	function() {
+		return `<div class="news-box"><span class="news-text">${currentNews}</span></div>`
+	}
 ]
 
 
