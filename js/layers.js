@@ -131,7 +131,7 @@ addLayer("p", {
 			description: "Warning: Contains a reference :P. Unlock Boosters. IN A DIFFERENT TYPE.",
 			cost: new Decimal(50),
 			onPurchase() {
-				player.b.unlocked = true
+				player.b.unlocked = true },
 			unlocked() { return hasUpgrade("p", 13)
         },
     }
