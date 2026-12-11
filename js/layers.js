@@ -413,7 +413,7 @@ addLayer("b", {
 		},
 	buyables: {
 		11: {
-			title: "Factor I",
+			title: "Booster I",
 			cost(x) {
 				return new Decimal(10).times(Decimal.pow(3, x))
 			},
@@ -435,7 +435,7 @@ addLayer("b", {
 			},
 		},
 		12: {
-			title: "Factor II",
+			title: "Booster II",
 			cost(x) {
 				return new Decimal(50).times(Decimal.pow(4, x))
 			},
@@ -457,7 +457,7 @@ addLayer("b", {
 			},
 		},
 		13: {
-			title: "Factor III",
+			title: "Booster III",
 			cost(x) {
 				return new Decimal(250).times(Decimal.pow(5, x))
 			},
@@ -478,11 +478,27 @@ addLayer("b", {
 				return Decimal.pow(1.75, x)
 			},
 		},
-	},
 })
 
 
+function boosterCardStyle() {
+	let ready = this.canAfford()
+	return {
+		"width": "210px",
+		"height": "210px",
+		"border-radius": "0px",
+		"margin": "10px",
+		"border": ready ? "3px solid #ffffff" : "3px solid #4b4485",
+		"outline": ready ? "3px solid #6e64c4" : "none",
+		"background": ready 
+			? "linear-gradient(135deg, #7e73db 0%, #483fa3 100%)" 
+			: "linear-gradient(135deg, #252238 0%, #151321 100%)",
+		"color": "white",
+	}
+}
 
+
+			
 // Put this helper function at the top or bottom of layers.js
 function loadPresetSave(setupFn) {
     // 1. Generate a brand-new player object using the CURRENT game version's structure
