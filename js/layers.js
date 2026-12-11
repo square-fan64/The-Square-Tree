@@ -126,6 +126,13 @@ addLayer("p", {
             onPurchase() {
                 player.sq.unlocked = true
             },
+		21: {
+			title: "How to NOT make a Booster layer.",
+			description: "Warning: Contains a reference :P. Unlock Boosters. IN A DIFFERENT TYPE.",
+			cost: new Decimal(50),
+			onPurchase() {
+				player.b.unlocked = true
+			unlocked() { return hasUpgrade("p", 13)
         },
     }
 })
@@ -339,12 +346,144 @@ addLayer("sq", {
             description: "Okay, +1/s. How do we know? I'm crazy.",
             cost: new Decimal(30)
         },
+		12: {
+			title: "PRESTIGE POINTS BOOST SQUARE POWER (whyyy)",
+			description: "Prestige Points boost Square Power.",
+			cost: new Decimal(75)
     },
     doReset(resettingLayer) {
         if (layers[resettingLayer].row <= this.row) return;
         layerDataReset("sq", ["unlocked", "milestones", "upgrades"])
     },
 })
+addLayer("b", {
+	name: "Boosters",
+	symbol: "B",
+	position: 1,
+	startData() {
+		return {
+			unlocked: false,
+			points: new Decimal(0),
+		}
+	},
+	color: "#6e64c4",
+	resource: "booster power",
+	type: "none",
+	row: 1,
+	branches: ["p"],
+	layerShown() {
+		return hasUpgrade("p", 21) || player.b.unlocked
+	},
+	doReset(resettingLayer) {
+		// Non-resettable
+	},
+		update(diff) {
+		if (!player.b.unlocked && hasUpgrade("p", 21)) {
+			player.b.unlocked = true
+		}
+	},
+	// Formula for how much Booster Power you get from your Prestige Points
+	getBoosterPowerGain() {
+		if (player.p.points.lt(1)) return new Decimal(0)
+		let gain = player.p.points.pow(0.5)
+		if (getBuyableAmount("b", 13).gt(0)) gain = gain.times(buyableEffect("b", 13))
+		return gain.floor()
+	},
+	tabFormat: [
+		"main-display",
+		"blank",
+		"clickables",
+		"blank",
+		"buyables",
+	],
+	clickables: {
+		11: {
+			title: "Convert Prestige Points",
+			display() {
+				return `Convert all your Prestige Points into <b>${formatWhole(layers.b.getBoosterPowerGain())}</b> booster power.`
+			},
+			canClick() {
+				return layers.b.getBoosterPowerGain().gte(1)
+			},
+			onClick() {
+				let gain = layers.b.getBoosterPowerGain()
+				player.p.points = new Decimal(0)
+				player.b.points = player.b.points.add(gain)
+			},
+		},
+	},
+	buyables: {
+		11: {
+			title: "Factor I",
+			cost(x) {
+				return new Decimal(10).times(Decimal.pow(3, x))
+			},
+			display() {
+				return `Multiplies Square gain by x2.5 per level.\n\n` +
+					`Level: ${formatWhole(getBuyableAmount(this.layer, this.id))}\n` +
+					`Effect: x${format(this.effect())}\n` +
+					`Cost: ${format(this.cost())} booster power`
+			},
+			canAfford() {
+				return player[this.layer].points.gte(this.cost())
+			},
+			buy() {
+				player[this.layer].points = player[this.layer].points.sub(this.cost())
+				setBuyableAmount(this.layer, this.id, getBuyableAmount(this.layer, this.id).add(1))
+			},
+			effect(x) {
+				return Decimal.pow(2.5, x)
+			},
+		},
+		12: {
+			title: "Factor II",
+			cost(x) {
+				return new Decimal(50).times(Decimal.pow(4, x))
+			},
+			display() {
+				return `Multiplies Prestige Points by x2 per level.\n\n` +
+					`Level: ${formatWhole(getBuyableAmount(this.layer, this.id))}\n` +
+					`Effect: x${format(this.effect())}\n` +
+					`Cost: ${format(this.cost())} booster power`
+			},
+			canAfford() {
+				return player[this.layer].points.gte(this.cost())
+			},
+			buy() {
+				player[this.layer].points = player[this.layer].points.sub(this.cost())
+				setBuyableAmount(this.layer, this.id, getBuyableAmount(this.layer, this.id).add(1))
+			},
+			effect(x) {
+				return Decimal.pow(2, x)
+			},
+		},
+		13: {
+			title: "Factor III",
+			cost(x) {
+				return new Decimal(250).times(Decimal.pow(5, x))
+			},
+			display() {
+				return `Multiplies Booster Power conversion by x1.75 per level.\n\n` +
+					`Level: ${formatWhole(getBuyableAmount(this.layer, this.id))}\n` +
+					`Effect: x${format(this.effect())}\n` +
+					`Cost: ${format(this.cost())} booster power`
+			},
+			canAfford() {
+				return player[this.layer].points.gte(this.cost())
+			},
+			buy() {
+				player[this.layer].points = player[this.layer].points.sub(this.cost())
+				setBuyableAmount(this.layer, this.id, getBuyableAmount(this.layer, this.id).add(1))
+			},
+			effect(x) {
+				return Decimal.pow(1.75, x)
+			},
+		},
+	},
+})
+
+
+
 // Put this helper function at the top or bottom of layers.js
 function loadPresetSave(setupFn) {
     // 1. Generate a brand-new player object using the CURRENT game version's structure
