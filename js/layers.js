@@ -134,7 +134,8 @@ addLayer("p", {
 				player.b.unlocked = true },
 			unlocked() { return hasUpgrade("p", 13)
         },
-    }
+      }
+	},		
 })
 // --------------NON-RESSETABLE------------------------------------------------
 addLayer("h", {
