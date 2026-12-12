@@ -146,6 +146,7 @@ addLayer("h", {
     color: "white",
     resource: "achievement power",
     row: "side",
+	type: "none",
     tooltip() {
         return ("The Hub")
     },
