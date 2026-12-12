@@ -79,7 +79,7 @@ var displayThings = [
 
 // Determines when the game "ends"
 function isEndgame() {
-	return player.points.gte(new Decimal("1e100000000000"))
+	return player.points.gte(new Decimal("1e10000000"))
 }
 
 
