@@ -2,6 +2,14 @@ addLayer("s", {
     name: "square",
     symbol: "S",
     position: 0,
+	tabFormat: [
+    "main-display",
+    "prestige-button",
+    "blank",
+    ["infobox", "lore"],
+    "blank",
+    "upgrades",
+],
     startData() { return {
         unlocked: true,
 		points: new Decimal(0),
@@ -73,10 +81,29 @@ unlocked() { return hasMilestone("sq", 0) }
 		},
 			
     },
+	infoboxes: {
+    lore: {
+        title: "Squares",
+        body() { return "Square: "Ahh, another day, FIRST DAY OF BEING A CELESTIAL!"<br>*Square gets set up for ♫ Science! ♫*<br>Square: "Now, I'm sure the others are waiting! No time to lose!"" },
+        // Optional:
+        // unlocked() { return true },
+        // titleStyle: { "color": "#00FFFF" },
+        // bodyStyle: { "background-color": "#111111" },
+    },
+},
+
 })
 // 1. Change "s" to "p" on your Prestige layer (around line 83)
 addLayer("p", {
     name: "prestige", // optional, only used in a few places, If absent it just uses the layer id.
+	tabFormat: [
+    "main-display",
+    "prestige-button",
+    "blank",
+    ["infobox", "lore"],
+    "blank",
+    "upgrades",
+],
     symbol: "P", // This appears on the layer's node. Default is the id with the first letter capitalized
     position: 0, // Horizontal position within a row. By default it uses the layer id and sorts in alphabetical order
     startData() { return {
@@ -135,7 +162,22 @@ addLayer("p", {
 			unlocked() { return hasUpgrade("p", 13)
         },
       }
-	},		
+	},
+		infoboxes: {
+    lore: {
+        title: "Prestige",
+        body() { return "Square: "Wait, what are you doing here, Atomic?"<br>Atomic: "Oh you know, just daily patr─"<br>*Square interupts atomic.*<br>Square: "No time! I've got layers to do!"<br>Atomic: "Well, since you want to be PART of the Celestial Team, I've bult my lab, and your desk with it!."<br>Square: "Gee, well thanks! I'll try set that up."" },
+        // Optional:
+        // unlocked() { return true },
+        // titleStyle: { "color": "#00FFFF" },
+        // bodyStyle: { "background-color": "#111111" },
+    },
+    yes: {
+		title: "Path UNLOCKED."
+		body() { return "Square: "And Square does it again!!!"<br>*Square just goes through the path.*" },
+		unlocked() { return hasUpgrade("p", 13) },
+},
+
 })
 // --------------NON-RESSETABLE------------------------------------------------
 addLayer("h", {
@@ -146,6 +188,7 @@ addLayer("h", {
     color: "white",
     resource: "achievement power",
     row: "side",
+	branches: ["s"],
 	type: "none",
     tooltip() {
         return ("The Hub")
