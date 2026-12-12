@@ -99,3 +99,9 @@ function maxTickLength() {
 function fixOldSave(oldVersion) {
 }
 
+document.addEventListener("keydown", function(e) {
+    if (e.key === "~") { // Press ~ (tilde) to toggle dev tools
+        player.devMode = !player.devMode
+    }
+})
+
