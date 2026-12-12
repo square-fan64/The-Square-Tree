@@ -65,7 +65,9 @@ function getPointGen() {
 function addedPlayerData() { return {
     bestPoints: new Decimal(0),
     totalPoints: new Decimal(0),
-}}
+	devMode: false,
+}
+}
 
 // Display extra things at the top of the page
 var displayThings = [
@@ -99,9 +101,10 @@ function maxTickLength() {
 function fixOldSave(oldVersion) {
 }
 
+
+// Add this at the very bottom of js/mod.js:
 document.addEventListener("keydown", function(e) {
-    if (e.key === "~") { // Press ~ (tilde) to toggle dev tools
+    if (e.key === "~" || e.code === "Backquote") {
         player.devMode = !player.devMode
     }
 })
-
