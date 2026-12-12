@@ -257,18 +257,7 @@ addLayer("h", {
                 ],
             },
         },
-    },
-    clickables: {
-        11: {
-            title: "???",
-            display: "DO NOT CLICK. WILL RESET PROGRESS.",
-            canClick() { return true },
-            onClick() {
-                loadPresetSave((p) => {
-                });
-            }
-        }
-  }, // <--- Make sure there is a comma after the closing brace of microtabs!
+    }, // <--- Make sure there is a comma after the closing brace of microtabs!
 bars: {
         prestigeProgress: {
     direction: RIGHT,
