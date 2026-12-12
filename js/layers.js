@@ -173,7 +173,7 @@ addLayer("p", {
         // bodyStyle: { "background-color": "#111111" },
     },
     yes: {
-		title: "Path UNLOCKED."
+		title: "Path UNLOCKED.",
 		body() { return `Square: "And Square does it again!!!"<br>*Square just goes through the path.*` },
 		unlocked() { return hasUpgrade("p", 13) },
 },
