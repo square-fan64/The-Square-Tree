@@ -336,13 +336,14 @@ addLayer("sq", {
     branches: ["s"],
     layerShown() { return hasUpgrade("p", 13) || (player.sq && player.sq.unlocked) },
     update(diff) {
-        if (!player.sq.unlocked && hasUpgrade("p", 13)) {
-            player.sq.unlocked = true
-        }
-        if (hasMilestone("sq", 1)) {
-            player.sq.points = player.sq.points.add(new Decimal(1).times(diff))
-        }
-    },
+    if (!player.sq.unlocked && hasUpgrade("p", 13)) {
+        player.sq.unlocked = true
+    }
+    let gen = new Decimal(0)
+    if (hasMilestone("sq", 1)) gen = gen.add(1)
+    if (hasUpgrade("sq", 11)) gen = gen.add(1)
+    player.sq.points = player.sq.points.add(gen.times(tmp.sq.gainMult).times(diff))
+},
     milestones: {
         0: {
             requirementDescription: "10 Prestige Points",
