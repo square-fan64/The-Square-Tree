@@ -168,6 +168,12 @@ addLayer("h", {
                 tooltip: "Prestige ONCE.",
                 onComplete() { player.h.points = player.h.points.add(1) },
             },
+		    14: {
+                name: "10 ISN'T a lot.",
+                done() { return player.p.points.gte(10) },
+                tooltip: "Get 10 unspent prestige points.",
+                onComplete() { player.h.points = player.h.points.add(1) },
+            },
         },
          microtabs: {
         stuff: {
@@ -349,8 +355,12 @@ addLayer("sq", {
 		12: {
 			title: "PRESTIGE POINTS BOOST SQUARE POWER (whyyy)",
 			description: "Prestige Points boost Square Power.",
-			cost: new Decimal(75)
-    },
+			cost: new Decimal(75),
+			effect() {
+               return player.p.points.add(1).pow(0.5) }
+
+        },
+	},
     doReset(resettingLayer) {
         if (layers[resettingLayer].row <= this.row) return;
         layerDataReset("sq", ["unlocked", "milestones", "upgrades"])
@@ -414,6 +424,7 @@ addLayer("b", {
 	buyables: {
 		11: {
 			title: "Booster I",
+			style: boosterCardStyle,
 			cost(x) {
 				return new Decimal(10).times(Decimal.pow(3, x))
 			},
@@ -436,6 +447,7 @@ addLayer("b", {
 		},
 		12: {
 			title: "Booster II",
+			style: boosterCardStyle,
 			cost(x) {
 				return new Decimal(50).times(Decimal.pow(4, x))
 			},
@@ -458,6 +470,7 @@ addLayer("b", {
 		},
 		13: {
 			title: "Booster III",
+			style: boosterCardStyle,
 			cost(x) {
 				return new Decimal(250).times(Decimal.pow(5, x))
 			},
