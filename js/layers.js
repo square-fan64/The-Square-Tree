@@ -201,8 +201,6 @@ addLayer("h", {
                     ["display-text", "See all stuff here!"],
                     "blank",
                     ["display-text", function() { return "Total Time Played: " + formatTime(player.timePlayed) }],
-                    ["display-text", function() { return "Best Points: " + format(player.bestPoints) }],
-                    ["display-text", function() { return "Total Points: " + format(player.totalPoints) }],
                     "blank",
                     ["bar", "prestigeProgress"],
                     "blank",
