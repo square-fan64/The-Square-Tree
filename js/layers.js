@@ -502,6 +502,57 @@ addLayer("b", {
 		},
 })
 
+addLayer("dev", {
+    name: "Dev Tools",
+    symbol: "DEV",
+    position: 0,
+    row: "side",
+    color: "#ff4444",
+    startData() { return {
+        unlocked: true,
+        points: new Decimal(0),
+    }},
+    type: "none",
+    layerShown() { return player.devMode },
+    tabFormat: [
+        ["display-text", function() { return "Dev Speed: " + format(player.devSpeed || 1) + "x" }],
+        "blank",
+        "clickables",
+    ],
+    clickables: {
+        11: {
+            title: "Speed: 1x",
+            canClick() { return true },
+            onClick() { player.devSpeed = 1 },
+        },
+        12: {
+            title: "Speed: 10x",
+            canClick() { return true },
+            onClick() { player.devSpeed = 10 },
+        },
+        13: {
+            title: "Speed: 100x",
+            canClick() { return true },
+            onClick() { player.devSpeed = 100 },
+        },
+        21: {
+            title: "x10 Points",
+            canClick() { return true },
+            onClick() { player.points = player.points.mult(10) },
+        },
+        22: {
+            title: "x10 Prestige",
+            canClick() { return true },
+            onClick() { player.p.points = player.p.points.mult(10) },
+        },
+        23: {
+            title: "Unlock Boosters",
+            canClick() { return true },
+            onClick() { player.b.unlocked = true },
+        },
+    },
+})
+
 
 
 			
