@@ -104,7 +104,7 @@ function fixOldSave(oldVersion) {
 
 // Add this at the very bottom of js/mod.js:
 document.addEventListener("keydown", function(e) {
-    if (e.key === "~" || e.code === "Backquote") {
+    if (typeof player !== "undefined" && player && (e.key === "~" || e.code === "Backquote")) {
         player.devMode = !player.devMode
     }
 })
