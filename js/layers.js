@@ -504,7 +504,7 @@ addLayer("b", {
 
 addLayer("dev", {
     name: "Dev Tools",
-    symbol: "DEV",
+    symbol: "~",
     position: 0,
     row: "side",
     color: "#ff4444",
