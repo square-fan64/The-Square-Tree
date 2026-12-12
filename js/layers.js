@@ -421,6 +421,7 @@ addLayer("b", {
 				player.b.points = player.b.points.add(gain)
 			},
 		},
+	},
 	buyables: {
 		11: {
 			title: "Booster I",
