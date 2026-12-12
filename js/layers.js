@@ -188,14 +188,6 @@ addLayer("h", {
                     "achievements",
                 ],
             },
-            "Savebank": {
-                content: [
-                    "blank",
-                    ["display-text", "Click a preset save below to load that point in the game."],
-                    "blank",
-                    "clickables",
-                ],
-            },
             "Statistics": {
                 content: [
                     "blank",
