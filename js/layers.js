@@ -84,7 +84,7 @@ unlocked() { return hasMilestone("sq", 0) }
 	infoboxes: {
     lore: {
         title: "Squares",
-        body() { return "Square: "Ahh, another day, FIRST DAY OF BEING A CELESTIAL!"<br>*Square gets set up for ♫ Science! ♫*<br>Square: "Now, I'm sure the others are waiting! No time to lose!"" },
+        body() { return `Square: "Ahh, another day, FIRST DAY OF BEING A CELESTIAL!"<br>*Square gets set up for ♫ Science! ♫*<br>Square: "Now, I'm sure the others are waiting! No time to lose!"` },
         // Optional:
         // unlocked() { return true },
         // titleStyle: { "color": "#00FFFF" },
@@ -166,7 +166,7 @@ addLayer("p", {
 		infoboxes: {
     lore: {
         title: "Prestige",
-        body() { return "Square: "Wait, what are you doing here, Atomic?"<br>Atomic: "Oh you know, just daily patr─"<br>*Square interupts atomic.*<br>Square: "No time! I've got layers to do!"<br>Atomic: "Well, since you want to be PART of the Celestial Team, I've bult my lab, and your desk with it!."<br>Square: "Gee, well thanks! I'll try set that up."" },
+        body() { return `Square: "Wait, what are you doing here, Atomic?"<br>Atomic: "Oh you know, just daily patr─"<br>*Square interupts atomic.*<br>Square: "No time! I've got layers to do!"<br>Atomic: "Well, since you want to be PART of the Celestial Team, I've bult my lab, and your desk with it!."<br>Square: "Gee, well thanks! I'll try set that up."` },
         // Optional:
         // unlocked() { return true },
         // titleStyle: { "color": "#00FFFF" },
@@ -174,7 +174,7 @@ addLayer("p", {
     },
     yes: {
 		title: "Path UNLOCKED."
-		body() { return "Square: "And Square does it again!!!"<br>*Square just goes through the path.*" },
+		body() { return `Square: "And Square does it again!!!"<br>*Square just goes through the path.*` },
 		unlocked() { return hasUpgrade("p", 13) },
 },
 
