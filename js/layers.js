@@ -538,12 +538,12 @@ addLayer("dev", {
         21: {
             title: "x10 Points",
             canClick() { return true },
-            onClick() { player.points = player.points.mult(10) },
+            onClick() { player.points = player.points.times(10) },
         },
         22: {
             title: "x10 Prestige",
             canClick() { return true },
-            onClick() { player.p.points = player.p.points.mult(10) },
+            onClick() { player.p.points = player.p.points.times(10) },
         },
         23: {
             title: "Unlock Boosters",
