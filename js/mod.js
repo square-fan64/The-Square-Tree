@@ -71,7 +71,6 @@ function addedPlayerData() { return {
 var displayThings = [
 	function() { return "Best points: " + format(player.bestPoints) },
 	function() { return "Total points: " + format(player.totalPoints) },
-	}
 ]    // Inside update(diff):
 
 
