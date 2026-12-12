@@ -321,6 +321,16 @@ addLayer("sq", {
     ],
     color: "#00FFFF",
     resource: "square power",
+	    gainMult() { // Calculate the multiplier for main currency from bonuses
+        let mult = new Decimal(1)
+
+        // Make Prestige Points boost Square's currency
+        if (player.p.points.gte(1)) {
+            mult = mult.times(player.p.points.add(1).pow(0.5)) // Example: sqrt(PP + 1)
+        }
+
+        return mult
+    },
     type: "none",
     row: 0,
     branches: ["s"],
