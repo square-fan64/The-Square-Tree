@@ -63,17 +63,10 @@ function getPointGen() {
 
 // You can add non-layer related variables that should to into "player" and be saved here, along with default values
 function addedPlayerData() { return {
-    bestPoints: new Decimal(0),
-    totalPoints: new Decimal(0),
 	devMode: false,
 }
 }
 
-// Display extra things at the top of the page
-var displayThings = [
-	function() { return "Best points: " + format(player.bestPoints) },
-	function() { return "Total points: " + format(player.totalPoints) },
-]    // Inside update(diff):
 
 
 
