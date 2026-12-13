@@ -80,24 +80,21 @@ function isEndgame() {
 // Less important things beyond this point!
 
 // Style for the background, can be a function
-var backgroundStyle = {
+var displayThings = []
 
+function isEndgame() {
+    return player.points.gte(new Decimal("1e10000000"))
 }
 
-// You can change this if you have things that can be messed up by long tick lengths
+var backgroundStyle = {}
+
 function maxTickLength() {
-	return(3600) // Default is 1 hour which is just arbitrarily large
+    return (3600)
 }
 
-// Use this if you need to undo inflation from an older version. If the version is older than the version that fixed the issue,
-// you can cap their current resources with this.
 function fixOldSave(oldVersion) {
-    hardReset()
 }
 
-
-
-// Add this at the very bottom of js/mod.js:
 document.addEventListener("keydown", function(e) {
     if (typeof player !== "undefined" && player && (e.key === "~" || e.code === "Backquote")) {
         player.devMode = !player.devMode
