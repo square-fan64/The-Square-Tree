@@ -152,7 +152,8 @@ addLayer("p", {
             cost: new Decimal(4),
             onPurchase() {
                 player.sq.unlocked = true
-            },
+            }
+		},
 		21: {
 			title: "How to NOT make a Booster layer.",
 			description: "Warning: Contains a reference :P. Unlock Boosters. IN A DIFFERENT TYPE.",
@@ -177,7 +178,7 @@ addLayer("p", {
 		body() { return `Square: "And Square does it again!!!"<br>*Square just goes through the path.*` },
 		unlocked() { return hasUpgrade("p", 13) },
 },
-
+		}
 })
 // --------------NON-RESSETABLE------------------------------------------------
 addLayer("h", {
