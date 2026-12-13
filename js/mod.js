@@ -13,8 +13,8 @@ let modInfo = {
 
 // Set your version in num and name
 let VERSION = {
-	num: "0.2",
-	name: "Square's arrival",
+	num: "0.2.1",
+	name: "Boosters",
 }
 
 let changelog = `<h1>Changelog:</h1><br>
@@ -92,7 +92,9 @@ function maxTickLength() {
 // Use this if you need to undo inflation from an older version. If the version is older than the version that fixed the issue,
 // you can cap their current resources with this.
 function fixOldSave(oldVersion) {
+    hardReset()
 }
+
 
 
 // Add this at the very bottom of js/mod.js:
