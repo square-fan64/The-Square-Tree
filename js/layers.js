@@ -100,7 +100,7 @@ addLayer("p", {
     "main-display",
     "prestige-button",
     "blank",
-    ["infobox", "lore"],
+    ["infobox", "lore", "yes"],
     "blank",
     "upgrades",
 ],
@@ -574,4 +574,18 @@ addLayer("dev", {
         },
     },
 })
+//------------------------------SUB-CURRENCY--------------------------------
+        // ... end of buyables in layer "b"
+        13: {
+            // ... Booster III code
+        },
+    },
+}) // <-- Closes addLayer("b", ...)
 
+function getBoosterPowerGain() {
+    if (player.p.points.lt(100)) return new Decimal(0)
+    let gain = player.p.points.div(100).pow(0.5)
+    // Apply Booster III effect (buyable 13 in layer "b")
+    gain = gain.times(buyableEffect("b", 13))
+    return gain.floor()
+}
