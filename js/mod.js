@@ -67,7 +67,7 @@ function addedPlayerData() { return {
 }
 }
 
-
+var displayThings = []
 
 
 // Determines when the game "ends"
