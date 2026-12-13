@@ -80,11 +80,6 @@ function isEndgame() {
 // Less important things beyond this point!
 
 // Style for the background, can be a function
-var displayThings = []
-
-function isEndgame() {
-    return player.points.gte(new Decimal("1e10000000"))
-}
 
 var backgroundStyle = {}
 
