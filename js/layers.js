@@ -417,9 +417,9 @@ addLayer("b", {
 	type: "none",
 	row: 1,
 	branches: ["p"],
-	layerShown() {
-		return hasUpgrade("p", 21) || player.b.unlocked
-	},
+	    layerShown() {
+        return hasUpgrade("p", 21) || (player.b && player.b.unlocked)
+    },
 	doReset(resettingLayer) {
 		// Non-resettable
 	},
@@ -578,24 +578,3 @@ addLayer("dev", {
     },
 })
 
-
-
-			
-// Put this helper function at the top or bottom of layers.js
-function loadPresetSave(setupFn) {
-    // 1. Generate a brand-new player object using the CURRENT game version's structure
-    let freshPlayer = getStartPlayer();
-    
-       // 2. Keep the player on the Savebank tab so the UI doesn't jump away
-    freshPlayer.tab = "tree-tab";
-    if (!freshPlayer.subtabs.h) freshPlayer.subtabs.h = {};
-    freshPlayer.subtabs.h.stuff = "Savebank";
-
-    // 3. Apply the specific progress for this checkpoint
-    setupFn(freshPlayer);
-
-    // 4. Load it cleanly through TMT's save system
-    player = freshPlayer;
-    save();
-    window.location.reload();
-}
