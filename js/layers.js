@@ -222,6 +222,12 @@ addLayer("h", {
                 tooltip: "Get 10 unspent prestige points.",
                 onComplete() { player.h.points = player.h.points.add(1) },
             },
+			15: {
+				name: "WE ARE WE ARE TE─",
+				done() { return player.s.points.gte(1e4) },
+				tooltip: "Get 1e4 Squares. Don't question the title if I were you.",
+				onComlete() { player.h.points = player.h.points.add(1) },
+		    },
         },
          microtabs: {
         stuff: {
