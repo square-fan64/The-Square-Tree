@@ -245,7 +245,7 @@ addLayer("h", {
                         let p = player.points
                         if (p.lte(0)) return "If every point were a Planck volume, you wouldn't have anything yet."
                         if (p.gte("1e100000")) {
-                            let secs = p.log10().div(3)
+                            let secs = Decimal.div(p.log10(), 3)
                             return "If you wrote 3 numbers a second, it would take you " + formatTime(secs) + " to write down your point amount."
                         }
                         if (p.lt("2.82e9")) return "If every point were " + format(Decimal.div("2.82e9", p)) + " cubic attometers, you would have enough to make a proton."
@@ -398,16 +398,11 @@ addLayer("sq", {
 
         },
 	},
-    doReset(resettingLayer) {
-        if (layers[resettingLayer].row <= this.row) return;
-        layerDataReset("sq", ["unlocked", "milestones", "upgrades"])
-    },
-})function getBoosterPowerGain() {
-    if (player.p.points.lt(1)) return new Decimal(0)
-    let gain = player.p.points.pow(0.5)
-    if (getBuyableAmount("b", 13).gt(0)) gain = gain.times(buyableEffect("b", 13))
-    return gain.floor()
+doReset(resettingLayer) {
+    if (layers[resettingLayer].row <= this.row) return;
+    layerDataReset("sq", ["unlocked", "milestones", "upgrades"])
 }
+})
 
 addLayer("b", {
     name: "Boosters",
