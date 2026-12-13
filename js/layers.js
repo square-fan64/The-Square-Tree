@@ -575,12 +575,6 @@ addLayer("dev", {
     },
 })
 //------------------------------SUB-CURRENCY--------------------------------
-        // ... end of buyables in layer "b"
-        13: {
-            // ... Booster III code
-        },
-    },
-}) // <-- Closes addLayer("b", ...)
 
 function getBoosterPowerGain() {
     if (player.p.points.lt(100)) return new Decimal(0)
