@@ -6,7 +6,7 @@ addLayer("s", {
     "main-display",
     "prestige-button",
     "blank",
-    ["infobox", "lore"],
+    ["infobox", "yawn"],
     "blank",
     "upgrades",
 ],
@@ -82,7 +82,7 @@ unlocked() { return hasMilestone("sq", 0) }
 			
     },
 	infoboxes: {
-    lore: {
+    yawn: {
         title: "Squares",
         body() { return `Square: "Ahh, another day, FIRST DAY OF BEING A CELESTIAL!"<br>*Square gets set up for ♫ Science! ♫*<br>Square: "Now, I'm sure the others are waiting! No time to lose!"` },
         // Optional:
@@ -116,11 +116,13 @@ addLayer("p", {
     baseResource: "squares", // Name of resource prestige is based on
     baseAmount() { return player.s.points }, // Get the current amount of baseResource
     type: "normal", // normal: cost to gain currency depends on amount gained. static: cost depends on how much you already have
-    exponent: 0.5,
-    gainMult() {
+    exponent: 0.5,   
+	gainMult() {
         let mult = new Decimal(1)
+        if (hasUpgrade("sq", 12)) mult = mult.times(upgradeEffect("sq", 12))
         return mult
     },
+
     gainExp() {
         return new Decimal(1)
     },
