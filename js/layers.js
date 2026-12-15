@@ -191,6 +191,60 @@ addLayer("p", {
 		unlocked() { return hasUpgrade("p", 13) },
 },
 		}
+    buyables: {
+        11: {
+            title: "Deep Forestry",
+		    unlocked() { return player.n.trees.gte(1) || getBuyableAmount(this.layer, this.id).gte(1) },
+            cost(x) { return new Decimal(1e4).times(Decimal.pow(10, x)) },
+            display() {
+                return `Delays the Tree softcap by +2 trees per level.\n\n` +
+                    `Level: ${formatWhole(getBuyableAmount(this.layer, this.id))}\n` +
+                    `Effect: +${formatWhole(buyableEffect(this.layer, this.id))} trees\n` +
+                    `Cost: ${format(tmp[this.layer].buyables[this.id].cost)} prestige points`
+            },
+            canAfford() { return player.p.points.gte(tmp[this.layer].buyables[this.id].cost) },
+            buy() {
+                player.p.points = player.p.points.sub(tmp[this.layer].buyables[this.id].cost)
+                setBuyableAmount(this.layer, this.id, getBuyableAmount(this.layer, this.id).add(1))
+            },
+            effect(x) { return x.times(2) },
+        },
+        12: {
+            title: "Arborist's Plan",
+			unlocked() { return player.n.trees.gte(1) || getBuyableAmount(this.layer, this.id).gte(1) },
+            cost(x) { return new Decimal(1e5).times(Decimal.pow(25, x)) },
+            display() {
+                return `Increases softcapped tree exponent by +0.05 per level.\n\n` +
+                    `Level: ${formatWhole(getBuyableAmount(this.layer, this.id))}\n` +
+                    `Effect: +${format(buyableEffect(this.layer, this.id))}\n` +
+                    `Cost: ${format(tmp[this.layer].buyables[this.id].cost)} prestige points`
+            },
+            canAfford() { return player.p.points.gte(tmp[this.layer].buyables[this.id].cost) },
+            buy() {
+                player.p.points = player.p.points.sub(tmp[this.layer].buyables[this.id].cost)
+                setBuyableAmount(this.layer, this.id, getBuyableAmount(this.layer, this.id).add(1))
+            },
+            effect(x) { return x.times(0.05) },
+            purchaseLimit: 8, // Caps exponent boost at +0.40 (so 0.50 -> 0.90 max)
+        },
+        13: {
+            title: "Botanical Research",
+		    unlocked() { return player.n.trees.gte(1) || getBuyableAmount(this.layer, this.id).gte(1) },
+            cost(x) { return new Decimal(5e4).times(Decimal.pow(15, x)) },
+            display() {
+                return `Doubles leaf generation per level.\n\n` +
+                    `Level: ${formatWhole(getBuyableAmount(this.layer, this.id))}\n` +
+                    `Effect: x${format(buyableEffect(this.layer, this.id))}\n` +
+                    `Cost: ${format(tmp[this.layer].buyables[this.id].cost)} prestige points`
+            },
+            canAfford() { return player.p.points.gte(tmp[this.layer].buyables[this.id].cost) },
+            buy() {
+                player.p.points = player.p.points.sub(tmp[this.layer].buyables[this.id].cost)
+                setBuyableAmount(this.layer, this.id, getBuyableAmount(this.layer, this.id).add(1))
+            },
+            effect(x) { return Decimal.pow(2, x) },
+        },
+    },
 })
 addLayer("n", {
     name: "nature",
@@ -279,6 +333,18 @@ addLayer("n", {
                 player.n.trees = player.n.trees.add(1)
             }
         }
+    },
+	    treeEffect() {
+        // Starts at 10 trees, extended by levels of Prestige buyables (e.g., buyable 11)
+        let softcapStart = new Decimal(10).add(buyableEffect("p", 11))
+        let effTrees = player.n.trees
+
+        // Softcaps tree count past softcapStart (raises excess trees to ^0.5)
+        if (effTrees.gt(softcapStart)) {
+            effTrees = softcapStart.add(effTrees.sub(softcapStart).pow(0.5))
+        }
+
+        return Decimal.pow(1.5, effTrees)
     },
     // -----------------------------------
 
