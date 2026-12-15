@@ -295,20 +295,27 @@ addLayer("n", {
     // --- SAPLINGS -> LEAVES -> TREES ---
     leafGain() {
         if (!player.n.unlocked || player.n.points.lte(0)) return new Decimal(0)
-        // Base 1 leaf/sec per Sapling
         let gain = player.n.points
         if (hasUpgrade("n", 11)) gain = gain.times(2)
         if (hasUpgrade("n", 12)) gain = gain.times(upgradeEffect("n", 12))
+        gain = gain.times(buyableEffect("p", 13)) // Hooks up Botanical Research
+
+        // --- LEAVES SOFTCAP ---
+        let leafSoftcapStart = new Decimal(1e4) // Softcaps leaves/sec past 10,000
+        if (gain.gt(leafSoftcapStart)) {
+            gain = leafSoftcapStart.times(gain.div(leafSoftcapStart).pow(0.5))
+        }
+
         return gain
     },
+
     leafCap() {
         let cap = new Decimal(10).times(Decimal.pow(1.5, player.n.trees))
         if (hasUpgrade("n", 13)) cap = cap.div(upgradeEffect("n", 13))
         return cap
     },
-    treeEffect() {
-        return Decimal.pow(1.5, player.n.trees)
-    },
+    // DELETE THE OLD treeEffect() THAT WAS HERE!
+
     bars: {
         leafBar: {
             direction: RIGHT,
@@ -336,20 +343,21 @@ addLayer("n", {
                 player.n.trees = player.n.trees.add(1)
             }
         }
-    },
-    treeEffect() {
-        // Starts at 10 trees, extended by levels of Prestige buyables (e.g., buyable 11)
+    },  
+	treeEffect() {
+        // Starts at 10 trees, extended by Buyable 11 (+2 per level)
         let softcapStart = new Decimal(10).add(buyableEffect("p", 11))
+        // Starts at ^0.5, increased by Buyable 12 (+0.05 per level)
+        let softcapExp = new Decimal(0.5).add(buyableEffect("p", 12))
         let effTrees = player.n.trees
 
-        // Softcaps tree count past softcapStart (raises excess trees to ^0.5)
         if (effTrees.gt(softcapStart)) {
-            effTrees = softcapStart.add(effTrees.sub(softcapStart).pow(0.5))
+            effTrees = softcapStart.add(effTrees.sub(softcapStart).pow(softcapExp))
         }
 
-        // Changed base from 1.5 to 1.2 to dim the tree effect
         return Decimal.pow(1.2, effTrees)
     },
+
     // -----------------------------------
 
     row: 2,
