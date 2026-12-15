@@ -21,9 +21,10 @@ addLayer("s", {
     baseAmount() { return player.points },
     type: "normal",
     exponent: 0.5,
-    gainMult() {
-        let mult = new Decimal(1)
+    gainMult() {        
+		let mult = new Decimal(1)
         if (hasUpgrade("s", 14)) mult = mult.times(upgradeEffect("s", 14))
+        if (player.n.unlocked) mult = mult.times(tmp.n.treeEffect) // <--- ADD THIS LINE
         return mult
     },
     gainExp() {
