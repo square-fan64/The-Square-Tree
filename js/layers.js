@@ -247,14 +247,17 @@ addLayer("h", {
                 ],
             },
             "Statistics": {
-                content: [
-                    "blank",
-                    ["display-text", "See all stuff here!"],
-                    "blank",
-                    ["display-text", function() { return "Total Time Played: " + formatTime(player.timePlayed) }],
-                    "blank",
-                    ["bar", "prestigeProgress", "spaceifyProgress"],
-                    "blank",
+                        content: [
+                            "blank",
+                            ["display-text", "See all stuff here!"],
+                            "blank",
+                            ["display-text", function() { return "Total Time Played: " + formatTime(player.timePlayed) }],
+                            "blank",
+                            ["bar", "prestigeProgress"],
+                            "blank",
+                            ["bar", "spaceifyProgress"],
+                            "blank",
+
                     ["display-text", function() {
                         let p = player.points
                         if (p.lte(0)) return "If every point were a Planck volume, you wouldn't have anything yet."
