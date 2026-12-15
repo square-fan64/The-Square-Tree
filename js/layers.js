@@ -226,13 +226,13 @@ addLayer("h", {
 				name: "WE ARE WE ARE TE─",
 				done() { return player.s.points.gte(1e4) },
 				tooltip: "Get 1e4 Squares. Don't question the title if I were you.",
-				onComlete() { player.h.points = player.h.points.add(1) },
+				onComplete() { player.h.points = player.h.points.add(1) },
 		    },
 			16: {
 				name: "Is BOOSTERS okay???",
 				done() { return player.b.points.gte(1) },
 				tooltip: "Drain all your PP for 1 BOOSTER POWER",
-				onComlete() { player.h.points = player.h.points.add(1) },
+				onComplete() { player.h.points = player.h.points.add(1) },
 		    },
         },
          microtabs: {
