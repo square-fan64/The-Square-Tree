@@ -183,6 +183,131 @@ addLayer("p", {
 },
 		}
 })
+addLayer("n", {
+    name: "nature",
+    symbol: "N",
+    position: 0,
+    tabFormat: [
+        "main-display",
+        "prestige-button",
+        "blank",
+        ["display-text", function() {
+            return `Your <b>${formatWhole(player.n.points)}</b> saplings are generating <b>+${format(tmp.n.leafGain)}</b> leaves/sec.`
+        }],
+        "blank",
+        ["bar", "leafBar"],
+        "blank",
+        ["display-text", function() {
+            return `You have <h2 style="color: #228B22; text-shadow: 0px 0px 10px #228B22">${formatWhole(player.n.trees)}</h2> trees, boosting Square gain by <b>${format(tmp.n.treeEffect)}x</b>.`
+        }],
+        "blank",
+        "upgrades",
+    ],
+    startData() { return {
+        unlocked: false,
+        points: new Decimal(0), // This is now Saplings!
+        leaves: new Decimal(0),
+        trees: new Decimal(0),
+    }},
+    color: "#228B22",
+    requires: new Decimal(100), // Squares required for your 1st sapling
+    resource: "saplings",
+    baseResource: "squares",
+    baseAmount() { return player.s.points },
+    type: "static",
+    exponent: 1.5, // Static cost scaling (100 * 100^(saplings^1.5) — adjust to taste!)
+    base: 5, // Cost multiplier per sapling (e.g., 100, 500, 2500...)
+    gainMult() {
+        let mult = new Decimal(1) // Divides static requirement when > 1
+        return mult
+    },
+    gainExp() {
+        return new Decimal(1)
+    },
+
+    // --- SAPLINGS -> LEAVES -> TREES ---
+    leafGain() {
+        if (!player.n.unlocked || player.n.points.lte(0)) return new Decimal(0)
+        // Base 1 leaf/sec per Sapling
+        let gain = player.n.points
+        if (hasUpgrade("n", 11)) gain = gain.times(2)
+        if (hasUpgrade("n", 12)) gain = gain.times(upgradeEffect("n", 12))
+        return gain
+    },
+    leafCap() {
+        let cap = new Decimal(10).times(Decimal.pow(1.5, player.n.trees))
+        if (hasUpgrade("n", 13)) cap = cap.div(upgradeEffect("n", 13))
+        return cap
+    },
+    treeEffect() {
+        return Decimal.pow(1.5, player.n.trees)
+    },
+    bars: {
+        leafBar: {
+            direction: RIGHT,
+            width: 300,
+            height: 30,
+            progress() { return player.n.leaves.div(tmp.n.leafCap) },
+            display() {
+                return `${format(player.n.leaves)} / ${format(tmp.n.leafCap)} Leaves`
+            },
+            fillStyle: {'background-color': "#32CD32"},
+        },
+    },
+    update(diff) {
+        if (!player.n.unlocked) return
+        player.n.leaves = player.n.leaves.add(tmp.n.leafGain.times(diff))
+
+        if (player.n.leaves.gte(tmp.n.leafCap)) {
+            if (hasUpgrade("n", 14)) {
+                while (player.n.leaves.gte(tmp.n.leafCap)) {
+                    player.n.leaves = player.n.leaves.sub(tmp.n.leafCap)
+                    player.n.trees = player.n.trees.add(1)
+                }
+            } else {
+                player.n.leaves = new Decimal(0)
+                player.n.trees = player.n.trees.add(1)
+            }
+        }
+    },
+    // -----------------------------------
+
+    row: 1,
+    hotkeys: [
+        {key: "n", description: "N: Reset for Saplings", onPress(){if (canReset(this.layer)) doReset(this.layer)}},
+    ],
+    layerShown(){ return hasUpgrade("s", 15) || player.n.unlocked },
+    upgrades: {
+        11: {
+            title: "Fertile Soil",
+            description: "Saplings produce 2x more leaves.",
+            cost: new Decimal(2), // Costs 2 saplings
+        },
+        12: {
+            title: "Forest Ecosystem",
+            description: "Trees boost sapling leaf production.",
+            cost: new Decimal(3),
+            effect() {
+                return player.n.trees.add(1).pow(0.75)
+            },
+            effectDisplay() { return format(upgradeEffect(this.layer, this.id)) + "x" },
+        },
+        13: {
+            title: "Pruning",
+            description: "Reduce the leaf requirement for trees based on saplings.",
+            cost: new Decimal(5),
+            effect() {
+                return player.n.points.add(1).pow(0.3)
+            },
+            effectDisplay() { return "/" + format(upgradeEffect(this.layer, this.id)) },
+        },
+        14: {
+            title: "Overgrowth",
+            description: "Grow multiple trees per tick instead of resetting excess leaves to 0.",
+            cost: new Decimal(8),
+        },
+    },
+})
 // --------------NON-RESSETABLE------------------------------------------------
 addLayer("h", {
     startData() { return {
