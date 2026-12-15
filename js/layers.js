@@ -253,7 +253,7 @@ addLayer("h", {
                     "blank",
                     ["display-text", function() { return "Total Time Played: " + formatTime(player.timePlayed) }],
                     "blank",
-                    ["bar", "prestigeProgress"],
+                    ["bar", "prestigeProgress", "spaceifyProgress"],
                     "blank",
                     ["display-text", function() {
                         let p = player.points
