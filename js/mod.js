@@ -18,7 +18,11 @@ let VERSION = {
 }
 
 let changelog = `<h1>Changelog:</h1><br>
-      <h3>v0.2: The Square's Update</h3><br>
+      <h3>v0.2.2: L─Leafy?!</h3><br>
+	  - Added Saplings. <br>
+	  - Added leaf feature. Credit to icecreamdudes for that. Again! Yes, AGAIN!<br>
+	  - A hint for Spaceify being added.
+      <h3>v0.2.1: GIMME A BOOST</h3><br>
 	  - Added Boosters <br>
 	  - Added its buyables.<br>
       <h3>v0.2: The Square's Update</h3><br>
