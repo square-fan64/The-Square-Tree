@@ -165,7 +165,16 @@ addLayer("p", {
 				player.b.unlocked = true },
 			unlocked() { return hasUpgrade("p", 13)
         },
-      }
+      },
+		22: {
+			title: "Why do I feel like Leafy will appear...",
+			description: "Unlock Saplings!",
+			cost: new Decimal(250),
+			onPurchase() {
+			   player.n.unlocked = true },
+			unlocked() { return hasUpgrade("p", 13)
+					   }
+		},
 	},
 		infoboxes: {
     lore: {
@@ -272,11 +281,11 @@ addLayer("n", {
     },
     // -----------------------------------
 
-    row: 1,
+    row: 2,
     hotkeys: [
         {key: "n", description: "N: Reset for Saplings", onPress(){if (canReset(this.layer)) doReset(this.layer)}},
     ],
-    layerShown(){ return hasUpgrade("s", 15) || player.n.unlocked },
+    layerShown(){ return hasUpgrade("p", 22) || player.n.unlocked },
     upgrades: {
         11: {
             title: "Fertile Soil",
