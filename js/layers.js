@@ -335,9 +335,6 @@ progress() {
             direction: RIGHT,
             width: 300,
             height: 30,
-            unlocked() {
-                return player.points.gte("1.79e308")
-            },
             progress() {
                 return player.points.max(1).log10().div(308.25).min(1)
             },
