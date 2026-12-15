@@ -221,8 +221,9 @@ addLayer("n", {
     color: "#228B22",
     requires: new Decimal(100), // Squares required for your 1st sapling
     resource: "saplings",
-    baseResource: "squares",
-    baseAmount() { return player.s.points },
+    baseResource: "prestige points",
+    baseAmount() { return player.p.points },
+	branches: ["p"],
     type: "static",
     exponent: 1.5, // Static cost scaling (100 * 100^(saplings^1.5) — adjust to taste!)
     base: 5, // Cost multiplier per sapling (e.g., 100, 500, 2500...)
