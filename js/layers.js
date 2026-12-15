@@ -100,8 +100,9 @@ addLayer("p", {
     "main-display",
     "prestige-button",
     "blank",
-    ["infobox", "lore", "yes"],
+    ["infobox", "lore"],
     "blank",
+	["infobox", "yes"],
     "upgrades",
 ],
     symbol: "P", // This appears on the layer's node. Default is the id with the first letter capitalized
