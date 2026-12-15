@@ -228,6 +228,12 @@ addLayer("h", {
 				tooltip: "Get 1e4 Squares. Don't question the title if I were you.",
 				onComlete() { player.h.points = player.h.points.add(1) },
 		    },
+			16: {
+				name: "Is BOOSTERS okay???",
+				done() { return player.b.points.gte(1) },
+				tooltip: "Drain all your PP for 1 BOOSTER POWER",
+				onComlete() { player.h.points = player.h.points.add(1) },
+		    },
         },
          microtabs: {
         stuff: {
@@ -321,6 +327,25 @@ progress() {
     baseStyle: { "background-color": "#222222" },
     textStyle: { "color": "#FFFFFF" }, // Fixed "colour" -> "color" (white reads better on blue)
      },
+	        spaceifyProgress: {
+            direction: RIGHT,
+            width: 300,
+            height: 30,
+            unlocked() {
+                return player.points.gte("1.79e308")
+            },
+            progress() {
+                return player.points.max(1).log10().div(308.25).min(1)
+            },
+            display() {
+                return "Spaceify Progress: " + format(player.points) + " / 1.79e308"
+            },
+            fillStyle: {
+                "background-color": "#3B0066" // Dark purple
+            },
+            baseStyle: { "background-color": "#111111" }, // Slightly darker track for contrast
+            textStyle: { "color": "#FFFFFF" },
+        },
 },
     tabFormat: [
         ["microtabs", "stuff"],
