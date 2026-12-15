@@ -104,6 +104,8 @@ addLayer("p", {
     "blank",
 	["infobox", "yes"],
     "upgrades",
+	"blank",
+	"buyables"
 ],
     symbol: "P", // This appears on the layer's node. Default is the id with the first letter capitalized
     position: 0, // Horizontal position within a row. By default it uses the layer id and sorts in alphabetical order
@@ -334,7 +336,7 @@ addLayer("n", {
             }
         }
     },
-	    treeEffect() {
+    treeEffect() {
         // Starts at 10 trees, extended by levels of Prestige buyables (e.g., buyable 11)
         let softcapStart = new Decimal(10).add(buyableEffect("p", 11))
         let effTrees = player.n.trees
@@ -344,7 +346,8 @@ addLayer("n", {
             effTrees = softcapStart.add(effTrees.sub(softcapStart).pow(0.5))
         }
 
-        return Decimal.pow(1.5, effTrees)
+        // Changed base from 1.5 to 1.2 to dim the tree effect
+        return Decimal.pow(1.2, effTrees)
     },
     // -----------------------------------
 
