@@ -190,7 +190,7 @@ addLayer("p", {
 		body() { return `Square: "And Square does it again!!!"<br>*Square just goes through the path.*` },
 		unlocked() { return hasUpgrade("p", 13) },
 },
-		}
+		},
     buyables: {
         11: {
             title: "Deep Forestry",
