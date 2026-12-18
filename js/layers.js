@@ -283,7 +283,7 @@ addLayer("n", {
 	branches: ["p"],
     type: "static",
     exponent: 1.5, // Static cost scaling (100 * 100^(saplings^1.5) — adjust to taste!)
-    base: 3, // Cost multiplier per sapling (e.g., 100, 500, 2500...)
+    base: 1.5, // Cost multiplier per sapling (e.g., 100, 500, 2500...)
     gainMult() {
         let mult = new Decimal(1) // Divides static requirement when > 1
         return mult
