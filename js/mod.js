@@ -13,11 +13,13 @@ let modInfo = {
 
 // Set your version in num and name
 let VERSION = {
-	num: "0.2.2",
-	name: "Are we leaves or something? [W.I.P]",
+	num: "0.2.2.1",
+	name: "Balancing",
 }
 
 let changelog = `<h1>Changelog:</h1><br>
+      <h3>v0.2.2.1: Balancing</h3><br>
+	  - Just rebalanced Saplings cost. <br>
       <h3>v0.2.2: L─Leafy?!</h3><br>
 	  - Added Saplings. <br>
 	  - Added leaf feature. Credit to icecreamdudes for that. Again! Yes, AGAIN!<br>
