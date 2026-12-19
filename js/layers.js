@@ -719,9 +719,6 @@ addLayer("b", {
     layerShown() {
         return hasUpgrade("p", 21) || (player.b && player.b.unlocked)
     },
-    doReset(resettingLayer) {
-        // Non-resettable
-    },
     update(diff) {
         if (!player.b.unlocked && hasUpgrade("p", 21)) {
             player.b.unlocked = true
