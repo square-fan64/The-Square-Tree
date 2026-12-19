@@ -21,12 +21,13 @@ addLayer("s", {
     baseAmount() { return player.points },
     type: "normal",
     exponent: 0.5,
-    gainMult() {        
-		let mult = new Decimal(1)
+       gainMult() {
+        let mult = new Decimal(1)
         if (hasUpgrade("s", 14)) mult = mult.times(upgradeEffect("s", 14))
-        if (player.n.unlocked) mult = mult.times(tmp.n.treeEffect) // <--- ADD THIS LINE
+        if (player.n && player.n.unlocked && tmp.n && tmp.n.treeEffect) mult = mult.times(tmp.n.treeEffect)
         return mult
     },
+
     gainExp() {
         return new Decimal(1)
     },
@@ -396,47 +397,20 @@ addLayer("n", {
         },
     },
 })
-addLayer("l3a", { // Replace "l3a" with your first layer ID (e.g., "t" for Time)
+addLayer("l3a", {
     name: "Layer A",
     symbol: "α",
-    position: 0, // Left side of the split
-    row: 3,      // Set to 2 if Boosters ("b") is row: 1; set to 3 if Boosters is row: 2
+    position: 0,
+    row: 3, // Change to 2 if you want them on the same row as Nature ("n")
     startData() { return {
         unlocked: false,
         points: new Decimal(0),
     }},
     color: "#4BDC13",
-    requires: new Decimal(15),      // Boosters required to perform this reset
-    resource: "alpha points",       // Currency gained on reset
-    baseResource: "boosters",       // Displays "boosters" on the reset button
-    baseAmount() { return player.b.points }, // Resets based on your Booster count
-    type: "normal",                 // Use "static" if you want single-unit scaling like Boosters
-    exponent: 0.5,
-    gainMult() {
-        let mult = new Decimal(1)
-        return mult
-    },
-    gainExp() {
-        return new Decimal(1)
-    },
-    branches: ["b"], // Draws the connecting line directly to Boosters ("b")
-    layerShown() { return player.b.unlocked || player.l3a.unlocked },
-})
-
-addLayer("l3b", { // Replace "l3b" with your second layer ID (e.g., "s" for Space)
-    name: "Layer B",
-    symbol: "β",
-    position: 1, // Right side of the split
-    row: 3,      // Must match the row number of the layer above
-    startData() { return {
-        unlocked: false,
-        points: new Decimal(0),
-    }},
-    color: "#3399FF",
-    requires: new Decimal(15),      // Boosters required to perform this reset
-    resource: "beta points",
+    requires: new Decimal(15),
+    resource: "alpha points",
     baseResource: "boosters",
-    baseAmount() { return player.b.points },
+    baseAmount() { return player.b ? player.b.points : new Decimal(0) },
     type: "normal",
     exponent: 0.5,
     gainMult() {
@@ -446,8 +420,35 @@ addLayer("l3b", { // Replace "l3b" with your second layer ID (e.g., "s" for Spac
     gainExp() {
         return new Decimal(1)
     },
-    branches: ["l3a"], // Draws the connecting line directly to Boosters ("b")
-    layerShown() { return player.b.unlocked || player.l3b.unlocked },
+    branches: ["b"], // Connects directly to Boosters
+    layerShown() { return (player.b && player.b.unlocked) || (player.l3a && player.l3a.unlocked) },
+})
+
+addLayer("l3b", {
+    name: "Layer B",
+    symbol: "β",
+    position: 1,
+    row: 3, // Must match l3a's row
+    startData() { return {
+        unlocked: false,
+        points: new Decimal(0),
+    }},
+    color: "#3399FF",
+    requires: new Decimal(15),
+    resource: "beta points",
+    baseResource: "boosters",
+    baseAmount() { return player.b ? player.b.points : new Decimal(0) },
+    type: "normal",
+    exponent: 0.5,
+    gainMult() {
+        let mult = new Decimal(1)
+        return mult
+    },
+    gainExp() {
+        return new Decimal(1)
+    },
+    branches: ["b"], // Fixed: connects directly to Boosters instead of l3a
+    layerShown() { return (player.b && player.b.unlocked) || (player.l3b && player.l3b.unlocked) },
 })
 // --------------NON-RESSETABLE------------------------------------------------
 addLayer("h", {
@@ -817,6 +818,10 @@ addLayer("b", {
             },
         },
     },
+	doReset(resettingLayer) {
+    if (layers[resettingLayer].row <= this.row) return
+    layerDataReset(this.layer)
+},
 })
 
 
@@ -1043,7 +1048,7 @@ addLayer("hept", {
     layerShown() { return player.hept.unlocked },
     update(diff) {
         // Option A: Unlocks once a Row 4 layer is unlocked
-        let pastRow3 = (player.row4Layer && player.row4Layer.unlocked)
+let pastRow3 = (player.l3a && player.l3a.points.gte(10)) && (player.l3b && player.l3b.points.gte(10))
         
         // Option B (alternative): Unlocks once BOTH Row 3 split layers reach a milestone/point threshold
         // let pastRow3 = (player.layerA && player.layerA.points.gte(10)) && (player.layerB && player.layerB.points.gte(10))
