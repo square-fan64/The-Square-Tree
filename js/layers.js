@@ -886,7 +886,20 @@ addLayer("atomic", {
                                 <span style="color: #b366ff; font-size: 12px;">STATUS: ACTIVE • SIDE ROW</span><br><br>
                                 Keeper of the periodic elements and builder of the Celestial Lab. Uses her tech to detect Celestials anywhere.
                             </div>`
+                        } if (sel === "hept") {
+                        if (player.hept.unlocked) {
+                            return `<div style="border: 2px solid #a6a6a6; padding: 14px; border-radius: 10px; max-width: 440px; background: #1e1e1e; box-shadow: 0 0 15px rgba(180,180,180,0.25);">
+                                <b style="color: #d9d9d9; font-size: 17px;">&gt;_ Hept — Celestial of Code</b><br>
+                                <span style="color: #a6a6a6; font-size: 12px;">STATUS: ACTIVE • ROW 3</span><br><br>
+                                Thanks to Lai'tela, there is now a legendary coder who takes care of the system.
+                            </div>`
                         }
+                        return `<div style="border: 1px solid #555; padding: 14px; border-radius: 10px; max-width: 440px; background: #141414; color: #888;">
+                            <b style="font-size: 16px;">??? — Undetected Celestial</b><br><br>
+                            <i>Unlock Requirement:</i> Something to do with the console.
+                        </div>`
+                    }
+                    }
 
                         return ""
                     }],
@@ -930,7 +943,27 @@ addLayer("atomic", {
                     "box-shadow": "0 0 10px rgba(179,102,255,0.5)",
                 }
             },
+        }, 
+	        13: {
+            title() { return player.hept.unlocked ? "&gt;_<br>Hept" : "???<br>Locked" }, // <-- Line 937
+            display() { return player.hept.unlocked ? "Celestial of Code" : "Undetected" },
+            canClick() { return true },
+            onClick() { player.atomic.selectedCelestial = "hept" },
+            style() {
+                let active = player.atomic.selectedCelestial === "hept"
+                return {
+                    "background-color": player.hept.unlocked ? "#2b2b2b" : "#181818",
+                    "color": player.hept.unlocked ? "#d9d9d9" : "#666666",
+                    "border": active ? "2px solid #FFFFFF" : "1px solid #a6a6a6",
+                    "border-radius": "12px",
+                    "width": "135px",
+                    "height": "75px",
+                    "box-shadow": player.hept.unlocked ? "0 0 10px rgba(180,180,180,0.4)" : "none",
+                }
+            },
         },
+
+
     },
     tabFormat: [
         "main-display",
