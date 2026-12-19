@@ -410,7 +410,7 @@ addLayer("l3a", {
         gen2: new Decimal(0),
     }},
     color: "#4BDC13",
-    requires: new Decimal(10), // 10 saplings needed to reset for Alpha points
+    requires: new Decimal(5), // 10 saplings needed to reset for Alpha points
     resource: "alpha points",
     baseResource: "saplings",
     baseAmount() { return player.n ? player.n.points : new Decimal(0) },
