@@ -885,9 +885,9 @@ addLayer("atomic", {
                                 <b style="color: #d999ff; font-size: 17px;">※ Atomic — Celestial of OTHER Science</b><br>
                                 <span style="color: #b366ff; font-size: 12px;">STATUS: ACTIVE • SIDE ROW</span><br><br>
                                 Keeper of the periodic elements and builder of the Celestial Lab. Uses her tech to detect Celestials anywhere.
-                            </div>`
-                        } if (sel === "hept") {
-                        if (player.hept.unlocked) {
+                            </div>` }
+                              if (sel === "hept") {
+                        if (player.hept && player.hept.unlocked) {
                             return `<div style="border: 2px solid #a6a6a6; padding: 14px; border-radius: 10px; max-width: 440px; background: #1e1e1e; box-shadow: 0 0 15px rgba(180,180,180,0.25);">
                                 <b style="color: #d9d9d9; font-size: 17px;">&gt;_ Hept — Celestial of Code</b><br>
                                 <span style="color: #a6a6a6; font-size: 12px;">STATUS: ACTIVE • ROW 3</span><br><br>
@@ -899,10 +899,8 @@ addLayer("atomic", {
                             <i>Unlock Requirement:</i> Something to do with the console.
                         </div>`
                     }
-                    }
-
-                        return ""
-                    }],
+                    return ""
+                }],
                 ],
             },
         },
