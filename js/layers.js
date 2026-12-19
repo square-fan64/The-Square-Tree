@@ -917,6 +917,8 @@ addLayer("atomic", {
                         ["clickable", 11],
                         "blank",
                         ["clickable", 12],
+						"blank",
+						["clickable", 13],
                     ]],
                     "blank",
                     ["display-text", function() {
