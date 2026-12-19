@@ -137,7 +137,7 @@ var systemComponents = {
         <br>
         The Prestige Tree made by Jacorb and Aarex
 		<br>
-		(not implemented yet but possible) Icecreamdudes for the Hall of Celestial thingy... I think that was in Universe γ
+		Icecreamdudes for the Hall of Celestial thingy... I think that was in Universe γ
 		<br><br>
 		<div class="link" onclick="showTab('changelog-tab')">Changelog</div><br>
         <span v-if="modInfo.discordLink"><a class="link" v-bind:href="modInfo.discordLink" target="_blank">{{modInfo.discordName}}</a><br></span>
