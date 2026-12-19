@@ -25,6 +25,7 @@ addLayer("s", {
         let mult = new Decimal(1)
         if (hasUpgrade("s", 14)) mult = mult.times(upgradeEffect("s", 14))
         if (player.n && player.n.unlocked && tmp.n && tmp.n.treeEffect) mult = mult.times(tmp.n.treeEffect)
+	    if (player.l3a && player.l3a.unlocked && tmp.l3a && tmp.l3a.powerEffect) mult = mult.times(tmp.l3a.powerEffect)
         return mult
     },
 
@@ -125,6 +126,7 @@ addLayer("p", {
 	gainMult() {
         let mult = new Decimal(1)
         if (hasUpgrade("sq", 12)) mult = mult.times(upgradeEffect("sq", 12))
+		if (player.l3a && player.l3a.unlocked && tmp.l3a && tmp.l3a.powerEffect) mult = mult.times(tmp.l3a.powerEffect)
         return mult
     },
 
