@@ -641,10 +641,10 @@ addLayer("sq", {
 
         },
 	},
-doReset(resettingLayer) {
-    if (layers[resettingLayer].row <= this.row) return;
-    layerDataReset("sq", ["unlocked", "milestones", "upgrades"])
-}
+    doReset(resettingLayer) {
+        if (resettingLayer == "p" || resettingLayer == "s") return;
+        layerDataReset("sq", ["unlocked", "milestones", "upgrades"])
+    }
 })
 
 addLayer("b", {
