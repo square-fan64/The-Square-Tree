@@ -1080,7 +1080,7 @@ addLayer("atomic", {
                     ["display-text", function() {
                         let count = 1 + (player.sq.unlocked ? 1 : 0)
                         return `<h2 style="color: #b366ff; text-shadow: 0 0 10px #510080;">Hall of Celestials</h2>` +
-                               `<div style="color: #cccccc; margin-top: 4px;">Celestials Detected: <b>${count} / 2</b></div>`
+                               `<div style="color: #cccccc; margin-top: 4px;">Celestials Detected: <b>${count} / 3</b></div>`
                     }],
                     "blank",
                     ["row", [
