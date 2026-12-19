@@ -185,7 +185,7 @@ addLayer("p", {
 		infoboxes: {
     lore: {
         title: "Prestige",
-        body() { return `Square: "Wait, what are you doing here, Atomic?"<br>Atomic: "Oh you know, just daily patr─"<br>*Square interupts atomic.*<br>Square: "No time! I've got layers to do!"<br>Atomic: "Well, since you want to be PART of the Celestial Team, I've bult my lab, and your desk with it!."<br>Square: "Gee, well thanks! I'll try set that up."` },
+        body() { return `Square: "Wait, what are you doing here, Atomic?"<br>Atomic: "Oh you know, just daily science─"<br>*Square interupts atomic.*<br>Square: "No time! I've got layers to do!"<br>Atomic: "Well, since you want to be PART of the Celestial Team, I've bult my lab, and your desk with it!."<br>Square: "Gee, well thanks! I'll try set that up."` },
         // Optional:
         // unlocked() { return true },
         // titleStyle: { "color": "#00FFFF" },
