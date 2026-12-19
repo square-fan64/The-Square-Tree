@@ -396,6 +396,59 @@ addLayer("n", {
         },
     },
 })
+addLayer("l3a", { // Replace "l3a" with your first layer ID (e.g., "t" for Time)
+    name: "Layer A",
+    symbol: "α",
+    position: 0, // Left side of the split
+    row: 3,      // Set to 2 if Boosters ("b") is row: 1; set to 3 if Boosters is row: 2
+    startData() { return {
+        unlocked: false,
+        points: new Decimal(0),
+    }},
+    color: "#4BDC13",
+    requires: new Decimal(15),      // Boosters required to perform this reset
+    resource: "alpha points",       // Currency gained on reset
+    baseResource: "boosters",       // Displays "boosters" on the reset button
+    baseAmount() { return player.b.points }, // Resets based on your Booster count
+    type: "normal",                 // Use "static" if you want single-unit scaling like Boosters
+    exponent: 0.5,
+    gainMult() {
+        let mult = new Decimal(1)
+        return mult
+    },
+    gainExp() {
+        return new Decimal(1)
+    },
+    branches: ["b"], // Draws the connecting line directly to Boosters ("b")
+    layerShown() { return player.b.unlocked || player.l3a.unlocked },
+})
+
+addLayer("l3b", { // Replace "l3b" with your second layer ID (e.g., "s" for Space)
+    name: "Layer B",
+    symbol: "β",
+    position: 1, // Right side of the split
+    row: 3,      // Must match the row number of the layer above
+    startData() { return {
+        unlocked: false,
+        points: new Decimal(0),
+    }},
+    color: "#3399FF",
+    requires: new Decimal(15),      // Boosters required to perform this reset
+    resource: "beta points",
+    baseResource: "boosters",
+    baseAmount() { return player.b.points },
+    type: "normal",
+    exponent: 0.5,
+    gainMult() {
+        let mult = new Decimal(1)
+        return mult
+    },
+    gainExp() {
+        return new Decimal(1)
+    },
+    branches: ["l3a"], // Draws the connecting line directly to Boosters ("b")
+    layerShown() { return player.b.unlocked || player.l3b.unlocked },
+})
 // --------------NON-RESSETABLE------------------------------------------------
 addLayer("h", {
     startData() { return {
@@ -942,25 +995,25 @@ addLayer("atomic", {
                 }
             },
         }, 
-	        13: {
-            title() { return player.hept.unlocked ? "&gt;_<br>Hept" : "???<br>Locked" }, // <-- Line 937
-            display() { return player.hept.unlocked ? "Celestial of Code" : "Undetected" },
+        13: {
+            title() { return (player.hept && player.hept.unlocked) ? "&gt;_<br>Hept" : "???<br>Locked" },
+            display() { return (player.hept && player.hept.unlocked) ? "Celestial of Code" : "Undetected" },
             canClick() { return true },
             onClick() { player.atomic.selectedCelestial = "hept" },
             style() {
+                let unlocked = player.hept && player.hept.unlocked
                 let active = player.atomic.selectedCelestial === "hept"
                 return {
-                    "background-color": player.hept.unlocked ? "#2b2b2b" : "#181818",
-                    "color": player.hept.unlocked ? "#d9d9d9" : "#666666",
+                    "background-color": unlocked ? "#2b2b2b" : "#181818",
+                    "color": unlocked ? "#d9d9d9" : "#666666",
                     "border": active ? "2px solid #FFFFFF" : "1px solid #a6a6a6",
                     "border-radius": "12px",
                     "width": "135px",
                     "height": "75px",
-                    "box-shadow": player.hept.unlocked ? "0 0 10px rgba(180,180,180,0.4)" : "none",
+                    "box-shadow": unlocked ? "0 0 10px rgba(180,180,180,0.4)" : "none",
                 }
             },
         },
-
 
     },
     tabFormat: [
@@ -974,6 +1027,34 @@ addLayer("atomic", {
             player.atomic.unlocked = true
         }
     },
+})
+addLayer("hept", {
+    name: "Hept",
+    symbol: ">_",
+    position: 1, // places Hept next to Atomic on the side row (or set row: 4)
+    row: "side",
+    startData() { return {
+        unlocked: false,
+        points: new Decimal(0),
+    }},
+    color: "#a6a6a6",
+    resource: "lines of code",
+    type: "none",
+    layerShown() { return player.hept.unlocked },
+    update(diff) {
+        // Option A: Unlocks once a Row 4 layer is unlocked
+        let pastRow3 = (player.row4Layer && player.row4Layer.unlocked)
+        
+        // Option B (alternative): Unlocks once BOTH Row 3 split layers reach a milestone/point threshold
+        // let pastRow3 = (player.layerA && player.layerA.points.gte(10)) && (player.layerB && player.layerB.points.gte(10))
+
+        if (!player.hept.unlocked && pastRow3) {
+            player.hept.unlocked = true
+        }
+    },
+    tabFormat: [
+        ["display-text", () => `<h2 style="color: #d9d9d9;">Hept — Celestial of Code</h2><br>System console coming soon.`],
+    ],
 })
 //------------------------------SUB-CURRENCY--------------------------------
 
