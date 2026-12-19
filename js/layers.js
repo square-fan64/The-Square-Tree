@@ -429,7 +429,7 @@ addLayer("l3a", {
     branches: ["n"],
     layerShown() { return (player.n && player.n.unlocked) || (player.l3a && player.l3a.unlocked) },
     powerEffect() {
-        return player.l3a.power.add(1).pow(0.4)
+        return player.l3a.power.add(1).pow(0.75)
     },
     update(diff) {
         if (!player.l3a.unlocked) return
