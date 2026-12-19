@@ -845,7 +845,12 @@ addLayer("atomic", {
         "blank",
         "upgrades",
     ],
-    layerShown() { return player.h.unlocked },
+    layerShown() { return player.n.points.gte(1) || player.atomic.unlocked },
+    update(diff) {
+        if (!player.atomic.unlocked && player.n.points.gte(1)) {
+            player.atomic.unlocked = true
+        }
+    },
 })
 //------------------------------SUB-CURRENCY--------------------------------
 
