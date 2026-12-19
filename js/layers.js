@@ -401,37 +401,125 @@ addLayer("l3a", {
     name: "Layer A",
     symbol: "α",
     position: 0,
-    row: 3, // Change to 2 if you want them on the same row as Nature ("n")
+    row: 3,
     startData() { return {
         unlocked: false,
         points: new Decimal(0),
+        power: new Decimal(0),
+        gen1: new Decimal(0),
+        gen2: new Decimal(0),
     }},
     color: "#4BDC13",
-    requires: new Decimal(5),
+    requires: new Decimal(10), // 10 saplings needed to reset for Alpha points
     resource: "alpha points",
     baseResource: "saplings",
     baseAmount() { return player.n ? player.n.points : new Decimal(0) },
     type: "normal",
-    exponent: 0.5,
+    exponent: 1.5, // Higher exponent (>1) gives better Alpha point scaling from small static numbers like saplings
     gainMult() {
         let mult = new Decimal(1)
+        if (player.l3b && player.l3b.unlocked && tmp.l3b && tmp.l3b.powerEffect) mult = mult.times(tmp.l3b.powerEffect)
         return mult
     },
     gainExp() {
         return new Decimal(1)
     },
-    branches: ["b"], // Connects directly to Boosters
-    layerShown() { return (player.b && player.b.unlocked) || (player.l3a && player.l3a.unlocked) },
+    branches: ["n"],
+    layerShown() { return (player.n && player.n.unlocked) || (player.l3a && player.l3a.unlocked) },
+    powerEffect() {
+        return player.l3a.power.add(1).pow(0.4)
+    },
+    update(diff) {
+        if (!player.l3a.unlocked) return
+        let g1Total = getBuyableAmount("l3a", 11).add(player.l3a.gen1)
+        let g2Total = getBuyableAmount("l3a", 12).add(player.l3a.gen2)
+        let g3Total = getBuyableAmount("l3a", 13)
+
+        player.l3a.power = player.l3a.power.add(g1Total.times(buyableEffect("l3a", 11)).times(diff))
+        player.l3a.gen1 = player.l3a.gen1.add(g2Total.times(buyableEffect("l3a", 12)).times(diff))
+        player.l3a.gen2 = player.l3a.gen2.add(g3Total.times(buyableEffect("l3a", 13)).times(diff))
+    },
+    tabFormat: [
+        "main-display",
+        "prestige-button",
+        "blank",
+        ["display-text", function() {
+            return `You have <h2 style="color: #4BDC13">${format(player.l3a.power)}</h2> alpha power, boosting Square & Prestige gain by <b>${format(tmp.l3a.powerEffect)}x</b>.`
+        }],
+        "blank",
+        "buyables",
+    ],
+    buyables: {
+        11: {
+            title: "Alpha Generator I",
+            cost(x) { return Decimal.pow(2, x) },
+            display() {
+                let total = getBuyableAmount(this.layer, this.id).add(player.l3a.gen1)
+                return `Produces Alpha Power.\n\n` +
+                `Amount: ${formatWhole(getBuyableAmount(this.layer, this.id))} (+${format(player.l3a.gen1)})\n` +
+                `Production: +${format(total.times(buyableEffect(this.layer, this.id)))}/s\n` +
+                `Cost: ${format(tmp[this.layer].buyables[this.id].cost)} alpha points`
+            },
+            canAfford() { return player.l3a.points.gte(tmp[this.layer].buyables[this.id].cost) },
+            buy() {
+                player.l3a.points = player.l3a.points.sub(tmp[this.layer].buyables[this.id].cost)
+                setBuyableAmount(this.layer, this.id, getBuyableAmount(this.layer, this.id).add(1))
+            },
+            effect(x) { return Decimal.pow(1.5, x) },
+        },
+        12: {
+            title: "Alpha Generator II",
+            cost(x) { return new Decimal(10).times(Decimal.pow(4, x)) },
+            display() {
+                let total = getBuyableAmount(this.layer, this.id).add(player.l3a.gen2)
+                return `Produces Alpha Generator I.\n\n` +
+                `Amount: ${formatWhole(getBuyableAmount(this.layer, this.id))} (+${format(player.l3a.gen2)})\n` +
+                `Production: +${format(total.times(buyableEffect(this.layer, this.id)))}/s\n` +
+                `Cost: ${format(tmp[this.layer].buyables[this.id].cost)} alpha points`
+            },
+            canAfford() { return player.l3a.points.gte(tmp[this.layer].buyables[this.id].cost) },
+            buy() {
+                player.l3a.points = player.l3a.points.sub(tmp[this.layer].buyables[this.id].cost)
+                setBuyableAmount(this.layer, this.id, getBuyableAmount(this.layer, this.id).add(1))
+            },
+            effect(x) { return Decimal.pow(1.5, x).times(0.2) },
+        },
+        13: {
+            title: "Alpha Generator III",
+            cost(x) { return new Decimal(100).times(Decimal.pow(10, x)) },
+            display() {
+                let total = getBuyableAmount(this.layer, this.id)
+                return `Produces Alpha Generator II.\n\n` +
+                `Amount: ${formatWhole(total)}\n` +
+                `Production: +${format(total.times(buyableEffect(this.layer, this.id)))}/s\n` +
+                `Cost: ${format(tmp[this.layer].buyables[this.id].cost)} alpha points`
+            },
+            canAfford() { return player.l3a.points.gte(tmp[this.layer].buyables[this.id].cost) },
+            buy() {
+                player.l3a.points = player.l3a.points.sub(tmp[this.layer].buyables[this.id].cost)
+                setBuyableAmount(this.layer, this.id, getBuyableAmount(this.layer, this.id).add(1))
+            },
+            effect(x) { return Decimal.pow(1.5, x).times(0.1) },
+        },
+    },
+    doReset(resettingLayer) {
+        if (resettingLayer == "l3b" || layers[resettingLayer].row > this.row) {
+            layerDataReset(this.layer)
+        }
+    },
 })
 
 addLayer("l3b", {
     name: "Layer B",
     symbol: "β",
     position: 1,
-    row: 3, // Must match l3a's row
+    row: 3,
     startData() { return {
         unlocked: false,
         points: new Decimal(0),
+        power: new Decimal(0),
+        gen1: new Decimal(0),
+        gen2: new Decimal(0),
     }},
     color: "#3399FF",
     requires: new Decimal(100),
@@ -447,8 +535,84 @@ addLayer("l3b", {
     gainExp() {
         return new Decimal(1)
     },
-    branches: ["b"], // Fixed: connects directly to Boosters instead of l3a
-    layerShown() { return (player.b && player.b.unlocked) || (player.l3b && player.l3b.unlocked) },
+    branches: ["l3a"],
+    layerShown() { return (player.l3a && player.l3a.unlocked) || (player.l3b && player.l3b.unlocked) },
+    powerEffect() {
+        return player.l3b.power.add(1).pow(0.5)
+    },
+    update(diff) {
+        if (!player.l3b.unlocked) return
+        let g1Total = getBuyableAmount("l3b", 11).add(player.l3b.gen1)
+        let g2Total = getBuyableAmount("l3b", 12).add(player.l3b.gen2)
+        let g3Total = getBuyableAmount("l3b", 13)
+
+        player.l3b.power = player.l3b.power.add(g1Total.times(buyableEffect("l3b", 11)).times(diff))
+        player.l3b.gen1 = player.l3b.gen1.add(g2Total.times(buyableEffect("l3b", 12)).times(diff))
+        player.l3b.gen2 = player.l3b.gen2.add(g3Total.times(buyableEffect("l3b", 13)).times(diff))
+    },
+    tabFormat: [
+        "main-display",
+        "prestige-button",
+        "blank",
+        ["display-text", function() {
+            return `You have <h2 style="color: #3399FF">${format(player.l3b.power)}</h2> beta power, boosting Alpha Point gain by <b>${format(tmp.l3b.powerEffect)}x</b>.`
+        }],
+        "blank",
+        "buyables",
+    ],
+    buyables: {
+        11: {
+            title: "Beta Generator I",
+            cost(x) { return Decimal.pow(2, x) },
+            display() {
+                let total = getBuyableAmount(this.layer, this.id).add(player.l3b.gen1)
+                return `Produces Beta Power.\n\n` +
+                `Amount: ${formatWhole(getBuyableAmount(this.layer, this.id))} (+${format(player.l3b.gen1)})\n` +
+                `Production: +${format(total.times(buyableEffect(this.layer, this.id)))}/s\n` +
+                `Cost: ${format(tmp[this.layer].buyables[this.id].cost)} beta points`
+            },
+            canAfford() { return player.l3b.points.gte(tmp[this.layer].buyables[this.id].cost) },
+            buy() {
+                player.l3b.points = player.l3b.points.sub(tmp[this.layer].buyables[this.id].cost)
+                setBuyableAmount(this.layer, this.id, getBuyableAmount(this.layer, this.id).add(1))
+            },
+            effect(x) { return Decimal.pow(1.5, x) },
+        },
+        12: {
+            title: "Beta Generator II",
+            cost(x) { return new Decimal(10).times(Decimal.pow(4, x)) },
+            display() {
+                let total = getBuyableAmount(this.layer, this.id).add(player.l3b.gen2)
+                return `Produces Beta Generator I.\n\n` +
+                `Amount: ${formatWhole(getBuyableAmount(this.layer, this.id))} (+${format(player.l3b.gen2)})\n` +
+                `Production: +${format(total.times(buyableEffect(this.layer, this.id)))}/s\n` +
+                `Cost: ${format(tmp[this.layer].buyables[this.id].cost)} beta points`
+            },
+            canAfford() { return player.l3b.points.gte(tmp[this.layer].buyables[this.id].cost) },
+            buy() {
+                player.l3b.points = player.l3b.points.sub(tmp[this.layer].buyables[this.id].cost)
+                setBuyableAmount(this.layer, this.id, getBuyableAmount(this.layer, this.id).add(1))
+            },
+            effect(x) { return Decimal.pow(1.5, x).times(0.2) },
+        },
+        13: {
+            title: "Beta Generator III",
+            cost(x) { return new Decimal(100).times(Decimal.pow(10, x)) },
+            display() {
+                let total = getBuyableAmount(this.layer, this.id)
+                return `Produces Beta Generator II.\n\n` +
+                `Amount: ${formatWhole(total)}\n` +
+                `Production: +${format(total.times(buyableEffect(this.layer, this.id)))}/s\n` +
+                `Cost: ${format(tmp[this.layer].buyables[this.id].cost)} beta points`
+            },
+            canAfford() { return player.l3b.points.gte(tmp[this.layer].buyables[this.id].cost) },
+            buy() {
+                player.l3b.points = player.l3b.points.sub(tmp[this.layer].buyables[this.id].cost)
+                setBuyableAmount(this.layer, this.id, getBuyableAmount(this.layer, this.id).add(1))
+            },
+            effect(x) { return Decimal.pow(1.5, x).times(0.1) },
+        },
+    },
 })
 // --------------NON-RESSETABLE------------------------------------------------
 addLayer("h", {
@@ -500,6 +664,12 @@ addLayer("h", {
 				name: "Is BOOSTERS okay???",
 				done() { return player.b.points.gte(1) },
 				tooltip: "Drain all your PP for 1 BOOSTER POWER",
+				onComplete() { player.h.points = player.h.points.add(1) },
+		    },			  
+			17: {
+				name: "lemme cook",
+				done() { return player.p.points.gte(50) },
+				tooltip: "Gain 50 prestige points respectively",
 				onComplete() { player.h.points = player.h.points.add(1) },
 		    },
         },
