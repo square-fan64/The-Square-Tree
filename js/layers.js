@@ -954,7 +954,7 @@ addLayer("atomic", {
                         }
                         return `<div style="border: 1px solid #555; padding: 14px; border-radius: 10px; max-width: 440px; background: #141414; color: #888;">
                             <b style="font-size: 16px;">??? — Undetected Celestial</b><br><br>
-                            <i>Unlock Requirement:</i> Something to do with the console.
+                            <i>Unlock Requirement:</i> Something to do with 'Omega Layers'
                         </div>`
                     }
                     return ""
