@@ -817,6 +817,36 @@ addLayer("dev", {
         },
     },
 })
+addLayer("atomic", {
+    name: "Atomic",
+    symbol: "※",
+    position: 1,
+    row: "side",
+    color: "#510080",
+    resource: "atomic energy",
+    type: "none",
+    tooltip() { return "Atomic, Celestial of OTHER Science" },
+    startData() { return {
+        unlocked: false,
+        points: new Decimal(0),
+    }},
+    infoboxes: {
+        guide: {
+            title: "Atomic, Celestial of Science",
+            body() { return "Keeping track of every element. Using her tech, she can detect celestials anywhere." },
+        },
+    },
+    tabFormat: [
+        "main-display",
+        "blank",
+        ["infobox", "guide"],
+        "blank",
+        "milestones",
+        "blank",
+        "upgrades",
+    ],
+    layerShown() { return player.h.unlocked },
+})
 //------------------------------SUB-CURRENCY--------------------------------
 
 function getBoosterPowerGain() {
