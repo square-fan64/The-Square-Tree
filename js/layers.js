@@ -829,6 +829,7 @@ addLayer("atomic", {
     startData() { return {
         unlocked: false,
         points: new Decimal(0),
+        selectedCelestial: "sq",
     }},
     infoboxes: {
         guide: {
@@ -836,14 +837,105 @@ addLayer("atomic", {
             body() { return "Keeping track of every element. Using her tech, she can detect celestials anywhere." },
         },
     },
+    microtabs: {
+        stuff: {
+            "Lab": {
+                content: [
+                    "blank",
+                    ["infobox", "guide"],
+                    "blank",
+                    "milestones",
+                    "blank",
+                    "upgrades",
+                ],
+            },
+            "Hall of Celestials": {
+                content: [
+                    "blank",
+                    ["display-text", function() {
+                        let count = 1 + (player.sq.unlocked ? 1 : 0)
+                        return `<h2 style="color: #b366ff; text-shadow: 0 0 10px #510080;">Hall of Celestials</h2>` +
+                               `<div style="color: #cccccc; margin-top: 4px;">Celestials Detected: <b>${count} / 2</b></div>`
+                    }],
+                    "blank",
+                    ["row", [
+                        ["clickable", 11],
+                        "blank",
+                        ["clickable", 12],
+                    ]],
+                    "blank",
+                    ["display-text", function() {
+                        let sel = player.atomic.selectedCelestial
+
+                        if (sel === "sq") {
+                            return player.sq.unlocked
+                                ? `<div style="border: 2px solid #00FFFF; padding: 14px; border-radius: 10px; max-width: 440px; background: #07191f; box-shadow: 0 0 15px rgba(0,255,255,0.25);">
+                                    <b style="color: #00FFFF; font-size: 17px;">⯀ Square — Celestial of Science</b><br>
+                                    <span style="color: #80ffff; font-size: 12px;">STATUS: ACTIVE • ROW 0</span><br><br>
+                                    Atomic's lab partner. Armed with a science badge, he researches basic geometry and square power.
+                                   </div>`
+                                : `<div style="border: 1px solid #444; padding: 14px; border-radius: 10px; max-width: 440px; background: #111; color: #777;">
+                                    <b style="font-size: 16px;">??? — Undetected Celestial</b><br><br>
+                                    <i>Unlock Requirement:</i> Buy Prestige Upgrade 13 ("Oh dear, this again.").
+                                   </div>`
+                        }
+
+                        if (sel === "atomic") {
+                            return `<div style="border: 2px solid #b366ff; padding: 14px; border-radius: 10px; max-width: 440px; background: #160724; box-shadow: 0 0 15px rgba(179,102,255,0.25);">
+                                <b style="color: #d999ff; font-size: 17px;">※ Atomic — Celestial of OTHER Science</b><br>
+                                <span style="color: #b366ff; font-size: 12px;">STATUS: ACTIVE • SIDE ROW</span><br><br>
+                                Keeper of the periodic elements and builder of the Celestial Lab. Uses her tech to detect Celestials anywhere.
+                            </div>`
+                        }
+
+                        return ""
+                    }],
+                ],
+            },
+        },
+    },
+    clickables: {
+        11: {
+            title() { return player.sq.unlocked ? "⯀<br>Square" : "???<br>Locked" },
+            display() { return player.sq.unlocked ? "Celestial of Science" : "Undetected" },
+            canClick() { return true },
+            onClick() { player.atomic.selectedCelestial = "sq" },
+            style() {
+                let active = player.atomic.selectedCelestial === "sq"
+                return {
+                    "background-color": player.sq.unlocked ? "#003333" : "#181818",
+                    "color": player.sq.unlocked ? "#00FFFF" : "#666666",
+                    "border": active ? "2px solid #FFFFFF" : "1px solid #00FFFF",
+                    "border-radius": "12px",
+                    "width": "135px",
+                    "height": "75px",
+                    "box-shadow": player.sq.unlocked ? "0 0 10px rgba(0,255,255,0.4)" : "none",
+                }
+            },
+        },
+        12: {
+            title: "※<br>Atomic",
+            display: "OTHER Science",
+            canClick() { return true },
+            onClick() { player.atomic.selectedCelestial = "atomic" },
+            style() {
+                let active = player.atomic.selectedCelestial === "atomic"
+                return {
+                    "background-color": "#2a0044",
+                    "color": "#d999ff",
+                    "border": active ? "2px solid #FFFFFF" : "1px solid #b366ff",
+                    "border-radius": "12px",
+                    "width": "135px",
+                    "height": "75px",
+                    "box-shadow": "0 0 10px rgba(179,102,255,0.5)",
+                }
+            },
+        },
+    },
     tabFormat: [
         "main-display",
         "blank",
-        ["infobox", "guide"],
-        "blank",
-        "milestones",
-        "blank",
-        "upgrades",
+        ["microtabs", "stuff"],
     ],
     layerShown() { return player.n.points.gte(1) || player.atomic.unlocked },
     update(diff) {
