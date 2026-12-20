@@ -300,7 +300,8 @@ addLayer("n", {
         let gain = player.n.points
         if (hasUpgrade("n", 11)) gain = gain.times(2)
         if (hasUpgrade("n", 12)) gain = gain.times(upgradeEffect("n", 12))
-        gain = gain.times(buyableEffect("p", 13)) // Hooks up Botanical Research
+        if (player.l3a && player.l3a.unlocked && tmp.l3a && tmp.l3a.powerEffect) gain = gain.times(tmp.l3a.powerEffect)
+	gain = gain.times(buyableEffect("p", 13)) // Hooks up Botanical Research
 
         // --- LEAVES SOFTCAP ---
         let leafSoftcapStart = new Decimal(1e4) // Softcaps leaves/sec past 10,000
@@ -314,7 +315,6 @@ addLayer("n", {
     leafCap() {
         let cap = new Decimal(10).times(Decimal.pow(1.5, player.n.trees))
         if (hasUpgrade("n", 13)) cap = cap.div(upgradeEffect("n", 13))
-		if (player.l3a && player.l3a.unlocked && tmp.l3a && tmp.l3a.powerEffect) mult = mult.times(tmp.l3a.powerEffect)
         return cap
     },
     // DELETE THE OLD treeEffect() THAT WAS HERE!
@@ -429,7 +429,7 @@ addLayer("l3a", {
     branches: ["n"],
     layerShown() { return (player.n && player.n.unlocked) || (player.l3a && player.l3a.unlocked) },
     powerEffect() {
-        return player.l3a.power.add(1).pow(0.75)
+        return player.l3a.power.add(1).pow(0.45)
     },
     update(diff) {
         if (!player.l3a.unlocked) return
@@ -540,7 +540,7 @@ addLayer("l3b", {
     branches: ["l3a"],
     layerShown() { return (player.l3a && player.l3a.unlocked) || (player.l3b && player.l3b.unlocked) },
     powerEffect() {
-        return player.l3b.power.add(1).pow(0.5)
+        return player.l3b.power.add(1).pow(0.35)
     },
     update(diff) {
         if (!player.l3b.unlocked) return
