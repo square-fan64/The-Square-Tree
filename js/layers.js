@@ -679,7 +679,7 @@ addLayer("h", {
 		    },        
 		    18: {
             name: "Looks like Saplings will appear.",
-            done() { return player.n.points(1) },
+            done() { return player.n.points.gte(1) },
             tooltip: "Unlock Saplings.",
             onComplete() { player.h.points = player.h.points.add(1) },
         },
