@@ -615,6 +615,9 @@ addLayer("l3b", {
             effect(x) { return Decimal.pow(1.5, x).times(0.1) },
         },
     },
+	    onPrestige(gain) {
+        doReset("l3a", true)
+    },
 })
 // --------------NON-RESSETABLE------------------------------------------------
 addLayer("h", {
