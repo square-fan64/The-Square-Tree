@@ -25,7 +25,6 @@ addLayer("s", {
         let mult = new Decimal(1)
         if (hasUpgrade("s", 14)) mult = mult.times(upgradeEffect("s", 14))
         if (player.n && player.n.unlocked && tmp.n && tmp.n.treeEffect) mult = mult.times(tmp.n.treeEffect)
-	    if (player.l3a && player.l3a.unlocked && tmp.l3a && tmp.l3a.powerEffect) mult = mult.times(tmp.l3a.powerEffect)
         return mult
     },
 
@@ -315,6 +314,7 @@ addLayer("n", {
     leafCap() {
         let cap = new Decimal(10).times(Decimal.pow(1.5, player.n.trees))
         if (hasUpgrade("n", 13)) cap = cap.div(upgradeEffect("n", 13))
+		if (player.l3a && player.l3a.unlocked && tmp.l3a && tmp.l3a.powerEffect) mult = mult.times(tmp.l3a.powerEffect)
         return cap
     },
     // DELETE THE OLD treeEffect() THAT WAS HERE!
@@ -446,7 +446,7 @@ addLayer("l3a", {
         "prestige-button",
         "blank",
         ["display-text", function() {
-            return `You have <h2 style="color: #4BDC13">${format(player.l3a.power)}</h2> alpha power, boosting Square & Prestige gain by <b>${format(tmp.l3a.powerEffect)}x</b>.`
+            return `You have <h2 style="color: #4BDC13">${format(player.l3a.power)}</h2> alpha power, boosting Leaf & Prestige gain by <b>${format(tmp.l3a.powerEffect)}x</b>.`
         }],
         "blank",
         "buyables",
