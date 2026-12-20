@@ -676,8 +676,22 @@ addLayer("h", {
 				done() { return player.p.points.gte(50) },
 				tooltip: "Gain 50 prestige points respectively",
 				onComplete() { player.h.points = player.h.points.add(1) },
-		    },
+		    },        
+		    18: {
+            name: "Looks like Saplings will appear.",
+            done() { return player.n.points(1) },
+            tooltip: "Unlock Saplings.",
+            onComplete() { player.h.points = player.h.points.add(1) },
         },
+			19: {
+			  name: "Look, Aleph! I planted a tree!",
+			  done() { return player.n.trees.gte(1) },
+			  tooltip: "Plant 1 Tree (It only needs 10 leaves.)",
+			  onComplete() { player.h.points = player.h.points.add(1) },
+    },
+		  },
+    microtabs: {
+
          microtabs: {
         stuff: {
             "Achievements": {
