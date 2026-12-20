@@ -1219,7 +1219,7 @@ addLayer("hept", {
     layerShown() { return player.hept.unlocked },
     update(diff) {
         // Option A: Unlocks once a Row 4 layer is unlocked
-let pastRow3 = (player.l3a && player.l3a.points.gte(10)) && (player.l3b && player.l3b.points.gte(10))
+let pastRow3 = (player.l3a && player.l3a.points.gte(10000)) && (player.l3b && player.l3b.points.gte(100))
         
         // Option B (alternative): Unlocks once BOTH Row 3 split layers reach a milestone/point threshold
         // let pastRow3 = (player.layerA && player.layerA.points.gte(10)) && (player.layerB && player.layerB.points.gte(10))
