@@ -690,8 +690,6 @@ addLayer("h", {
 			  onComplete() { player.h.points = player.h.points.add(1) },
     },
 		  },
-    microtabs: {
-
          microtabs: {
         stuff: {
             "Achievements": {
