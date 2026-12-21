@@ -18,6 +18,9 @@ let VERSION = {
 }
 
 let changelog = `<h1>Changelog:</h1><br>
+      <h3>v0.2.3: Hi Hept</h3><br>
+	  - Added Hept. <br>
+	  - Added Alpha and Beta <br>
       <h3>v0.2.2.1: Balancing</h3><br>
 	  - Just rebalanced Saplings cost. <br>
       <h3>v0.2.2: L─Leafy?!</h3><br>
