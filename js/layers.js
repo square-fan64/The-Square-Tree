@@ -681,7 +681,7 @@ addLayer("h", {
             name: "Looks like Saplings will appear.",
             done() { return player.n.points.gte(1) },
             tooltip: "Unlock Saplings.",
-            onComplete() { player.h.points = player.h.points.add(1) },
+            onComplete() { player.h.points = player.h.points.add(1), player.atomic.unlocked = true },
         },
 			19: {
 			  name: "Look, Aleph! I planted a tree!",
@@ -689,6 +689,12 @@ addLayer("h", {
 			  tooltip: "Plant 1 Tree (It only needs 10 leaves.)",
 			  onComplete() { player.h.points = player.h.points.add(1) },
     },
+			20: {
+			  name: "I square-ify you :3",
+			  done() { return player.n.points.gte(3) },
+			  tooltip: "Gain 3 Saplings... Unspent.",
+			  onComplete() { player.h.points = player.h.points.add(1) },
+			},
 		  },
          microtabs: {
         stuff: {
