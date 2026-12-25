@@ -361,8 +361,6 @@ addLayer("n", {
         return Decimal.pow(1.2, effTrees)
     },
 
-    // -----------------------------------
-
     row: 2,
     hotkeys: [
         {key: "n", description: "N: Reset for Saplings", onPress(){if (canReset(this.layer)) doReset(this.layer)}},
@@ -411,7 +409,7 @@ addLayer("l3a", {
         gen1: new Decimal(0),
         gen2: new Decimal(0),
     }},
-    color: "#4BDC13",
+    color: "#808080",
     requires: new Decimal(5), // 10 saplings needed to reset for Alpha points
     resource: "alpha points",
     baseResource: "saplings",
@@ -523,7 +521,7 @@ addLayer("l3b", {
         gen1: new Decimal(0),
         gen2: new Decimal(0),
     }},
-    color: "#3399FF",
+    color: "#998266",
     requires: new Decimal(100),
     resource: "beta points",
     baseResource: "alpha points",
