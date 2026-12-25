@@ -74,10 +74,32 @@ function getPointGen() {
 }
 
 // You can add non-layer related variables that should to into "player" and be saved here, along with default values
+// Update addedPlayerData() around line 77:
 function addedPlayerData() { return {
-	devMode: false,
+    devMode: false,
+    secretBtnClicks: 0,
+}}
+
+// Add this at the bottom of js/mod.js:
+const SECRET_BUTTON_LINES = [
+    "???",
+    "Heya...",
+    "so uhh, I accidently BUMPED into this button and put myself in it...",
+    "It must've been WEEKS since that happened.",
+    "Just hope Square would help me. :) Anyways, see ya soon!"
+];
+
+function getSecretButtonText() {
+    let idx = Math.min(player.secretBtnClicks || 0, SECRET_BUTTON_LINES.length - 1);
+    return SECRET_BUTTON_LINES[idx];
 }
+
+function clickSecretButton() {
+    if ((player.secretBtnClicks || 0) < SECRET_BUTTON_LINES.length - 1) {
+        player.secretBtnClicks++;
+    }
 }
+
 
 var displayThings = []
 
