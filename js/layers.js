@@ -30,6 +30,9 @@ addLayer("s", {
 
     gainExp() {
         return new Decimal(1)
+		passiveGeneration() {
+    return hasMilestone("a", 0) ? 0.1 : 0
+},
     },
     row: 0,
     hotkeys: [
@@ -447,6 +450,8 @@ addLayer("l3a", {
             return `You have <h2 style="color: #4BDC13">${format(player.l3a.power)}</h2> alpha power, boosting Leaf & Prestige gain by <b>${format(tmp.l3a.powerEffect)}x</b>.`
         }],
         "blank",
+		"milestones",
+		"blank",
         "buyables",
     ],
     buyables: {
@@ -507,6 +512,13 @@ addLayer("l3a", {
             layerDataReset(this.layer)
         }
     },
+	milestones: {
+    0: {
+        requirementDescription: "1 Alpha Point",
+        effectDescription: "Automatically generate Square gain per second.",
+        done() { return player.13a.points.gte(1) },
+    },
+},
 })
 
 addLayer("l3b", {
