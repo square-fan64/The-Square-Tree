@@ -175,6 +175,7 @@ var systemComponents = {
 				</tr> 
 			<tr>
                 <td><button class="opt" onclick="toggleOpt('hideMilestonePopups')">Show Milestone Popups: {{ formatOption(!options.hideMilestonePopups) }}</button></td>
+				<td><button class="opt" style="width: auto; min-width: 100px; max-width: 220px; height: auto; min-height: 100px; padding: 8px;" onclick="clickSecretButton()">{{ getSecretButtonText() }}</button></td>
             </tr>
         </table>`
     },
