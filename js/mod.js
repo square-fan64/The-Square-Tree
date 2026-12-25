@@ -13,14 +13,14 @@ let modInfo = {
 
 // Set your version in num and name
 let VERSION = {
-	num: "0.2.2.1",
-	name: "Balancing",
+	num: "0.2.3",
+	name: "Hi Hept",
 }
 
 let changelog = `<h1>Changelog:</h1><br>
       <h3>v0.2.3: Hi Hept</h3><br>
 	  - Added Hept. <br>
-	  - Added Alpha and Beta <br>
+	  - Added Alpha and Beta + Generators (not to be confused with Terrible and Awful) <br>
       <h3>v0.2.2.1: Balancing</h3><br>
 	  - Just rebalanced Saplings cost. <br>
       <h3>v0.2.2: L─Leafy?!</h3><br>
