@@ -29,10 +29,12 @@ addLayer("s", {
     },
 
     gainExp() {
-        return new Decimal(1)
-		passiveGeneration() {
-    return hasMilestone("a", 0) ? 0.1 : 0
+    return new Decimal(1)
 },
+passiveGeneration() {
+    return hasMilestone("l3a", 0) ? 0.1 : 0
+},
+
     },
     row: 0,
     hotkeys: [
