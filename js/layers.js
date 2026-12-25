@@ -518,7 +518,7 @@ addLayer("l3a", {
     0: {
         requirementDescription: "1 Alpha Point",
         effectDescription: "Automatically generate Square gain per second.",
-        done() { return player.13a.points.gte(1) },
+        done() { return player.l3a.points.gte(1) },
     },
 },
 })
