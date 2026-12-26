@@ -287,6 +287,9 @@ addLayer("n", {
     baseAmount() { return player.p.points },
 	branches: ["p"],
     type: "static",
+	canBuyMax() {
+    return player.l3a && player.l3a.points.gte(5)
+},
     exponent: 1.25, // Static cost scaling (100 * 100^(saplings^1.5) — adjust to taste!)
     base: 1.5, // Cost multiplier per sapling (e.g., 100, 500, 2500...)
     gainMult() {
