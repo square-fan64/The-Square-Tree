@@ -900,7 +900,7 @@ addLayer("sq", {
     },
 
     type: "none",
-    row: 0,
+    row: 4,
     branches: ["s"],
     layerShown() { return hasUpgrade("p", 13) || (player.sq && player.sq.unlocked) },
     update(diff) {
@@ -1354,7 +1354,7 @@ addLayer("atomic", {
         ["display-text", () => `<div style="border: 1px solid #a6a6a6; padding: 12px; width: 420px; text-align: left; font-family: monospace; color: #33ff33;">
             > system_status: ONLINE<br>
             > compiling lines of code...<br>
-            ${hasUpgrade("hept", 12) ? "> ALERT: Square's Reality unlocked in Square (⯀)." : "Probably a door unlocked. That box in the settings tab looks sinister."}
+            ${hasUpgrade("hept", 12) ? "> ALERT: Square's Reality unlocked in Square (⯀)." : "Try looking at Square."}
         </div>`],
         "blank",
         "upgrades",
