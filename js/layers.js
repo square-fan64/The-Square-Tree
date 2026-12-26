@@ -1307,33 +1307,61 @@ addLayer("atomic", {
             player.atomic.unlocked = true
         }
     },
-})
-addLayer("hept", {
+})addLayer("hept", {
     name: "Hept",
     symbol: ">_",
-    position: 1, // places Hept next to Atomic on the side row (or set row: 4)
+    position: 1,
     row: "side",
-    startData() { return {
-        unlocked: false,
-        points: new Decimal(0),
-    }},
+    startData() {
+        return {
+            unlocked: false,
+            points: new Decimal(0),
+        }
+    },
     color: "#a6a6a6",
     resource: "lines of code",
     type: "none",
     layerShown() { return player.hept.unlocked },
     update(diff) {
-        // Option A: Unlocks once a Row 4 layer is unlocked
-let pastRow3 = (player.l3a && player.l3a.points.gte(10000)) && (player.l3b && player.l3b.points.gte(100))
-        
-        // Option B (alternative): Unlocks once BOTH Row 3 split layers reach a milestone/point threshold
-        // let pastRow3 = (player.layerA && player.layerA.points.gte(10)) && (player.layerB && player.layerB.points.gte(10))
-
+        let pastRow3 = (player.l3b && player.l3b.points.gte(100))
         if (!player.hept.unlocked && pastRow3) {
             player.hept.unlocked = true
         }
+        if (player.hept.unlocked) {
+            let gain = new Decimal(1)
+            if (hasUpgrade("hept", 11)) gain = gain.times(upgradeEffect("hept", 11))
+            if (hasChallenge("square", 11)) gain = gain.times(5)
+            player.hept.points = player.hept.points.add(gain.times(diff))
+        }
+    },
+    upgrades: {
+        11: {
+            title: "Syntax Highlighter",
+            description: "Triple lines of code generation.",
+            cost: new Decimal(10),
+            effect() { return new Decimal(3) },
+            effectDisplay() { return format(upgradeEffect(this.layer, this.id)) + "x" },
+            style: { "border-radius": "4px", "font-family": "monospace" }
+        },
+        12: {
+            title: "Compile Geometry",
+            description: "Unlock Square — Celestial of Geometry.",
+            cost: new Decimal(50),
+            style: { "border-radius": "4px", "font-family": "monospace" }
+        },
     },
     tabFormat: [
-        ["display-text", () => `<h2 style="color: #d9d9d9;">Hept — Celestial of Code</h2><br>System console coming soon.`],
+        ["display-text", () => `<h2 style="color: #d9d9d9; font-family: monospace;">Hept — Celestial of Code</h2>`],
+        "blank",
+        "main-display",
+        "blank",
+        ["display-text", () => `<div style="background:#111; border:1px solid #a6a6a6; padding:12px; width:420px; text-align:left; font-family:monospace; color:#33ff33; border-radius:6px;">
+            > system_status: ONLINE<br>
+            > compiling lines of code...<br>
+            ${hasUpgrade("hept", 12) ? "> ALERT: Celestial 'Square' initialized on side row." : "> awaiting upgrade 2 to compile next entity..."}
+        </div>`],
+        "blank",
+        "upgrades",
     ],
 })
 //------------------------------SUB-CURRENCY--------------------------------
