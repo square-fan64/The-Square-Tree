@@ -1309,6 +1309,7 @@ addLayer("atomic", {
     symbol: ">_",
     position: 1,
     row: "4",
+	branches: ["l3b"],
     startData() {
         return {
             unlocked: false,
@@ -1325,7 +1326,7 @@ addLayer("atomic", {
             player.hept.unlocked = true
         }
         if (player.hept.unlocked) {
-            let gain = new Decimal(1)
+            let gain = new Decimal(0.1)
             if (hasUpgrade("hept", 11)) gain = gain.times(upgradeEffect("hept", 11))
             if (hasChallenge("sq", 11)) gain = gain.times(5)
             player.hept.points = player.hept.points.add(gain.times(diff))
