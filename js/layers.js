@@ -650,62 +650,128 @@ addLayer("h", {
                 done() { return player.s.points.gte(1) },
                 tooltip: "Get 1 square.",
                 onComplete() { player.h.points = player.h.points.add(1) },
+				style() {
+					return {             "background-color": hasAchievement("h", this.id) ? "#8b0000" : "#3a0000",
+            "border-color": "#ff4444",
+            "color": "#ffffff"
+        }
+    }
             },
             12: {
                 name: "Where are you going with those?!",
                 done() { return player.points.gte(20) },
                 tooltip: "Get your first 20 points.",
                 onComplete() { player.h.points = player.h.points.add(1) },
+				style() {
+					return {            "background-color": hasAchievement("h", this.id) ? "#8b0000" : "#3a0000",
+            "border-color": "#ff4444",
+            "color": "#ffffff"
+        }
+    }
             },
             13: {
                 name: "I'm having Dejá Vú.",
                 done() { return player.p.points.gte(1) },
                 tooltip: "Prestige ONCE.",
                 onComplete() { player.h.points = player.h.points.add(1) },
+				style() {
+					return {
+						            "background-color": hasAchievement("h", this.id) ? "#8b0000" : "#3a0000",
+            "border-color": "#ff4444",
+            "color": "#ffffff"
+        }
+    }
             },
 		    14: {
                 name: "10 ISN'T a lot.",
                 done() { return player.p.points.gte(10) },
                 tooltip: "Get 10 unspent prestige points.",
                 onComplete() { player.h.points = player.h.points.add(1) },
+				style() {
+					return {
+						            "background-color": hasAchievement("h", this.id) ? "#8b0000" : "#3a0000",
+            "border-color": "#ff4444",
+            "color": "#ffffff"
+        }
+    }
             },
 			15: {
 				name: "WE ARE WE ARE TE─",
 				done() { return player.s.points.gte(1e4) },
 				tooltip: "Get 1e4 Squares. Don't question the title if I were you.",
 				onComplete() { player.h.points = player.h.points.add(1) },
+				style() {
+					return {             "background-color": hasAchievement("h", this.id) ? "#8b0000" : "#3a0000",
+            "border-color": "#ff4444",
+            "color": "#ffffff"
+        }
+    }
 		    },
 			16: {
 				name: "Is BOOSTERS okay???",
 				done() { return player.b.points.gte(1) },
 				tooltip: "Drain all your PP for 1 BOOSTER POWER",
 				onComplete() { player.h.points = player.h.points.add(1) },
+				style() {
+					return {            "background-color": hasAchievement("h", this.id) ? "#8b0000" : "#3a0000",
+            "border-color": "#ff4444",
+            "color": "#ffffff"
+        }
+    }
 		    },			  
 			17: {
 				name: "lemme cook",
 				done() { return player.p.points.gte(50) },
 				tooltip: "Gain 50 prestige points respectively",
 				onComplete() { player.h.points = player.h.points.add(1) },
+				style() {
+					return {
+						            "background-color": hasAchievement("h", this.id) ? "#8b0000" : "#3a0000",
+            "border-color": "#ff4444",
+            "color": "#ffffff"
+        }
+    }
 		    },        
 		    18: {
             name: "Looks like Saplings will appear.",
             done() { return player.n.points.gte(1) },
             tooltip: "Unlock Saplings.",
             onComplete() { player.h.points = player.h.points.add(1), player.atomic.unlocked = true },
+				style() { 
+					return {
+						            "background-color": hasAchievement("h", this.id) ? "#8b0000" : "#3a0000",
+            "border-color": "#ff4444",
+            "color": "#ffffff"
+        }
+    }
         },
 			19: {
 			  name: "Look, Aleph! I planted a tree!",
 			  done() { return player.n.trees.gte(1) },
 			  tooltip: "Plant 1 Tree (It only needs 10 leaves.)",
 			  onComplete() { player.h.points = player.h.points.add(1) },
+			  style() {
+				  return {           
+					  "background-color": hasAchievement("h", this.id) ? "#8b0000" : "#3a0000",
+            "border-color": "#ff4444",
+            "color": "#ffffff"
+        }
+    }
     },
-			20: {
-			  name: "I square-ify you :3",
-			  done() { return player.n.points.gte(3) },
-			  tooltip: "Gain 3 Saplings... Unspent.",
-			  onComplete() { player.h.points = player.h.points.add(1) },
-			},
-		  },
+		   21: {
+    name: "I square-ify you :3",
+    done() { return player.n.points.gte(3) },
+    tooltip: "Gain 3 Saplings... Unspent.",
+    onComplete() { player.h.points = player.h.points.add(1) },
+    style() {
+        return {
+            "background-color": hasAchievement("h", this.id) ? "#8b0000" : "#3a0000",
+            "border-color": "#ff4444",
+            "color": "#ffffff"
+        }
+    }
+},
+
          microtabs: {
         stuff: {
             "Achievements": {
