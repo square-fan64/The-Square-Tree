@@ -644,140 +644,74 @@ addLayer("h", {
         return ("The Hub")
     },
     achievementPopups: true,
-          achievements: {
-            11: {
-                name: "First Square!",
-                done() { return player.s.points.gte(1) },
-                tooltip: "Get 1 square.",
-                onComplete() { player.h.points = player.h.points.add(1) },
-				style() {
-					return {             "background-color": hasAchievement("h", this.id) ? "#8b0000" : "#3a0000",
-            "border-color": "#ff4444",
-            "color": "#ffffff"
-        }
-    }
-			}
-            },
-            12: {
-                name: "Where are you going with those?!",
-                done() { return player.points.gte(20) },
-                tooltip: "Get your first 20 points.",
-                onComplete() { player.h.points = player.h.points.add(1) },
-				style() {
-					return {            "background-color": hasAchievement("h", this.id) ? "#8b0000" : "#3a0000",
-            "border-color": "#ff4444",
-            "color": "#ffffff"
-        }
-    }
-			}
-            },
-            13: {
-                name: "I'm having Dejá Vú.",
-                done() { return player.p.points.gte(1) },
-                tooltip: "Prestige ONCE.",
-                onComplete() { player.h.points = player.h.points.add(1) },
-				style() {
-					return {
-						            "background-color": hasAchievement("h", this.id) ? "#8b0000" : "#3a0000",
-            "border-color": "#ff4444",
-            "color": "#ffffff"
-        }
-    }
-			}
-            },
-		    14: {
-                name: "10 ISN'T a lot.",
-                done() { return player.p.points.gte(10) },
-                tooltip: "Get 10 unspent prestige points.",
-                onComplete() { player.h.points = player.h.points.add(1) },
-				style() {
-					return {
-						            "background-color": hasAchievement("h", this.id) ? "#8b0000" : "#3a0000",
-            "border-color": "#ff4444",
-            "color": "#ffffff"
-        }
-    }
-			}
-            },
-			15: {
-				name: "WE ARE WE ARE TE─",
-				done() { return player.s.points.gte(1e4) },
-				tooltip: "Get 1e4 Squares. Don't question the title if I were you.",
-				onComplete() { player.h.points = player.h.points.add(1) },
-				style() {
-					return {             "background-color": hasAchievement("h", this.id) ? "#8b0000" : "#3a0000",
-            "border-color": "#ff4444",
-            "color": "#ffffff"
-        }
-    }
-			}
-		    },
-			16: {
-				name: "Is BOOSTERS okay???",
-				done() { return player.b.points.gte(1) },
-				tooltip: "Drain all your PP for 1 BOOSTER POWER",
-				onComplete() { player.h.points = player.h.points.add(1) },
-				style() {
-					return {            "background-color": hasAchievement("h", this.id) ? "#8b0000" : "#3a0000",
-            "border-color": "#ff4444",
-            "color": "#ffffff"
-        }
-				}
-    }
-		    },			  
-			17: {
-				name: "lemme cook",
-				done() { return player.p.points.gte(50) },
-				tooltip: "Gain 50 prestige points respectively",
-				onComplete() { player.h.points = player.h.points.add(1) },
-				style() {
-					return {
-						            "background-color": hasAchievement("h", this.id) ? "#8b0000" : "#3a0000",
-            "border-color": "#ff4444",
-            "color": "#ffffff"
+    achievements: {
+        11: {
+            name: "First Square!",
+            done() { return player.s.points.gte(1) },
+            tooltip: "Get 1 square.",
+            onComplete() { player.h.points = player.h.points.add(1) },
         },
-						},
-    }
-		    },        
-		    18: {
+        12: {
+            name: "Where are you going with those?!",
+            done() { return player.points.gte(20) },
+            tooltip: "Get your first 20 points.",
+            onComplete() { player.h.points = player.h.points.add(1) },
+        },
+        13: {
+            name: "I'm having Dejá Vú.",
+            done() { return player.p.points.gte(1) },
+            tooltip: "Prestige ONCE.",
+            onComplete() { player.h.points = player.h.points.add(1) },
+        },
+        14: {
+            name: "10 ISN'T a lot.",
+            done() { return player.p.points.gte(10) },
+            tooltip: "Get 10 unspent prestige points.",
+            onComplete() { player.h.points = player.h.points.add(1) },
+        },
+        15: {
+            name: "WE ARE WE ARE TE─",
+            done() { return player.s.points.gte(1e4) },
+            tooltip: "Get 1e4 Squares. Don't question the title if I were you.",
+            onComplete() { player.h.points = player.h.points.add(1) },
+        },
+        16: {
+            name: "Is BOOSTERS okay???",
+            done() { return player.b.points.gte(1) },
+            tooltip: "Drain all your PP for 1 BOOSTER POWER",
+            onComplete() { player.h.points = player.h.points.add(1) },
+        },
+        17: {
+            name: "lemme cook",
+            done() { return player.p.points.gte(50) },
+            tooltip: "Gain 50 prestige points respectively",
+            onComplete() { player.h.points = player.h.points.add(1) },
+        },
+        18: {
             name: "Looks like Saplings will appear.",
             done() { return player.n.points.gte(1) },
             tooltip: "Unlock Saplings.",
-            onComplete() { player.h.points = player.h.points.add(1), player.atomic.unlocked = true },
-				style() { 
-					return {
-						            "background-color": hasAchievement("h", this.id) ? "#8b0000" : "#3a0000",
-            "border-color": "#ff4444",
-            "color": "#ffffff"
+            onComplete() { player.h.points = player.h.points.add(1) },
         },
-    }
+        19: {
+            name: "Look, Aleph! I planted a tree!",
+            done() { return player.n.trees.gte(1) },
+            tooltip: "Plant 1 Tree (It only needs 10 leaves.)",
+            onComplete() { player.h.points = player.h.points.add(1) },
         },
-			19: {
-			  name: "Look, Aleph! I planted a tree!",
-			  done() { return player.n.trees.gte(1) },
-			  tooltip: "Plant 1 Tree (It only needs 10 leaves.)",
-			  onComplete() { player.h.points = player.h.points.add(1) },
-			  style() {
-				  return {           
-			"background-color": hasAchievement("h", this.id) ? "#8b0000" : "#3a0000",
-            "border-color": "#ff4444",
-            "color": "#ffffff"
+        21: {
+            name: "I square-ify you :3",
+            done() { return player.n.points.gte(3) },
+            tooltip: "Gain 3 Saplings... Unspent.",
+            onComplete() { player.h.points = player.h.points.add(1) },
         },
-    }
+		22: {
+			name: "I regeret this early...",
+			done() { return player.l3a.poins.gte(1) },
+			tooltip: "Gain 1 Alpha. I remember The Generator Tree...",
+			onComplete() { player.h.points = player.h.points.add(1) },
+
     },
-		   21: {
-    name: "I square-ify you :3",
-    done() { return player.n.points.gte(3) },
-    tooltip: "Gain 3 Saplings... Unspent.",
-    onComplete() { player.h.points = player.h.points.add(1) },
-    style() {
-        return {
-            "background-color": hasAchievement("h", this.id) ? "#8b0000" : "#3a0000",
-            "border-color": "#ff4444",
-            "color": "#ffffff"
-        }
-    }
-},
 
          microtabs: {
         stuff: {
@@ -974,14 +908,30 @@ addLayer("sq", {
 
         },
 	},
-	    challenges: {
+    challenges: {
         11: {
             name: "Square's Reality",
-            challengeDescription: "Point gain is square-rooted (^0.5). Reach the goal to escape Square's Reality.",
-            goalDescription: "1e6 points",
+            challengeDescription: "Entering resets all pre-Hept layers. Point gain is square-rooted (^0.5). Reach the goal to escape.",
+            goalDescription: "1e10 points",
             rewardDescription: "Boosts Hept's lines of code gain by 5x.",
             canComplete() { return player.points.gte(1e10) },
-            unlocked() { return hasUpgrade("hept", 12) },
+            unlocked() { return hasUpgrade("hept", 12) },            
+			onEnter() {
+                player.points = new Decimal(0)
+                for (let layer in layers) {
+                    if (typeof layers[layer].row === "number" && layers[layer].row >= 0 && layers[layer].row < 4) {
+                        layerDataReset(layer)
+                    }
+                }
+            },
+            onExit() {
+                player.points = new Decimal(0)
+                for (let layer in layers) {
+                    if (typeof layers[layer].row === "number" && layers[layer].row >= 0 && layers[layer].row < 4) {
+                        layerDataReset(layer)
+                    }
+                }
+            },
         },
     },
     doReset(resettingLayer) {
@@ -1320,11 +1270,12 @@ addLayer("atomic", {
             player.atomic.unlocked = true
         }
     },
-})addLayer("hept", {
+})
+	addLayer("hept", {
     name: "Hept",
     symbol: ">_",
     position: 1,
-    row: "side",
+    row: "4",
     startData() {
         return {
             unlocked: false,
