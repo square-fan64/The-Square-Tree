@@ -707,11 +707,12 @@ addLayer("h", {
         },
 		22: {
 			name: "I regeret this early...",
-			done() { return player.l3a.poins.gte(1) },
+			done() { return player.l3a.points.gte(1) },
 			tooltip: "Gain 1 Alpha. I remember The Generator Tree...",
 			onComplete() { player.h.points = player.h.points.add(1) },
 
     },
+	},
 
          microtabs: {
         stuff: {
