@@ -407,7 +407,8 @@ addLayer("n", {
 	infoboxes: {
 	    one: {
         title: "Nature",
-        body() { return `*Square sees a bunch of grass spawn from just one sapling, which turns into a tree.* <br> Square: "Woah!" <br> Atomic: "You can thank Aleph for that." <br> Square: "Okay, WHO NOW???" <br> Atomic: "The Celestial of Swarms. I've heard she's really into nature. <br> *Square facepalms. He'd better get to the sapling making.*` },
+		unlocked() { return player.n.points.gte(1) },
+        body() { return '<i>*Square sees a bunch of grass spawn from just one sapling, which turns into a tree.*</i><br><br><b>Square:</b> "Woah!"<br><b>Atomic:</b> "You can thank Aleph for that."<br><b>Square:</b> "Okay, WHO NOW???"<br><b>Atomic:</b> "The Celestial of Swarms. I\'ve heard she\'s really into nature."<br><i>*Square facepalms. He\'d better get to the sapling making.*</i>' },
         // Optional:
         // unlocked() { return true },
         // titleStyle: { "color": "#00FFFF" },
@@ -471,13 +472,13 @@ addLayer("l3a", {
 		"milestones",
 		"blank",
         "buyables",
-    ],
+    ], 
 	infoboxes: {
-		hey: {
-			title: "What the...!?",
-			unlocked() { return player.l3a.points.gte(5) },
-            body() { return `<i>*Square walks past the settings button again. A tiny pair of eyes peers out from between the gear teeth, frantically waving.*</i><br><br><b>Jocus:</b> "Square, I'm serious! I tripped over a line of Hept's spaghetti code and actually fell inside the settings menu! It's super cramped in here!"<br><b>Square:</b> "Sounds like a skill issue."<br><i>*Square calmly walks away while the gear icon aggressively wobbles.*</i><br><b>Jocus (muffled):</b> "Square!! At least turn the music volume down, it's echoing in here!!"` },
-		},
+	hey: {
+            title: "What the...!?",
+            unlocked() { return player.points.gte(5) },
+            body() { return '<i>*Square walks past the settings button again. A tiny pair of eyes peers out from between the gear teeth, frantically waving.*</i><br><br><b>???:</b> "Square, I\'m serious! I tripped over a line of Hept\'s spaghetti code and actually fell inside the settings menu! It\'s super cramped in here!"<br><b>Square:</b> "Sounds like a skill issue."<br><i>*Square calmly walks away while the gear icon aggressively wobbles.*</i><br><b>??? (muffled):</b> "Square!! At least turn the music volume down, it\'s echoing in here!!"' },
+        },
 	},
     buyables: {
         11: {
