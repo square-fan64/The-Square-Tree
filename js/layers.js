@@ -290,8 +290,9 @@ addLayer("n", {
 	branches: ["p"],
     type: "static",
 	canBuyMax() {
-    return player.l3a && player.l3a.points.gte(5)
+    return hasMilestone("l3a", 1)
 },
+
     exponent: 1.25, // Static cost scaling (100 * 100^(saplings^1.5) — adjust to taste!)
     base: 1.5, // Cost multiplier per sapling (e.g., 100, 500, 2500...)
     gainMult() {
@@ -543,6 +544,11 @@ addLayer("l3a", {
         requirementDescription: "1 Alpha Point",
         effectDescription: "Automatically generate Square gain per second.",
         done() { return player.l3a.points.gte(1) },
+    },
+		   1: {
+        requirementDescription: "5 Alpha Points",
+        effectDescription: "You can actually bulk buy Saplings now!",
+        done() { return player.l3a.points.gte(5) },
     },
 },
 })
