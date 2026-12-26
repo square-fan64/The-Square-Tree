@@ -656,6 +656,7 @@ addLayer("h", {
             "color": "#ffffff"
         }
     }
+			}
             },
             12: {
                 name: "Where are you going with those?!",
@@ -668,6 +669,7 @@ addLayer("h", {
             "color": "#ffffff"
         }
     }
+			}
             },
             13: {
                 name: "I'm having Dejá Vú.",
@@ -681,6 +683,7 @@ addLayer("h", {
             "color": "#ffffff"
         }
     }
+			}
             },
 		    14: {
                 name: "10 ISN'T a lot.",
@@ -694,6 +697,7 @@ addLayer("h", {
             "color": "#ffffff"
         }
     }
+			}
             },
 			15: {
 				name: "WE ARE WE ARE TE─",
@@ -706,6 +710,7 @@ addLayer("h", {
             "color": "#ffffff"
         }
     }
+			}
 		    },
 			16: {
 				name: "Is BOOSTERS okay???",
@@ -717,6 +722,7 @@ addLayer("h", {
             "border-color": "#ff4444",
             "color": "#ffffff"
         }
+				}
     }
 		    },			  
 			17: {
@@ -729,7 +735,8 @@ addLayer("h", {
 						            "background-color": hasAchievement("h", this.id) ? "#8b0000" : "#3a0000",
             "border-color": "#ff4444",
             "color": "#ffffff"
-        }
+        },
+						},
     }
 		    },        
 		    18: {
@@ -742,7 +749,7 @@ addLayer("h", {
 						            "background-color": hasAchievement("h", this.id) ? "#8b0000" : "#3a0000",
             "border-color": "#ff4444",
             "color": "#ffffff"
-        }
+        },
     }
         },
 			19: {
@@ -752,10 +759,10 @@ addLayer("h", {
 			  onComplete() { player.h.points = player.h.points.add(1) },
 			  style() {
 				  return {           
-					  "background-color": hasAchievement("h", this.id) ? "#8b0000" : "#3a0000",
+			"background-color": hasAchievement("h", this.id) ? "#8b0000" : "#3a0000",
             "border-color": "#ff4444",
             "color": "#ffffff"
-        }
+        },
     }
     },
 		   21: {
