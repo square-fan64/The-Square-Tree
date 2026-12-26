@@ -911,8 +911,8 @@ addLayer("sq", {
             title: "Square, Celestial of Science (1). // CREDIT TO ICECREAMDUDES FOR THE FEATURE OF CELESTIALS //",
             body() { return "This celestial HAS been helping Atomic, and would research on all things he found. Quite obvious since... he has a science badge. :P" },
         },
-    },
-    tabFormat: [
+    },    
+	tabFormat: [
         "main-display",
         "blank",
         ["infobox", "guide"],
@@ -920,7 +920,10 @@ addLayer("sq", {
         "milestones",
         "blank",
         "upgrades",
+        "blank",
+        "challenges",
     ],
+
     color: "#00FFFF",
     resource: "square power",    
 	gainMult() {
@@ -971,6 +974,16 @@ addLayer("sq", {
 
         },
 	},
+	    challenges: {
+        11: {
+            name: "Square's Reality",
+            challengeDescription: "Point gain is square-rooted (^0.5). Reach the goal to escape Square's Reality.",
+            goalDescription: "1e6 points",
+            rewardDescription: "Boosts Hept's lines of code gain by 5x.",
+            canComplete() { return player.points.gte(1e10) },
+            unlocked() { return hasUpgrade("hept", 12) },
+        },
+    },
     doReset(resettingLayer) {
         if (resettingLayer == "p" || resettingLayer == "s") return;
         layerDataReset("sq", ["unlocked", "milestones", "upgrades"])
@@ -1330,7 +1343,7 @@ addLayer("atomic", {
         if (player.hept.unlocked) {
             let gain = new Decimal(1)
             if (hasUpgrade("hept", 11)) gain = gain.times(upgradeEffect("hept", 11))
-            if (hasChallenge("square", 11)) gain = gain.times(5)
+            if (hasChallenge("sq", 11)) gain = gain.times(5)
             player.hept.points = player.hept.points.add(gain.times(diff))
         }
     },
@@ -1341,24 +1354,22 @@ addLayer("atomic", {
             cost: new Decimal(10),
             effect() { return new Decimal(3) },
             effectDisplay() { return format(upgradeEffect(this.layer, this.id)) + "x" },
-            style: { "border-radius": "4px", "font-family": "monospace" }
         },
         12: {
-            title: "Compile Geometry",
-            description: "Unlock Square — Celestial of Geometry.",
+            title: "Compile Reality",
+            description: "Unlock Square's Reality in Square's Celestial layer.",
             cost: new Decimal(50),
-            style: { "border-radius": "4px", "font-family": "monospace" }
         },
     },
     tabFormat: [
-        ["display-text", () => `<h2 style="color: #d9d9d9; font-family: monospace;">Hept — Celestial of Code</h2>`],
+        ["display-text", () => `<h2>Hept — Celestial of Code</h2>`],
         "blank",
         "main-display",
         "blank",
-        ["display-text", () => `<div style="background:#111; border:1px solid #a6a6a6; padding:12px; width:420px; text-align:left; font-family:monospace; color:#33ff33; border-radius:6px;">
+        ["display-text", () => `<div style="border: 1px solid #a6a6a6; padding: 12px; width: 420px; text-align: left; font-family: monospace; color: #33ff33;">
             > system_status: ONLINE<br>
             > compiling lines of code...<br>
-            ${hasUpgrade("hept", 12) ? "> ALERT: Celestial 'Square' initialized on side row." : "> awaiting upgrade 2 to compile next entity..."}
+            ${hasUpgrade("hept", 12) ? "> ALERT: Square's Reality unlocked in Square (⯀)." "Probably a door unlocked. That box in the settings tab looks sinister."}
         </div>`],
         "blank",
         "upgrades",
