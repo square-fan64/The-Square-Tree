@@ -945,12 +945,12 @@ addLayer("sq", {
         11: {
             name: "Square's Reality",
             challengeDescription: "Entering resets all pre-Hept layers. Point gain is square-rooted (^0.5). Reach the goal to escape.",
-            goalDescription: "1e10 points",
+            goalDescription: "1e6 points",
             rewardDescription: "Boosts Hept's lines of code gain by 5x.",
             canComplete() { return player.points.gte(1e10) },
             unlocked() { return hasUpgrade("hept", 12) },            
 			onEnter() {
-                player.points = new Decimal(0)
+                player.points = new Decimal(10)
                 for (let layer in layers) {
                     if (typeof layers[layer].row === "number" && layers[layer].row >= 0 && layers[layer].row < 4) {
                         layerDataReset(layer)
@@ -958,7 +958,7 @@ addLayer("sq", {
                 }
             },
             onExit() {
-                player.points = new Decimal(0)
+                player.points = new Decimal(10)
                 for (let layer in layers) {
                     if (typeof layers[layer].row === "number" && layers[layer].row >= 0 && layers[layer].row < 4) {
                         layerDataReset(layer)
