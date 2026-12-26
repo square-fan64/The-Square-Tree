@@ -407,7 +407,7 @@ addLayer("n", {
 	infoboxes: {
 	    one: {
         title: "Nature",
-		unlocked() { return player.n.points.gte(1) },
+        unlocked() { return player.n ? player.n.points.gte(1) : false },
         body() { return '<i>*Square sees a bunch of grass spawn from just one sapling, which turns into a tree.*</i><br><br><b>Square:</b> "Woah!"<br><b>Atomic:</b> "You can thank Aleph for that."<br><b>Square:</b> "Okay, WHO NOW???"<br><b>Atomic:</b> "The Celestial of Swarms. I\'ve heard she\'s really into nature."<br><i>*Square facepalms. He\'d better get to the sapling making.*</i>' },
         // Optional:
         // unlocked() { return true },
