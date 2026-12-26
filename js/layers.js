@@ -566,12 +566,12 @@ addLayer("l3b", {
         gen2: new Decimal(0),
     }},
     color: "#998266",
-    requires: new Decimal(100),
+    requires: new Decimal(75),
     resource: "beta points",
     baseResource: "alpha points",
     baseAmount() { return player.l3a ? player.l3a.points : new Decimal(0) },
     type: "normal",
-    exponent: 0.5,
+    exponent: 0.3,
     gainMult() {
         let mult = new Decimal(1)
         return mult
