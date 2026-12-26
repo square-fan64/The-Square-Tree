@@ -261,7 +261,7 @@ addLayer("n", {
     tabFormat: [
         "main-display",
 		"blank",
-		["infobox", "one"]
+		["infobox", "one"],
         "prestige-button",
         "blank",
         ["display-text", function() {
