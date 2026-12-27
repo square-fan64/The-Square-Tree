@@ -71,7 +71,7 @@ function getPointGen() {
 	if (hasUpgrade('p', 12)) gain = gain.times(upgradeEffect('p', 12))
 	if (hasUpgrade('sq', 11)) gain = gain.add(1)
     if (hasChallenge("sq", 11)) gain = gain.times(challengeEffect("sq", 11))
-	if (inChallenge("sq", 11)) gain = gain.pow(0.75)
+    if (inChallenge("sq", 11)) gain = gain.pow(0.75)
 	return gain
 }
 
