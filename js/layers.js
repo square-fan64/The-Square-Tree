@@ -948,13 +948,13 @@ addLayer("sq", {
     goalDescription: "1e6 points",
     rewardDescription: "Boosts point gain based on Square Power. Boost lines of code by x5.", // Updated text
     rewardEffect() {
-        let eff = player.sq.points.add(1).pow(0.5) // Adjust formula as needed
+        let eff = player.sq.points.add(1).pow(0.75) // Adjust formula as needed
         return eff
     },
     rewardDisplay() {
         return format(challengeEffect(this.layer, this.id)) + "x"
     },
-    canComplete() { return player.points.gte(1e10) },
+    canComplete() { return player.points.gte(1e6) },
     // ... rest of your challenge code
             unlocked() { return hasUpgrade("hept", 12) },            
 			onEnter() {
