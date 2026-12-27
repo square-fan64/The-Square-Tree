@@ -944,7 +944,7 @@ addLayer("sq", {
     challenges: {
     11: {
     name: "Square's Reality",
-    challengeDescription: "Entering resets all pre-Hept layers. Point gain is square-rooted (^0.75). Reach the goal to finish.",
+    challengeDescription: "Entering resets all pre-Hept layers. Point gain is rooted by ^0.75. Reach the goal to finish.",
     goalDescription: "1e6 points",
     rewardDescription: "Boosts point gain based on Square Power. Boost lines of code by x5.", // Updated text
     rewardEffect() {
