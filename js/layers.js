@@ -1046,9 +1046,9 @@ addLayer("sq", {
 	},
     challenges: {
     11: {
-    name: "Square's Reality",
+    name: "Square's Rooters",
     challengeDescription: "Entering resets all pre-Hept layers. Point gain is rooted by ^0.75. Reach the goal to finish.",
-    goalDescription: "1e6 points",
+    goalDescription: "Only just ONE THOUSAND points.",
     rewardDescription: "Boosts point gain based on Square Power. Boost lines of code by x5.", // Updated text
     rewardEffect() {
         let eff = player.sq.points.add(1).pow(0.75) // Adjust formula as needed
@@ -1057,7 +1057,7 @@ addLayer("sq", {
     rewardDisplay() {
         return format(challengeEffect(this.layer, this.id)) + "x"
     },
-    canComplete() { return player.points.gte(1e6) },
+    canComplete() { return player.points.gte(1e3) },
     // ... rest of your challenge code
             unlocked() { return hasUpgrade("hept", 12) },            
 			onEnter() {
@@ -1480,7 +1480,7 @@ addLayer("atomic", {
         ["display-text", () => `<div style="border: 1px solid #a6a6a6; padding: 12px; width: 420px; text-align: left; font-family: monospace; color: #33ff33;">
             > system_status: ONLINE<br>
             > compiling lines of code...<br>
-            ${hasUpgrade("hept", 12) ? "> ALERT: Square's Reality unlocked in Square (⯀)." : "Try looking at Square."}
+            ${hasUpgrade("hept", 12) ? "> ALERT: Square's Reality unlocked in Square (⯀)." : "Try asking Hept REALLY nicely for a challenge."}
         </div>`],
         "blank",
         "upgrades",
