@@ -63,13 +63,13 @@ function getPointGen() {
 
 	let gain = new Decimal(0)
 	if (hasUpgrade('s', 11)) gain = gain.add(1)
+    if (hasUpgrade('sq', 11)) gain = gain.add(1)
 	if (hasUpgrade('s', 12)) gain = gain.times(upgradeEffect('s', 12))
 	if (hasUpgrade('s', 13)) gain = gain.times(1.5)
 	if (hasUpgrade('s', 15)) gain = gain.times(upgradeEffect('s', 15))
 	if (hasUpgrade('s', 16)) gain = gain.times(3)
 	if (hasUpgrade('p', 11)) gain = gain.times(2)
 	if (hasUpgrade('p', 12)) gain = gain.times(upgradeEffect('p', 12))
-	if (hasUpgrade('sq', 11)) gain = gain.add(1)
     if (hasChallenge("sq", 11)) gain = gain.times(challengeEffect("sq", 11))
     if (inChallenge("sq", 11)) gain = gain.pow(0.75)
 	return gain
