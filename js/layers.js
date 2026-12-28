@@ -15,14 +15,27 @@ addLayer("s", {
 		points: new Decimal(0),
     }},
     color: "#00FFFF",
-	    prestigeButtonStyle: {
-        "border-radius": "0px",
-        "border": "4px solid #ffffff",
-        "box-shadow": "6px 6px 0px rgba(255, 255, 255, 0.35)",
-        "width": "155px",
-        "height": "155px",
-        "font-family": "monospace",
-        "font-weight": "bold",
+	    componentStyles: {
+        "prestige-button"() {
+            return {
+                "border-radius": "0px",
+                "border": "4px solid #ffffff",
+                "box-shadow": "6px 6px 0px rgba(255, 255, 255, 0.35)",
+                "width": "155px",
+                "height": "155px",
+                "font-family": "monospace",
+                "font-weight": "bold",
+            }
+        },
+			        "upgrade"() {
+            return {
+                "border-radius": "0px",
+                "border": "3px solid #ffffff",
+                "box-shadow": "4px 4px 0px rgba(255, 255, 255, 0.3)",
+                "font-family": "monospace",
+            }
+
+    },
     },
     requires: new Decimal(10),
     resource: "squares",
@@ -127,16 +140,21 @@ addLayer("p", {
         unlocked: false,
         points: new Decimal(0),
     }},
-    color: "#3293A8", // Teal-ish.
-	    prestigeButtonStyle: {
-        "border-radius": "25px",
-        "border": "3px solid #ffffff",
-        "box-shadow": "0 0 15px #31aeb0",
-        "font-weight": "bold",
-        "letter-spacing": "0.5px",
-        "min-height": "110px",
-        "width": "220px",
+    color: "#3293A8", // Teal-ish.    #
+	componentStyles: {
+        "prestige-button"() {
+            return {
+                "border-radius": "25px",
+                "border": "3px solid #ffffff",
+                "box-shadow": "0 0 15px #31aeb0",
+                "font-weight": "bold",
+                "letter-spacing": "0.5px",
+                "min-height": "110px",
+                "width": "220px",
+            }
+        },
     },
+
 
     requires: new Decimal(25), // Can be a function that takes requirement increases into account
     resource: "prestige points", // Name of prestige currency
@@ -307,6 +325,19 @@ addLayer("n", {
     baseResource: "prestige points",
     baseAmount() { return player.p.points },
 	branches: ["p"],
+	    componentStyles: {
+        "prestige-button"() {
+            return {
+                "border-radius": "30px 4px 30px 4px",
+                "border": "3px solid #a8e6a3",
+                "box-shadow": "0 4px 12px rgba(76, 175, 80, 0.45)",
+                "min-height": "115px",
+                "width": "225px",
+                "font-weight": "bold",
+            }
+        },
+    },
+
     type: "static",
 	canBuyMax() {
     return hasMilestone("l3a", 1)
@@ -351,15 +382,6 @@ addLayer("n", {
         leafBar: {
             direction: RIGHT,
             width: 300,
-			    prestigeButtonStyle: {
-        "border-radius": "30px 4px 30px 4px",
-        "border": "3px solid #a8e6a3",
-        "box-shadow": "0 4px 12px rgba(76, 175, 80, 0.45)",
-        "min-height": "115px",
-        "width": "225px",
-        "font-weight": "bold",
-    },
-
             height: 30,
             progress() { return player.n.leaves.div(tmp.n.leafCap) },
             display() {
@@ -449,19 +471,33 @@ addLayer("n", {
 addLayer("l3a", {
     name: "Layer A",
     symbol: "α",
-    position: 0,
-	    prestigeButtonStyle: {
-        "border-radius": "8px",
-        "border": "3px solid #ffffff",
-        "outline": "2px solid rgba(255, 255, 255, 0.45)",
-        "outline-offset": "3px",
-        "box-shadow": "0 0 16px rgba(255, 255, 255, 0.35)",
-        "min-height": "115px",
-        "width": "220px",
-        "font-weight": "bold",
-        "letter-spacing": "1px",
-        "text-transform": "uppercase",
+    position: 0,    
+	componentStyles: {
+        "prestige-button"() {
+            return {
+                "border-radius": "8px",
+                "border": "3px solid #ffffff",
+                "outline": "2px solid rgba(255, 255, 255, 0.45)",
+                "outline-offset": "3px",
+                "box-shadow": "0 0 16px rgba(255, 255, 255, 0.35)",
+                "min-height": "115px",
+                "width": "220px",
+                "font-weight": "bold",
+                "letter-spacing": "1px",
+                "text-transform": "uppercase",
+            }
+        },
+		"upgrade"() {
+            return {
+                "border-radius": "6px",
+                "border": "2px solid #ffffff",
+                "outline": "1px solid rgba(255, 255, 255, 0.45)",
+                "outline-offset": "2px",
+            }
+        },
     },
+    },
+
 
     row: 3,
     startData() { return {
@@ -598,14 +634,18 @@ addLayer("l3b", {
     name: "Layer B",
     symbol: "β",
     position: 1,
-	      prestigeButtonStyle: {
-        "border-radius": "14px",
-        "border": "5px double #ffffff",
-        "box-shadow": "inset 0 0 14px rgba(255, 255, 255, 0.3), 0 6px 0 rgba(255, 255, 255, 0.25)",
-        "min-height": "120px",
-        "width": "230px",
-        "font-weight": "bold",
-        "letter-spacing": "0.8px",
+	    componentStyles: {
+        "prestige-button"() {
+            return {
+                "border-radius": "14px",
+                "border": "5px double #ffffff",
+                "box-shadow": "inset 0 0 14px rgba(255, 255, 255, 0.3), 0 6px 0 rgba(255, 255, 255, 0.25)",
+                "min-height": "120px",
+                "width": "230px",
+                "font-weight": "bold",
+                "letter-spacing": "0.8px",
+            }
+        },
     },
 
 
@@ -952,6 +992,18 @@ addLayer("sq", {
     },
 
     type: "none",
+	    componentStyles: {
+        "upgrade"() {
+            return {
+                "border-radius": "2px",
+                "border": "4px double #ffffff",
+                "outline": "1px solid rgba(255, 255, 255, 0.45)",
+                "outline-offset": "-5px",
+                "font-family": "monospace",
+            }
+        },
+    },
+
     row: 4,
     branches: ["s"],
     layerShown() { return hasUpgrade("p", 13) || (player.sq && player.sq.unlocked) },
