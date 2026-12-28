@@ -15,6 +15,15 @@ addLayer("s", {
 		points: new Decimal(0),
     }},
     color: "#00FFFF",
+	    prestigeButtonStyle: {
+        "border-radius": "0px",
+        "border": "4px solid #ffffff",
+        "box-shadow": "6px 6px 0px rgba(255, 255, 255, 0.35)",
+        "width": "155px",
+        "height": "155px",
+        "font-family": "monospace",
+        "font-weight": "bold",
+    },
     requires: new Decimal(10),
     resource: "squares",
     baseResource: "points",
@@ -119,6 +128,16 @@ addLayer("p", {
         points: new Decimal(0),
     }},
     color: "#3293A8", // Teal-ish.
+	    prestigeButtonStyle: {
+        "border-radius": "25px",
+        "border": "3px solid #ffffff",
+        "box-shadow": "0 0 15px #31aeb0",
+        "font-weight": "bold",
+        "letter-spacing": "0.5px",
+        "min-height": "110px",
+        "width": "220px",
+    },
+
     requires: new Decimal(25), // Can be a function that takes requirement increases into account
     resource: "prestige points", // Name of prestige currency
     baseResource: "squares", // Name of resource prestige is based on
@@ -332,6 +351,15 @@ addLayer("n", {
         leafBar: {
             direction: RIGHT,
             width: 300,
+			    prestigeButtonStyle: {
+        "border-radius": "30px 4px 30px 4px",
+        "border": "3px solid #a8e6a3",
+        "box-shadow": "0 4px 12px rgba(76, 175, 80, 0.45)",
+        "min-height": "115px",
+        "width": "225px",
+        "font-weight": "bold",
+    },
+
             height: 30,
             progress() { return player.n.leaves.div(tmp.n.leafCap) },
             display() {
@@ -422,6 +450,19 @@ addLayer("l3a", {
     name: "Layer A",
     symbol: "α",
     position: 0,
+	    prestigeButtonStyle: {
+        "border-radius": "8px",
+        "border": "3px solid #ffffff",
+        "outline": "2px solid rgba(255, 255, 255, 0.45)",
+        "outline-offset": "3px",
+        "box-shadow": "0 0 16px rgba(255, 255, 255, 0.35)",
+        "min-height": "115px",
+        "width": "220px",
+        "font-weight": "bold",
+        "letter-spacing": "1px",
+        "text-transform": "uppercase",
+    },
+
     row: 3,
     startData() { return {
         unlocked: false,
@@ -557,6 +598,17 @@ addLayer("l3b", {
     name: "Layer B",
     symbol: "β",
     position: 1,
+	      prestigeButtonStyle: {
+        "border-radius": "14px",
+        "border": "5px double #ffffff",
+        "box-shadow": "inset 0 0 14px rgba(255, 255, 255, 0.3), 0 6px 0 rgba(255, 255, 255, 0.25)",
+        "min-height": "120px",
+        "width": "230px",
+        "font-weight": "bold",
+        "letter-spacing": "0.8px",
+    },
+
+
     row: 3,
     startData() { return {
         unlocked: false,
@@ -984,6 +1036,7 @@ addLayer("sq", {
 addLayer("b", {
     name: "Boosters",
     symbol: "B",
+
     position: 1,
     startData() {
         return {
@@ -1005,12 +1058,34 @@ addLayer("b", {
         }
     },
     tabFormat: [
+		["infobox", "objection"]
         "main-display",
         "blank",
         "clickables",
         "blank",
         "buyables",
     ],
+	    tabFormat: [
+        ["infobox", "objection"],
+        "main-display",
+        "blank",
+        "clickables",
+        "blank",
+        "buyables",
+    ],
+    infoboxes: {
+        objection: {
+            title: "A strange machine",
+            body() {
+                return `*Square finds something solid. It must be another machine, but different.*<br>
+                Square: "Atomic!! What is this?"<br>
+                Atomic: "Interesting... It looks like it's designed to amplify your Prestige energy."<br>
+                Square: "So if I feed my Prestige Points into it, I get Booster Power?"<br>
+                Atomic: "Exactly. Let's power it up and see what it can do!"`
+            },
+        },
+    },
+
     clickables: {
         11: {
             title: "Convert Prestige Points",
