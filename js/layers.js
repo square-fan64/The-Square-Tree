@@ -496,7 +496,6 @@ addLayer("l3a", {
             }
         },
     },
-    },
 
 
     row: 3,
@@ -1109,14 +1108,6 @@ addLayer("b", {
             player.b.unlocked = true
         }
     },
-    tabFormat: [
-		["infobox", "objection"]
-        "main-display",
-        "blank",
-        "clickables",
-        "blank",
-        "buyables",
-    ],
 	    tabFormat: [
         ["infobox", "objection"],
         "main-display",
