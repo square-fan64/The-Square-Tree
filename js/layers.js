@@ -1308,7 +1308,7 @@ addLayer("atomic", {
                     ["display-text", function() {
                         let count = 1 + (player.sq.unlocked ? 1 : 0)
                         return `<h2 style="color: #b366ff; text-shadow: 0 0 10px #510080;">Hall of Celestials</h2>` +
-                               `<div style="color: #cccccc; margin-top: 4px;">Celestials Detected: <b>${count} / 3</b></div>`
+                               `<div style="color: #cccccc; margin-top: 4px;">Celestials Detected: <b>${count} / 4</b></div>`
                     }],
                     "blank",
                     ["row", [
@@ -1317,6 +1317,8 @@ addLayer("atomic", {
                         ["clickable", 12],
 						"blank",
 						["clickable", 13],
+						"blank",
+						["clickable", 14],
                     ]],
                     "blank",
                     ["display-text", function() {
@@ -1326,7 +1328,7 @@ addLayer("atomic", {
                             return player.sq.unlocked
                                 ? `<div style="border: 2px solid #00FFFF; padding: 14px; border-radius: 10px; max-width: 440px; background: #07191f; box-shadow: 0 0 15px rgba(0,255,255,0.25);">
                                     <b style="color: #00FFFF; font-size: 17px;">⯀ Square — Celestial of Science</b><br>
-                                    <span style="color: #80ffff; font-size: 12px;">STATUS: ACTIVE • ROW 0</span><br><br>
+                                    <span style="color: #80ffff; font-size: 12px;">STATUS: ACTIVE • ROW 4</span><br><br>
                                     Atomic's lab partner. Armed with a science badge, he researches basic geometry and square power.
                                    </div>`
                                 : `<div style="border: 1px solid #444; padding: 14px; border-radius: 10px; max-width: 440px; background: #111; color: #777;">
@@ -1345,7 +1347,7 @@ addLayer("atomic", {
                         if (player.hept && player.hept.unlocked) {
                             return `<div style="border: 2px solid #a6a6a6; padding: 14px; border-radius: 10px; max-width: 440px; background: #1e1e1e; box-shadow: 0 0 15px rgba(180,180,180,0.25);">
                                 <b style="color: #d9d9d9; font-size: 17px;">&gt;_ Hept — Celestial of Code</b><br>
-                                <span style="color: #a6a6a6; font-size: 12px;">STATUS: ACTIVE • ROW 3</span><br><br>
+                                <span style="color: #a6a6a6; font-size: 12px;">STATUS: ACTIVE • ROW 4</span><br><br>
                                 Thanks to Lai'tela, there is now a legendary coder who takes care of the system.
                             </div>`
                         }
@@ -1354,6 +1356,20 @@ addLayer("atomic", {
                             <i>Unlock Requirement:</i> Something to do with 'Omega Layers'
                         </div>`
                     }
+					if (sel === "jocus") {
+                    if (player.jocus && player.jocus.unlocked) {
+                        return `<div style="border: 2px solid #ffdd33; padding: 14px; border-radius: 10px; max-width: 440px; background: #262000; box-shadow: 0 0 15px rgba(255,221,51,0.25);">
+                            <b style="color: #ffdd33; font-size: 17px;">☺ Jocus — Celestial of Fun</b><br>
+                            <span style="color: #ffe666; font-size: 12px;">STATUS: ANOMALY • ROW 5</span><br><br>
+                            A chaotic prankster who pranks people and makes traps. Works with Cante.
+                        </div>`
+                    }
+                    return `<div style="border: 1px solid #555; padding: 14px; border-radius: 10px; max-width: 440px; background: #141414; color: #888;">
+                        <b style="font-size: 16px;">??? — Undetected Celestial</b><br><br>
+                        <i>Unlock Requirement:</i> Something to do with a hidden button and 'Hept's Reality'...
+                    </div>`
+                }
+
                     return ""
                 }],
                 ],
@@ -1416,6 +1432,26 @@ addLayer("atomic", {
                 }
             },
         },
+		        14: {
+            title() { return (player.jocus && player.jocus.unlocked) ? "☺<br>Jocus" : "???<br>Locked" },
+            display() { return (player.jocus && player.jocus.unlocked) ? "Celestial of Fun" : "Undetected" },
+            canClick() { return true },
+            onClick() { player.atomic.selectedCelestial = "jocus" },
+            style() {
+                let unlocked = player.jocus && player.jocus.unlocked
+                let active = player.atomic.selectedCelestial === "jocus"
+                return {
+                    "background-color": unlocked ? "#332b00" : "#181818",
+                    "color": unlocked ? "#ffdd33" : "#666666",
+                    "border": active ? "2px solid #FFFFFF" : "1px solid #ffdd33",
+                    "border-radius": "12px",
+                    "width": "135px",
+                    "height": "75px",
+                    "box-shadow": unlocked ? "0 0 10px rgba(255,221,51,0.4)" : "none",
+                }
+            },
+        },
+
 
     },
     tabFormat: [
@@ -1458,6 +1494,17 @@ addLayer("atomic", {
             player.hept.points = player.hept.points.add(gain.times(diff))
         }
     },
+	challenges: {
+        11: {
+            name: "Hept's Reality",
+            challengeDescription: "Something's off about this. >:P",
+            goalDescription: "1e15 points",
+            rewardDescription: "???",
+            canComplete: function() { return player.points.gte("1e15") },
+            unlocked() { return hasUpgrade("hept", 13) },
+        },
+    },
+
     upgrades: {
         11: {
             title: "Syntax Highlighter",
@@ -1477,7 +1524,9 @@ addLayer("atomic", {
 			cost: new Decimal(1000),
 		},
     },
-    tabFormat: [
+    tabFormat: {
+		"Main": {
+		content: [
         ["display-text", () => `<h2>Hept — Celestial of Code</h2>`],
         "blank",
         "main-display",
@@ -1487,6 +1536,90 @@ addLayer("atomic", {
             > compiling lines of code...<br>
             ${hasUpgrade("hept", 12) ? "> ALERT: Square's Reality unlocked in Square (⯀)." : "Try asking Hept REALLY nicely for a challenge."}
         </div>`],
+        "blank",
+        "upgrades",
+			],
+			},
+		"Console": {
+			content: [
+			"challenges",
+				],
+		},
+})
+addLayer("jocus", {
+    name: "Jocus",
+    symbol: "☺",
+    position: 0,
+    row: "5",
+    branches: ["hept"],
+    startData() { return {
+        unlocked: false,
+        points: new Decimal(0),
+    }},
+    color: "#ffff00",
+    resource: "fun points",
+    type: "none",
+    layerShown() { return inChallenge("hept", 11) || hasChallenge("hept", 11) },
+    update(diff) {
+        if (inChallenge("hept", 11) || hasChallenge("hept", 11)) {
+            if (!player.jocus.unlocked) player.jocus.unlocked = true
+            let gain = new Decimal(1)
+            if (hasUpgrade("jocus", 11)) gain = gain.times(3)
+            player.jocus.points = player.jocus.points.add(gain.times(diff))
+        }
+    },
+    infoboxes: {
+        haha: {
+            title: "HAHAHAHA!",
+            body() {
+                return `
+                    <b>Square:</b> "There must be something we missed, but what?"<br>
+                    <b>Atomic:</b> "Wait—check the top-left corner of the screen. Why is the Options gear glowing?"<br>
+                    <b>Hept:</b> "Hold on, let me inspect the source code... wait. That's not part of my repository!"<br><br>
+                    <i>*A giant trapdoor opens beneath Square, Hept, and Atomic.*</i><br><br>
+                    <b>Hept:</b> <i>"Ohh dang."</i><br>
+                    <b>Atomic:</b> "NOT AGAIN—"<br>
+                    <i>*They all scream and fall straight down into the void.*</i><br><br>
+					<i>*They seem to be surrounded by emotion symbols.*</i>
+                    <b>Jocus:</b> "HAHAHAHA! GOTCHA!! :D"<br>
+                    <b>Jocus:</b> "I've been hiding inside that secret Options button this ENTIRE time! Seriously, none of you checked the UI code?! Even for you three.. well four if you count that meditating celestial, people who FELL for my trap, that was way too easy!"<br>
+					<b>Square:</b> "You again!? Have you LOST your mind or something!?"
+			        <b>Atomic:</b> "We won't fall for you manipulating us into different emotions, Jocus!"
+                    <b>Jocus:</b> "Don't care. I'll manipulate you in smash bros, anyways."
+					<b>Hept:</b> "We can't get back unless we fight our way out, guys! Come on! And also rescue that celestial too."
+                `
+            },
+        },
+    },
+
+    upgrades: {
+        11: {
+            title: "Wrong Game, Right Vibe",
+            description: "<i>Crossover from Celestial Incremental!</i><br>Triple Fun Point generation.",
+            cost: new Decimal(10),
+        },
+        12: {
+            title: "Reality Bending",
+            description: "Multiply base point gain by x1,000,000 (especially helpful inside Hept's Reality!).",
+            cost: new Decimal(30),
+        },
+        13: {
+            title: "Cross-Dimensional Compile",
+            description: "Fun Points boost Hept's Lines of Code generation.",
+            cost: new Decimal(100),
+            effect() {
+                return player.jocus.points.plus(1).log10().plus(1)
+            },
+            effectDisplay() { return format(upgradeEffect(this.layer, this.id)) + "x" },
+        },
+    },
+    tabFormat: [
+        ["display-text", () => `<h2>Jocus — Celestial of Fun</h2>`],
+        ["display-text", () => `<i style="color: #ff66cc;">[Crossover Guest from Celestial Incremental]</i>`],
+		"blank",
+		["infobox", "haha"]
+        "blank",
+        "main-display",
         "blank",
         "upgrades",
     ],
