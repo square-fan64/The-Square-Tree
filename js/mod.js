@@ -84,14 +84,30 @@ function getPointGen() {
 	if (hasChallenge('sq', 11)) gain = gain.times(challengeEffect('sq', 11))
 	if (hasUpgrade('jocus', 14)) gain = gain.times(upgradeEffect('jocus', 14))
 
-	// --- EMO LAYER EFFECTS ---
-	if (player.emo && player.emo.stance === 2) gain = gain.times(clickableEffect('emo', 21))
-	if (player.emo && player.emo.stance === 1 && !hasUpgrade('emo', 14)) gain = gain.div(10)
+	// --- BOOSTER POWER EFFECT ---
+	if (player.b && player.b.points.gt(0)) {
+		let bExp = hasBuyable('root', 11) ? buyableEffect('root', 11) : new Decimal(0.5)
+		let bEff = player.b.points.add(1).pow(bExp)
+		if (inChallenge('space', 12)) bEff = bEff.div(1e20).max(1)
+		if (hasUpgrade('space', 31)) bEff = bEff.pow(1.15)
+		gain = gain.times(bEff)
+	}
 
-	// --- ROOT LAYER EFFECTS ---
+	// --- EMO LAYER EFFECTS (Disabled in SC1: Gravity Well) ---
+	if (player.emo && !inChallenge('space', 11)) {
+		if (player.emo.stance === 2) {
+			let stanceEff = clickableEffect('emo', 21)
+			if (hasUpgrade('space', 33)) stanceEff = stanceEff.times(1.5)
+			gain = gain.times(stanceEff)
+		}
+		if (player.emo.stance === 1 && !hasUpgrade('emo', 14)) {
+			let stanceDiv = hasBuyable('root', 12) ? buyableEffect('root', 12) : new Decimal(10)
+			gain = gain.div(stanceDiv)
+		}
+	}
+
+	// --- ROOT & SPACE LAYER EFFECTS ---
 	if (hasUpgrade('root', 11)) gain = gain.times(upgradeEffect('root', 11))
-
-	// --- SPACE LAYER EFFECTS ---
 	if (hasUpgrade('space', 11)) gain = gain.times(upgradeEffect('space', 11))
 	if (hasUpgrade('space', 12)) gain = gain.times(upgradeEffect('space', 12))
 	if (hasUpgrade('space', 42)) gain = gain.times(upgradeEffect('space', 42))
@@ -105,6 +121,7 @@ function getPointGen() {
 
 	return gain
 }
+
 
 
 // You can add non-layer related variables that should to into "player" and be saved here, along with default values
