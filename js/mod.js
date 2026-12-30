@@ -156,7 +156,9 @@ document.addEventListener("keydown", function(e) {
     if (typeof player !== "undefined" && player && (e.key === "~" || e.code === "Backquote")) {
         player.devMode = !player.devMode
     }
-	function update(diff) {
+})
+
+function update(diff) {
     // Hard cap at 1.79e308 until Space is broken
     if (player.space && !player.space.broken && player.points.gte("1.79e308")) {
         player.points = new Decimal("1.79e308")
@@ -174,5 +176,6 @@ document.addEventListener("keydown", function(e) {
         for (let id of) buyUpgrade("emo", id)
     }
 }
+
 
 })
