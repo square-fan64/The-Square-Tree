@@ -1614,7 +1614,18 @@ addLayer("jocus", {
             description: "Fun Points boost Hept's Lines of Code generation.",
             cost: new Decimal(100),
             effect() {
+                if (!player.jocus) return new Decimal(1)
                 return player.jocus.points.plus(1).log10().plus(1)
+            },
+            effectDisplay() { return format(upgradeEffect(this.layer, this.id)) + "x" },
+        },
+        14: {
+            title: "Pure Chaos",
+            description: "Fun Points boost Point generation.",
+            cost: new Decimal(300),
+            effect() {
+                if (!player.jocus) return new Decimal(1)
+                return player.jocus.points.plus(1).pow(2)
             },
             effectDisplay() { return format(upgradeEffect(this.layer, this.id)) + "x" },
         },
