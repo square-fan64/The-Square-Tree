@@ -1471,6 +1471,10 @@ addLayer("atomic", {
             description: "Unlock Square's Reality in Square's Celestial layer.",
             cost: new Decimal(50),
         },
+		13: {
+			title: "owowowo",
+			description: "<i>Title by col45654</i> x2 Lines of Code gain, and unlock a new tab.",
+			cost: new Decimal(1000),
     },
     tabFormat: [
         ["display-text", () => `<h2>Hept — Celestial of Code</h2>`],
