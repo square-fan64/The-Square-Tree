@@ -2240,14 +2240,19 @@ update(diff) {
         let gain = new Decimal(0.1)
         if (hasUpgrade("hept", 11)) gain = gain.times(upgradeEffect("hept", 11))
         if (hasChallenge("sq", 11)) gain = gain.times(5)
-        if (player.emo && player.emo.stance === 3) gain = gain.times(clickableEffect("emo", 22))
+        if (hasUpgrade("jocus", 13)) gain = gain.times(upgradeEffect("jocus", 13))
+        if (hasUpgrade("root", 12)) gain = gain.times(10)
+        if (inChallenge("space", 12)) gain = gain.div(1e20)
+        if (player.emo && player.emo.stance === 3) {
+            let eff = clickableEffect("emo", 22)
+            if (hasUpgrade("space", 33)) eff = eff.times(1.5)
+            gain = gain.times(eff)
+        }
         if (player.emo && player.emo.stance === 2 && !hasUpgrade("emo", 14)) gain = gain.div(10)
         player.hept.points = player.hept.points.add(gain.times(diff))
     }
 },
-
-        
-	challenges: {
+challenges: {
         11: {
             name: "Hept's Reality",
             challengeDescription: "Something's off about this. >:P",
@@ -2331,14 +2336,23 @@ addLayer("jocus", {
             }
         }
 
-        if (!player.jocus || !player.hept) return
-        if (inChallenge("hept", 11) || hasChallenge("hept", 11)) {
-            if (!player.jocus.unlocked) player.jocus.unlocked = true
-            let gain = new Decimal(1)
-            if (hasUpgrade("jocus", 11)) gain = gain.times(3)
-            player.jocus.points = player.jocus.points.add(gain.times(diff))
-					if (player.emo && player.emo.stance === 1) gain = gain.times(clickableEffect("emo", 11))
-if (player.emo && player.emo.stance === 3 && !hasUpgrade("emo", 14)) gain = gain.div(10)
+    if (inChallenge("hept", 11) || hasChallenge("hept", 11)) {
+        if (!player.jocus.unlocked) player.jocus.unlocked = true
+        let gain = new Decimal(1)
+        if (hasUpgrade("jocus", 11)) gain = gain.times(3)
+        if (hasUpgrade("root", 11)) gain = gain.times(upgradeEffect("root", 11))
+        if (player.emo && player.emo.stance === 1) {
+            let eff = clickableEffect("emo", 11)
+            if (hasUpgrade("space", 33)) eff = eff.times(1.5)
+            gain = gain.times(eff)
+        }
+        if (player.emo && player.emo.stance === 3 && !hasUpgrade("emo", 14)) {
+            let div = hasBuyable("root", 12) ? buyableEffect("root", 12) : new Decimal(10)
+            gain = gain.div(div)
+        }
+        player.jocus.points = player.jocus.points.add(gain.times(diff)) // <-- FIXED: runs after all multipliers/divisors
+    }
+
 
         }
     },
