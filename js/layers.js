@@ -2251,7 +2251,6 @@ update(diff) {
 },
 
         
-    },
 	challenges: {
         11: {
             name: "Hept's Reality",
