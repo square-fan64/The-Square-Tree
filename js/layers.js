@@ -1475,6 +1475,7 @@ addLayer("atomic", {
 			title: "owowowo",
 			description: "<i>Title by col45654</i> x2 Lines of Code gain, and unlock a new tab.",
 			cost: new Decimal(1000),
+		},
     },
     tabFormat: [
         ["display-text", () => `<h2>Hept — Celestial of Code</h2>`],
