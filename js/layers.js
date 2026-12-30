@@ -2250,7 +2250,7 @@ update(diff) {
     }
 },
 
-        }
+        
     },
 	challenges: {
         11: {
