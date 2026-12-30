@@ -1080,65 +1080,57 @@ addLayer("space", {
     symbol: "SP",
     position: 0,
     row: 7,
-    startData() {
-        return {
-            unlocked: false,
-            points: new Decimal(0),      // Space Points (IP)
-            spaceifies: new Decimal(0),  // Spaceifies (Infinities)
-            broken: false,               // Break Space (Break Infinity)
-            autoTimer: 0,
-            autoRoot: false,
-            autoJocus: false,
-        }
-    },
+    startData() { return {
+        unlocked: false,
+        points: new Decimal(0), // Space Points (IP)
+        spaceifies: new Decimal(0), // Spaceifies (Infinities)
+        broken: false, // Break Space (Break Infinity)
+        autoTimer: 0,
+        autoRoot: false,
+        autoJocus: false,
+    }},
     color: "#b84dff",
     requires: new Decimal("1.79e308"),
-    resource: "Space Points",
+    resource: "Spaceify Points",
     baseResource: "points",
     baseAmount() { return player.points },
     type: "custom",
-
-    getResetGain() {
-        if (player.points.lt("1.79e308")) return new Decimal(0)
-        if (!player.space.broken) return new Decimal(1).times(this.gainMult()).floor()
-        // AD's exact Break Infinity formula: 10^(log10(points) / 308 - 0.75)
-        let exp = player.points.log10().div(308).sub(0.75)
-        return Decimal.pow(10, exp).times(this.gainMult()).floor()
-    },
-
-    getNextAt() {
-        if (!player.space.broken) return new Decimal("1.79e308")
-        let gain = this.getResetGain().plus(1).div(this.gainMult())
-        let exp = gain.max(1).log10().plus(0.75).times(308)
-        return Decimal.pow(10, exp)
-    },
-
-    canReset() {
-        return player.points.gte("1.79e308")
-    },
-
-    prestigeButtonText() {
-        if (!player.space.broken) {
-            return `<b>BIG SPACEIFY</b><br>Collapse the universe for <b>+${formatWhole(this.getResetGain())}</b> Space Points`
-        }
-        return `<b>SPACEIFY</b><br>+<b>${formatWhole(this.getResetGain())}</b> Space Points<br>Next at ${format(this.getNextAt())} points`
-    },
-
-    onPrestige(gain) {
-        player.space.spaceifies = player.space.spaceifies.plus(1)
-    },
-
     gainMult() {
         let mult = new Decimal(1)
         if (hasUpgrade("space", 43)) mult = mult.times(upgradeEffect("space", 43))
         if (hasBuyable("space", 11)) mult = mult.times(buyableEffect("space", 11))
         return mult
     },
-
+    gainExp() {
+        return new Decimal(1)
+    },
+    getResetGain() {
+        if (!player || !player.space) return new Decimal(0)
+        if (player.points.lt("1.79e308")) return new Decimal(0)
+        let mult = tmp.space ? tmp.space.gainMult : new Decimal(1)
+        if (!player.space.broken) return new Decimal(1).times(mult).floor()
+        let exp = player.points.log10().div(308).sub(0.75)
+        return Decimal.pow(10, exp).times(mult).floor()
+    },
+    getNextAt() {
+        if (!player || !player.space || !player.space.broken) return new Decimal("1.79e308")
+        let mult = tmp.space ? tmp.space.gainMult : new Decimal(1)
+        let gain = getResetGain("space").plus(1).div(mult)
+        let exp = gain.max(1).log10().plus(0.75).times(308)
+        return Decimal.pow(10, exp)
+    },
+    canReset() {
+        return player.points.gte("1.79e308")
+    },
+    prestigeNotify() {
+        return canReset("space")
+    },
+    onPrestige(gain) {
+        player.space.spaceifies = player.space.spaceifies.plus(1)
+    },
     layerShown() {
         return player.space.unlocked || player.points.gte("1e300")
     },
-
     update(diff) {
         // Upgrade 32: Passive Spaceifies (1 every 5 seconds)
         if (hasUpgrade("space", 32)) {
@@ -1248,7 +1240,6 @@ addLayer("space", {
             effectDisplay() { return "2x" },
         },
     },
-
     // AD's Repeatable 2x IP Buyable (unlocks after Break Space)
     buyables: {
         11: {
@@ -1258,7 +1249,7 @@ addLayer("space", {
             },
             display() {
                 return `Double Space Point gain from all sources.<br>
-                Current: ${format(this.effect())}x<br>
+                Current: ${format(buyableEffect(this.layer, this.id))}x<br>
                 Cost: ${format(this.cost())} Space Points`
             },
             unlocked() { return player.space.broken },
@@ -1282,12 +1273,8 @@ addLayer("space", {
                     ? "The 1.79e308 ceiling is shattered! Points and Space Points scale freely."
                     : "Requires all 12 Space Upgrades above."
             },
-            canClick() {
-                return !player.space.broken && player.space.upgrades.length >= 12
-            },
-            onClick() {
-                player.space.broken = true
-            },
+            canClick() { return !player.space.broken && player.space.upgrades.length >= 12 },
+            onClick() { player.space.broken = true },
         },
         21: {
             title() { return `Auto-Root: ${player.space.autoRoot ? "ON" : "OFF"}` },
@@ -1312,6 +1299,9 @@ addLayer("space", {
             challengeDescription: "Point gain is raised to ^0.5, and Emo stances are disabled.",
             goalDescription: "1.79e308 Points",
             rewardDescription: "Unlock Auto-Root and boost Point gain by 1,000x.",
+            goal: new Decimal("1.79e308"),
+            currencyDisplayName: "points",
+            currencyInternalName: "points",
             canComplete() { return player.points.gte("1.79e308") },
             unlocked() { return player.space.broken },
         },
@@ -1320,6 +1310,9 @@ addLayer("space", {
             challengeDescription: "Booster Power and Lines of Code are divided by 1e20.",
             goalDescription: "1.79e308 Points",
             rewardDescription: "Unlock Auto-Jocus and multiply Root Access gain by 10x.",
+            goal: new Decimal("1.79e308"),
+            currencyDisplayName: "points",
+            currencyInternalName: "points",
             canComplete() { return player.points.gte("1.79e308") },
             unlocked() { return hasChallenge("space", 11) },
         },
@@ -1359,7 +1352,7 @@ addLayer("space", {
     },
 
     tabFormat: [
-        ["display-text", () => `You have <b>${formatWhole(player.space.points)}</b> Space Points and <b>${formatWhole(player.space.spaceifies)}</b> Spaceifies.`],
+        ["display-text", () => `You have <b>${formatWhole(player.space.points)}</b> Spaceify Points and <b>${formatWhole(player.space.spaceifies)}</b> Spaceifies.`],
         "blank",
         "prestige-button",
         "blank",
