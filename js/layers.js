@@ -1297,13 +1297,13 @@ layerShown() { return (player.space && player.space.unlocked) || player.points.g
 
 // Clickable 21 (SC1 Reward): Auto-Root
 if (hasChallenge("space", 11) && player.space.autoRoot && player.root) {
-    for (let id of) {
-        if (!hasUpgrade("root", id) && canAffordUpgrade("root", id)) {
+    for (let id of Object.keys(layers.root.upgrades)) {
+        if (id !== "rows" && id !== "cols" && !hasUpgrade("root", id) && canAffordUpgrade("root", id)) {
             buyUpg("root", id)
         }
     }
-    for (let id of) {
-        if (tmp.root.buyables[id].canAfford && getBuyableAmount("root", id).lt(layers.root.buyables[id].purchaseLimit)) {
+    for (let id of Object.keys(layers.root.buyables)) {
+        if (id !== "rows" && id !== "cols" && tmp.root.buyables[id].canAfford && getBuyableAmount("root", id).lt(layers.root.buyables[id].purchaseLimit)) {
             layers.root.buyables[id].buy()
         }
     }
@@ -1312,21 +1312,20 @@ if (hasChallenge("space", 11) && player.space.autoRoot && player.root) {
 // Clickable 22 (SC2 Reward): Auto-Jocus
 if (hasChallenge("space", 12) && player.space.autoJocus) {
     if (player.jocus) {
-        for (let id of) {
-            if (!hasUpgrade("jocus", id) && canAffordUpgrade("jocus", id)) {
+        for (let id of Object.keys(layers.jocus.upgrades)) {
+            if (id !== "rows" && id !== "cols" && !hasUpgrade("jocus", id) && canAffordUpgrade("jocus", id)) {
                 buyUpg("jocus", id)
             }
         }
     }
     if (player.emo) {
-        for (let id of) {
-            if (!hasUpgrade("emo", id) && canAffordUpgrade("emo", id)) {
+        for (let id of Object.keys(layers.emo.upgrades)) {
+            if (id !== "rows" && id !== "cols" && !hasUpgrade("emo", id) && canAffordUpgrade("emo", id)) {
                 buyUpg("emo", id)
             }
         }
     }
 }
-
 
 	},
 
