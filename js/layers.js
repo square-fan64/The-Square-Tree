@@ -553,7 +553,7 @@ addLayer("l3a", {
 	infoboxes: {
 	hey: {
             title: "What the...!?",
-            unlocked() { return player.points.gte(5) },
+            unlocked() { return player.l3a.points.gte(5) },
             body() { return '<i>*Square walks past the settings button again. A tiny pair of eyes peers out from between the gear teeth, frantically waving.*</i><br><br><b>???:</b> "Square, I\'m serious! I tripped over a line of Hept\'s spaghetti code and actually fell inside the settings menu! It\'s super cramped in here!"<br><b>Square:</b> "Sounds like a skill issue."<br><i>*Square calmly walks away while the gear icon aggressively wobbles.*</i><br><b>??? (muffled):</b> "Square!! At least turn the music volume down, it\'s echoing in here!!"' },
         },
 	},
@@ -1481,12 +1481,13 @@ addLayer("atomic", {
     color: "#a6a6a6",
     resource: "lines of code",
     type: "none",
-    layerShown() { return player.hept.unlocked },
-    update(diff) {
-        let pastRow3 = (player.l3b && player.l3b.points.gte(100))
-        if (!player.hept.unlocked && pastRow3) {
-            player.hept.unlocked = true
-        }
+layerShown() { return player.hept && player.hept.unlocked },
+update(diff) {
+    if (!player.hept) return
+    let pastRow3 = (player.l3b && player.l3b.points.gte(100))
+    if (!player.hept.unlocked && pastRow3) {
+        player.hept.unlocked = true
+    }
         if (player.hept.unlocked) {
             let gain = new Decimal(0.1)
             if (hasUpgrade("hept", 11)) gain = gain.times(upgradeEffect("hept", 11))
@@ -1545,6 +1546,7 @@ addLayer("atomic", {
 			"challenges",
 				],
 		},
+	},
 })
 addLayer("jocus", {
     name: "Jocus",
@@ -1559,8 +1561,12 @@ addLayer("jocus", {
     color: "#ffff00",
     resource: "fun points",
     type: "none",
-    layerShown() { return inChallenge("hept", 11) || hasChallenge("hept", 11) },
+    layerShown() { 
+        if (!player.hept) return false
+        return inChallenge("hept", 11) || hasChallenge("hept", 11) 
+    },
     update(diff) {
+        if (!player.jocus || !player.hept) return
         if (inChallenge("hept", 11) || hasChallenge("hept", 11)) {
             if (!player.jocus.unlocked) player.jocus.unlocked = true
             let gain = new Decimal(1)
@@ -1573,20 +1579,20 @@ addLayer("jocus", {
             title: "HAHAHAHA!",
             body() {
                 return `
-                    <b>Square:</b> "There must be something we missed, but what?"<br>
-                    <b>Atomic:</b> "Wait—check the top-left corner of the screen. Why is the Options gear glowing?"<br>
-                    <b>Hept:</b> "Hold on, let me inspect the source code... wait. That's not part of my repository!"<br><br>
-                    <i>*A giant trapdoor opens beneath Square, Hept, and Atomic.*</i><br><br>
-                    <b>Hept:</b> <i>"Ohh dang."</i><br>
-                    <b>Atomic:</b> "NOT AGAIN—"<br>
-                    <i>*They all scream and fall straight down into the void.*</i><br><br>
-					<i>*They seem to be surrounded by emotion symbols.*</i>
-                    <b>Jocus:</b> "HAHAHAHA! GOTCHA!! :D"<br>
-                    <b>Jocus:</b> "I've been hiding inside that secret Options button this ENTIRE time! Seriously, none of you checked the UI code?! Even for you three.. well four if you count that meditating celestial, people who FELL for my trap, that was way too easy!"<br>
-					<b>Square:</b> "You again!? Have you LOST your mind or something!?"<br>
-			        <b>Atomic:</b> "We won't fall for you manipulating us into different emotions, Jocus!"<br>
-                    <b>Jocus:</b> "Don't care. I'll manipulate you in smash bros, anyways."<br>
-					<b>Hept:</b> "We can't get back unless we fight our way out, guys! Come on! And also rescue that celestial too."
+                <b>Square:</b> "There must be something we missed, but what?"<br>
+                <b>Atomic:</b> "Wait—check the top-left corner of the screen. Why is the Options gear glowing?"<br>
+                <b>Hept:</b> "Hold on, let me inspect the source code... wait. That's not part of my repository!"<br><br>
+                <i>*A giant trapdoor opens beneath Square, Hept, and Atomic.*</i><br><br>
+                <b>Hept:</b> <i>"Ohh dang."</i><br>
+                <b>Atomic:</b> "NOT AGAIN—"<br>
+                <i>*They all scream and fall straight down into the void.*</i><br><br>
+                <i>*They seem to be surrounded by emotion symbols.*</i><br><br>
+                <b>Jocus:</b> "HAHAHAHA! GOTCHA!! :D"<br>
+                <b>Jocus:</b> "I've been hiding inside that secret Options button this ENTIRE time! Seriously, none of you checked the UI code?! Even for you three.. well four if you count that meditating celestial, people who FELL for my trap, that was way too easy!"<br>
+                <b>Square:</b> "You again!? Have you LOST your mind or something!?"<br>
+                <b>Atomic:</b> "We won't fall for you manipulating us into different emotions, Jocus!"<br>
+                <b>Jocus:</b> "Don't care. I'll manipulate you in smash bros, anyways."<br>
+                <b>Hept:</b> "We can't get back unless we fight our way out, guys! Come on! And also rescue that celestial too."
                 `
             },
         },
