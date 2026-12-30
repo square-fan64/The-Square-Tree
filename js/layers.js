@@ -2222,7 +2222,7 @@ addLayer("atomic", {
     name: "Hept",
     symbol: ">_",
     position: 1,
-    row: "4",
+    row: 4,
 	branches: ["l3b"],
     startData() {
         return {
@@ -2234,19 +2234,21 @@ addLayer("atomic", {
     resource: "lines of code",
     type: "none",
 layerShown() { return player.hept && player.hept.unlocked },
-
+update(diff) {
     if (!player.hept) return
     let pastRow3 = (player.l3b && player.l3b.points.gte(100))
     if (!player.hept.unlocked && pastRow3) {
         player.hept.unlocked = true
     }
-        if (player.hept.unlocked) {
-            let gain = new Decimal(0.1)
-            if (hasUpgrade("hept", 11)) gain = gain.times(upgradeEffect("hept", 11))
-            if (hasChallenge("sq", 11)) gain = gain.times(5)
-            player.hept.points = player.hept.points.add(gain.times(diff))
-					update(diff) {if (player.emo && player.emo.stance === 3) gain = gain.times(clickableEffect("emo", 22))
-if (player.emo && player.emo.stance === 2 && !hasUpgrade("emo", 14)) gain = gain.div(10)
+    if (player.hept.unlocked) {
+        let gain = new Decimal(0.1)
+        if (hasUpgrade("hept", 11)) gain = gain.times(upgradeEffect("hept", 11))
+        if (hasChallenge("sq", 11)) gain = gain.times(5)
+        if (player.emo && player.emo.stance === 3) gain = gain.times(clickableEffect("emo", 22))
+        if (player.emo && player.emo.stance === 2 && !hasUpgrade("emo", 14)) gain = gain.div(10)
+        player.hept.points = player.hept.points.add(gain.times(diff))
+    }
+},
 
         }
     },
@@ -2307,7 +2309,7 @@ addLayer("jocus", {
     name: "Jocus",
     symbol: "☺",
     position: 0,
-    row: "5",
+    row: 5,
     branches: ["hept"],
     startData() { return {
         unlocked: false,
@@ -2323,7 +2325,7 @@ addLayer("jocus", {
     update(diff) {
 
 			        if (hasUpgrade("jocus", 15)) {
-            const preJocusLayers = ["s", "p", "b", "s", "l3a", "l3b"] // replace with your exact pre-row-5 layer IDs
+            const preJocusLayers = ["s", "p", "b", "n", "l3a", "l3b"] // replace with your exact pre-row-5 layer IDs
             for (const id of preJocusLayers) {
                 if (player[id] && tmp[id] && tmp[id].canReset) {
                     let resetGain = getResetGain(id)
