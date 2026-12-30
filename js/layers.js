@@ -1583,9 +1583,9 @@ addLayer("jocus", {
 					<i>*They seem to be surrounded by emotion symbols.*</i>
                     <b>Jocus:</b> "HAHAHAHA! GOTCHA!! :D"<br>
                     <b>Jocus:</b> "I've been hiding inside that secret Options button this ENTIRE time! Seriously, none of you checked the UI code?! Even for you three.. well four if you count that meditating celestial, people who FELL for my trap, that was way too easy!"<br>
-					<b>Square:</b> "You again!? Have you LOST your mind or something!?"
-			        <b>Atomic:</b> "We won't fall for you manipulating us into different emotions, Jocus!"
-                    <b>Jocus:</b> "Don't care. I'll manipulate you in smash bros, anyways."
+					<b>Square:</b> "You again!? Have you LOST your mind or something!?"<br>
+			        <b>Atomic:</b> "We won't fall for you manipulating us into different emotions, Jocus!"<br>
+                    <b>Jocus:</b> "Don't care. I'll manipulate you in smash bros, anyways."<br>
 					<b>Hept:</b> "We can't get back unless we fight our way out, guys! Come on! And also rescue that celestial too."
                 `
             },
@@ -1600,7 +1600,7 @@ addLayer("jocus", {
         },
         12: {
             title: "Reality Bending",
-            description: "Multiply base point gain by x1,000,000 (especially helpful inside Hept's Reality!).",
+            description: "Power Point gain by ^1.33333333...",
             cost: new Decimal(30),
         },
         13: {
@@ -1617,7 +1617,7 @@ addLayer("jocus", {
         ["display-text", () => `<h2>Jocus — Celestial of Fun</h2>`],
         ["display-text", () => `<i style="color: #ff66cc;">[Crossover Guest from Celestial Incremental]</i>`],
 		"blank",
-		["infobox", "haha"]
+		["infobox", "haha"],
         "blank",
         "main-display",
         "blank",
