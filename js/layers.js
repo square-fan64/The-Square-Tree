@@ -782,18 +782,7 @@ addLayer("emo", {
         if (hasUpgrade("emo", 12)) mult = mult.times(upgradeEffect("emo", 12))
         return mult
     },
-    infoboxes: {
-        triangle: {
-            title: "The Mood Triangle",
-            body() {
-                return `
-                <b>Jocus:</b> "Welcome to the Mood Triangle! Pick an emotion—every vibe has a strength AND a weakness!"<br>
-                <b>Square:</b> "Happy beats Angry, Angry beats Sad, Sad beats Happy... wait, how does that affect our stats?!"<br>
-                <b>Atomic:</b> "Each stance supercharges one resource while cutting another. Switch wisely!"
-                `
-            },
-        },
-    },
+
     clickables: {
         // Top vertex of the triangle: HAPPY
         11: {
@@ -932,6 +921,450 @@ addLayer("emo", {
         },
     },
 
+})
+addLayer("root", {
+    name: "root",
+    symbol: "RT",
+    position: 0,
+    row: 6,
+    startData() {
+        return {
+            unlocked: false,
+            points: new Decimal(0),
+        }
+    },
+    color: "#00ff88",
+    requires: new Decimal("1e100"),
+    resource: "Root Access",
+    baseResource: "points",
+    baseAmount() { return player.points },
+    type: "normal",
+    exponent: 0.05, // Low exponent prevents runaway prestige gain
+    gainMult() {
+        let mult = new Decimal(1)
+        if (hasUpgrade("root", 13)) mult = mult.times(upgradeEffect("root", 13))
+        return mult
+    },
+    gainExp() {
+        return new Decimal(1)
+    },
+    softcap: new Decimal(100), // Softcaps Root Access gain past 100
+    softcapPower: 0.25,
+    layerShown() {
+        return player.root.unlocked || player.points.gte("1e90")
+    },
+
+    infoboxes: {
+        breach: {
+            title: "ROOT_ACCESS_GRANTED",
+            body() {
+                return `
+                <b>Hept:</b> "Found it. Jocus locked the UI layer, not the kernel."<br>
+                <b>Atomic:</b> "Wait—you can rewrite the game's math from here!?"<br>
+                <b>Square:</b> "Let's patch those softcaps and get out of this void."<br>
+                <b>Jocus:</b> "HEY! No fair editing the source code mid-run!! >:("
+                `
+            },
+        },
+    },
+
+    milestones: {
+        0: {
+            requirementDescription: "1 Root Access",
+            effectDescription: "Keep Jocus's 'Annihilation' upgrade on Row 6 resets.",
+            done() { return player.root.points.gte(1) },
+        },
+        1: {
+            requirementDescription: "3 Root Access",
+            effectDescription: "Keep all Jocus and Emo upgrades on Row 6 resets.",
+            done() { return player.root.points.gte(3) },
+        },
+        2: {
+            requirementDescription: "10 Root Access",
+            effectDescription: "Passively generate 5% of Root Access gain per second.",
+            done() { return player.root.points.gte(10) },
+        },
+    },
+
+    passiveGeneration() {
+        return hasMilestone("root", 2) ? 0.05 : 0
+    },
+
+    buyables: {
+        11: {
+            title: "Patch 01: Booster Exponent",
+            cost(x) { return new Decimal(2).times(new Decimal(2.5).pow(x)).floor() },
+            display() {
+                return `Slightly raise Booster Power's base exponent.<br>
+                Current: ^${format(this.effect())}<br>
+                Cost: ${format(this.cost())} Root Access`
+            },
+            canAfford() { return player[this.layer].points.gte(this.cost()) },
+            buy() {
+                player[this.layer].points = player[this.layer].points.sub(this.cost())
+                setBuyableAmount(this.layer, this.id, getBuyableAmount(this.layer, this.id).add(1))
+            },
+            effect(x) {
+                // +0.02 per level, capped at ^0.60 (up from ^0.50)
+                return new Decimal(0.5).add(x.times(0.02))
+            },
+            purchaseLimit: 5,
+        },
+        12: {
+            title: "Patch 02: Stance Bypass",
+            cost(x) { return new Decimal(3).times(new Decimal(3).pow(x)).floor() },
+            display() {
+                return `Reduce Emo Stance 3's division penalty.<br>
+                Current Divisor: /${format(this.effect())}<br>
+                Cost: ${format(this.cost())} Root Access`
+            },
+            canAfford() { return player[this.layer].points.gte(this.cost()) },
+            buy() {
+                player[this.layer].points = player[this.layer].points.sub(this.cost())
+                setBuyableAmount(this.layer, this.id, getBuyableAmount(this.layer, this.id).add(1))
+            },
+            effect(x) {
+                // Shrinks /10 down to /1 over 4 levels
+                return new Decimal(10).div(new Decimal(1.78).pow(x)).max(1)
+            },
+            purchaseLimit: 4,
+        },
+    },
+
+    upgrades: {
+        11: {
+            title: "sudo patch --safe",
+            description: "Root Access logarithmically boosts Point and Fun Point gain.",
+            cost: new Decimal(1),
+            effect() {
+                // Log10 scaling capped at 1,000x so it never explodes
+                return player.root.points.plus(1).log10().plus(1).pow(2).min(1000)
+            },
+            effectDisplay() { return format(upgradeEffect(this.layer, this.id)) + "x" },
+        },
+        12: {
+            title: "Clean Compile",
+            description: "Multiply Hept's Lines of Code gain by 10x.",
+            cost: new Decimal(4),
+        },
+        13: {
+            title: "Throttled Kernel",
+            description: "Fun Points slightly boost Root Access gain (capped at 5x).",
+            cost: new Decimal(12),
+            effect() {
+                if (!player.jocus) return new Decimal(1)
+                return player.jocus.points.plus(1).log10().div(4).plus(1).min(5)
+            },
+            effectDisplay() { return format(upgradeEffect(this.layer, this.id)) + "x" },
+        },
+    },
+
+    tabFormat: [
+        ["display-text", () => `<h2>Root — System Kernel</h2>`],
+        "blank",
+        ["infobox", "breach"],
+        "blank",
+        "main-display",
+        "prestige-button",
+        "blank",
+        "milestones",
+        "blank",
+        ["display-text", () => `<h3>Live Formula Patches</h3>`],
+        "buyables",
+        "blank",
+        "upgrades",
+    ],
+})
+addLayer("space", {
+    name: "space",
+    symbol: "SP",
+    position: 0,
+    row: 7,
+    startData() {
+        return {
+            unlocked: false,
+            points: new Decimal(0),      // Space Points (IP)
+            spaceifies: new Decimal(0),  // Spaceifies (Infinities)
+            broken: false,               // Break Space (Break Infinity)
+            autoTimer: 0,
+            autoRoot: false,
+            autoJocus: false,
+        }
+    },
+    color: "#b84dff",
+    requires: new Decimal("1.79e308"),
+    resource: "Space Points",
+    baseResource: "points",
+    baseAmount() { return player.points },
+    type: "custom",
+
+    getResetGain() {
+        if (player.points.lt("1.79e308")) return new Decimal(0)
+        if (!player.space.broken) return new Decimal(1).times(this.gainMult()).floor()
+        // AD's exact Break Infinity formula: 10^(log10(points) / 308 - 0.75)
+        let exp = player.points.log10().div(308).sub(0.75)
+        return Decimal.pow(10, exp).times(this.gainMult()).floor()
+    },
+
+    getNextAt() {
+        if (!player.space.broken) return new Decimal("1.79e308")
+        let gain = this.getResetGain().plus(1).div(this.gainMult())
+        let exp = gain.max(1).log10().plus(0.75).times(308)
+        return Decimal.pow(10, exp)
+    },
+
+    canReset() {
+        return player.points.gte("1.79e308")
+    },
+
+    prestigeButtonText() {
+        if (!player.space.broken) {
+            return `<b>BIG SPACEIFY</b><br>Collapse the universe for <b>+${formatWhole(this.getResetGain())}</b> Space Points`
+        }
+        return `<b>SPACEIFY</b><br>+<b>${formatWhole(this.getResetGain())}</b> Space Points<br>Next at ${format(this.getNextAt())} points`
+    },
+
+    onPrestige(gain) {
+        player.space.spaceifies = player.space.spaceifies.plus(1)
+    },
+
+    gainMult() {
+        let mult = new Decimal(1)
+        if (hasUpgrade("space", 43)) mult = mult.times(upgradeEffect("space", 43))
+        if (hasBuyable("space", 11)) mult = mult.times(buyableEffect("space", 11))
+        return mult
+    },
+
+    layerShown() {
+        return player.space.unlocked || player.points.gte("1e300")
+    },
+
+    update(diff) {
+        // Upgrade 32: Passive Spaceifies (1 every 5 seconds)
+        if (hasUpgrade("space", 32)) {
+            player.space.autoTimer += diff
+            if (player.space.autoTimer >= 5) {
+                let gained = Math.floor(player.space.autoTimer / 5)
+                player.space.spaceifies = player.space.spaceifies.plus(gained)
+                player.space.autoTimer %= 5
+            }
+        }
+    },
+
+    // AD-style 4x3 Infinity Upgrade Grid (Unlocks downward by column)
+    upgrades: {
+        // --- ROW 1 ---
+        11: {
+            title: "Space Time",
+            description: "Points gain a multiplier based on time played.",
+            cost: new Decimal(1),
+            effect() {
+                return new Decimal(player.timePlayed).div(60).plus(1).pow(1.5).min(1e6)
+            },
+            effectDisplay() { return format(upgradeEffect(this.layer, this.id)) + "x" },
+        },
+        12: {
+            title: "Spatial Synergy",
+            description: "Spaceifies boost Point gain.",
+            cost: new Decimal(1),
+            effect() {
+                return player.space.spaceifies.plus(1).pow(2).min(1e5)
+            },
+            effectDisplay() { return format(upgradeEffect(this.layer, this.id)) + "x" },
+        },
+        13: {
+            title: "Void Persistence",
+            description: "Keep Jocus and Emo upgrades on Spaceify.",
+            cost: new Decimal(2),
+        },
+
+        // --- ROW 2 ---
+        21: {
+            title: "Root Preservation",
+            description: "Keep Root Access milestones on Spaceify.",
+            cost: new Decimal(3),
+            unlocked() { return hasUpgrade("space", 11) },
+        },
+        22: {
+            title: "Unspent Power",
+            description: "Unspent Space Points boost Root Access gain.",
+            cost: new Decimal(5),
+            unlocked() { return hasUpgrade("space", 12) },
+            effect() {
+                return player.space.points.plus(1).log10().plus(1).pow(2).min(1000)
+            },
+            effectDisplay() { return format(upgradeEffect(this.layer, this.id)) + "x" },
+        },
+        23: {
+            title: "Starting Spark",
+            description: "Start every Spaceify with 1e10 Points and 100 Lines of Code.",
+            cost: new Decimal(8),
+            unlocked() { return hasUpgrade("space", 13) },
+        },
+
+        // --- ROW 3 ---
+        31: {
+            title: "Booster Overdrive",
+            description: "Booster Power boosts Point gain stronger (^1.15).",
+            cost: new Decimal(12),
+            unlocked() { return hasUpgrade("space", 21) },
+        },
+        32: {
+            title: "Passive Spaceifies",
+            description: "Passively gain 1 Spaceify every 5 seconds.",
+            cost: new Decimal(20),
+            unlocked() { return hasUpgrade("space", 22) },
+        },
+        33: {
+            title: "Stance Mastery",
+            description: "All Emo Stance bonuses are 1.5x stronger.",
+            cost: new Decimal(30),
+            unlocked() { return hasUpgrade("space", 23) },
+        },
+
+        // --- ROW 4 ---
+        41: {
+            title: "Kernel Autopilot",
+            description: "Passively generate 100% of Root Access gain per second.",
+            cost: new Decimal(50),
+            unlocked() { return hasUpgrade("space", 31) },
+        },
+        42: {
+            title: "Celestial Echo",
+            description: "Total Space Upgrades bought boost Point gain.",
+            cost: new Decimal(75),
+            unlocked() { return hasUpgrade("space", 32) },
+            effect() {
+                return Decimal.pow(3, player.space.upgrades.length)
+            },
+            effectDisplay() { return format(upgradeEffect(this.layer, this.id)) + "x" },
+        },
+        43: {
+            title: "Space Multiplier",
+            description: "Double Space Point gain from all Spaceifies.",
+            cost: new Decimal(100),
+            unlocked() { return hasUpgrade("space", 33) },
+            effect() { return new Decimal(2) },
+            effectDisplay() { return "2x" },
+        },
+    },
+
+    // AD's Repeatable 2x IP Buyable (unlocks after Break Space)
+    buyables: {
+        11: {
+            title: "2x Space Points",
+            cost(x) {
+                return new Decimal(10).pow(x.plus(1))
+            },
+            display() {
+                return `Double Space Point gain from all sources.<br>
+                Current: ${format(this.effect())}x<br>
+                Cost: ${format(this.cost())} Space Points`
+            },
+            unlocked() { return player.space.broken },
+            canAfford() { return player.space.points.gte(this.cost()) },
+            buy() {
+                player.space.points = player.space.points.sub(this.cost())
+                setBuyableAmount(this.layer, this.id, getBuyableAmount(this.layer, this.id).add(1))
+            },
+            effect(x) {
+                return Decimal.pow(2, x)
+            },
+        },
+    },
+
+    // Break Space + Autobuyer Toggles
+    clickables: {
+        11: {
+            title() { return player.space.broken ? "SPACE IS BROKEN" : "BREAK SPACE" },
+            display() {
+                return player.space.broken
+                    ? "The 1.79e308 ceiling is shattered! Points and Space Points scale freely."
+                    : "Requires all 12 Space Upgrades above."
+            },
+            canClick() {
+                return !player.space.broken && player.space.upgrades.length >= 12
+            },
+            onClick() {
+                player.space.broken = true
+            },
+        },
+        21: {
+            title() { return `Auto-Root: ${player.space.autoRoot ? "ON" : "OFF"}` },
+            display: "Automatically buy Root Access upgrades & patches.",
+            unlocked() { return hasChallenge("space", 11) },
+            canClick: true,
+            onClick() { player.space.autoRoot = !player.space.autoRoot },
+        },
+        22: {
+            title() { return `Auto-Jocus: ${player.space.autoJocus ? "ON" : "OFF"}` },
+            display: "Automatically buy Jocus & Emo upgrades.",
+            unlocked() { return hasChallenge("space", 12) },
+            canClick: true,
+            onClick() { player.space.autoJocus = !player.space.autoJocus },
+        },
+    },
+
+    // AD-style Space Challenges (Infinity Challenges)
+    challenges: {
+        11: {
+            name: "SC1: Gravity Well",
+            challengeDescription: "Point gain is raised to ^0.5, and Emo stances are disabled.",
+            goalDescription: "1.79e308 Points",
+            rewardDescription: "Unlock Auto-Root and boost Point gain by 1,000x.",
+            canComplete() { return player.points.gte("1.79e308") },
+            unlocked() { return player.space.broken },
+        },
+        12: {
+            name: "SC2: Void Interference",
+            challengeDescription: "Booster Power and Lines of Code are divided by 1e20.",
+            goalDescription: "1.79e308 Points",
+            rewardDescription: "Unlock Auto-Jocus and multiply Root Access gain by 10x.",
+            canComplete() { return player.points.gte("1.79e308") },
+            unlocked() { return hasChallenge("space", 11) },
+        },
+    },
+
+    // Subtabs just like Antimatter Dimensions!
+    microtabs: {
+        stuff: {
+            "Upgrades": {
+                content: [
+                    "blank",
+                    ["display-text", () => `<h3>Space Upgrades (4x3)</h3>`],
+                    "upgrades",
+                    "blank",
+                    "buyables",
+                    "blank",
+                    ["clickable", 11],
+                ],
+            },
+            "Autobuyers": {
+                unlocked() { return hasChallenge("space", 11) },
+                content: [
+                    "blank",
+                    ["display-text", () => `<h3>Space Autobuyers</h3>`],
+                    ["row", [["clickable", 21], ["clickable", 22]]],
+                ],
+            },
+            "Challenges": {
+                unlocked() { return player.space.broken },
+                content: [
+                    "blank",
+                    ["display-text", () => `<h3>Space Challenges</h3>`],
+                    "challenges",
+                ],
+            },
+        },
+    },
+
+    tabFormat: [
+        ["display-text", () => `You have <b>${formatWhole(player.space.points)}</b> Space Points and <b>${formatWhole(player.space.spaceifies)}</b> Spaceifies.`],
+        "blank",
+        "prestige-button",
+        "blank",
+        ["microtabs", "stuff"],
+    ],
 })
 
 // --------------NON-RESSETABLE------------------------------------------------
@@ -1664,8 +2097,6 @@ addLayer("atomic", {
     resource: "lines of code",
     type: "none",
 layerShown() { return player.hept && player.hept.unlocked },
-		update(diff) {if (player.emo && player.emo.stance === 3) gain = gain.times(clickableEffect("emo", 22))
-if (player.emo && player.emo.stance === 2 && !hasUpgrade("emo", 14)) gain = gain.div(10)
 
     if (!player.hept) return
     let pastRow3 = (player.l3b && player.l3b.points.gte(100))
@@ -1677,6 +2108,9 @@ if (player.emo && player.emo.stance === 2 && !hasUpgrade("emo", 14)) gain = gain
             if (hasUpgrade("hept", 11)) gain = gain.times(upgradeEffect("hept", 11))
             if (hasChallenge("sq", 11)) gain = gain.times(5)
             player.hept.points = player.hept.points.add(gain.times(diff))
+					update(diff) {if (player.emo && player.emo.stance === 3) gain = gain.times(clickableEffect("emo", 22))
+if (player.emo && player.emo.stance === 2 && !hasUpgrade("emo", 14)) gain = gain.div(10)
+
         }
     },
 	challenges: {
@@ -1750,8 +2184,6 @@ addLayer("jocus", {
         return inChallenge("hept", 11) || hasChallenge("hept", 11) 
     },
     update(diff) {
-		if (player.emo && player.emo.stance === 1) gain = gain.times(clickableEffect("emo", 11))
-if (player.emo && player.emo.stance === 3 && !hasUpgrade("emo", 14)) gain = gain.div(10)
 
 			        if (hasUpgrade("jocus", 15)) {
             const preJocusLayers = ["s", "p", "b", "s", "l3a", "l3b"] // replace with your exact pre-row-5 layer IDs
@@ -1771,6 +2203,9 @@ if (player.emo && player.emo.stance === 3 && !hasUpgrade("emo", 14)) gain = gain
             let gain = new Decimal(1)
             if (hasUpgrade("jocus", 11)) gain = gain.times(3)
             player.jocus.points = player.jocus.points.add(gain.times(diff))
+					if (player.emo && player.emo.stance === 1) gain = gain.times(clickableEffect("emo", 11))
+if (player.emo && player.emo.stance === 3 && !hasUpgrade("emo", 14)) gain = gain.div(10)
+
         }
     },
     infoboxes: {
@@ -1844,6 +2279,10 @@ if (player.emo && player.emo.stance === 3 && !hasUpgrade("emo", 14)) gain = gain
         "blank",
         "upgrades",
     ],
+    doReset(resettingLayer) {
+        if (layers[resettingLayer].row <= 4) return
+        layerDataReset("jocus", ["unlocked"])
+    },
 
 })
 //------------------------------SUB-CURRENCY--------------------------------
