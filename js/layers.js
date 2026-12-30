@@ -921,11 +921,11 @@ addLayer("emo", {
                 <b>Atomic:</b> "Each stance supercharges one resource while cutting another. Switch wisely!"<br><br>
                 <i>*Suddenly, the glowing emotion symbols flicker, draining into pale grayscale as a calm figure floats down from the void.*</i><br><br>
                 <b>???:</b> "...Noise. Chaos. Clashing colors. You speak loudly for a guest in another's domain, Jocus."<br>
-                <b>Jocus:</b> "WHOA! Look who finally woke up from their nap! Guys, meet the meditating celestial I was talking about!"<br>
+                <b>Jocus:</b> "Well well well, look what the BALANCER cat brought in."<br>
                 <b>Hept:</b> "Wait—my scanner can't read any RGB values off them at all. It's completely desaturated... Achroma?!"<br>
-                <b>Achroma:</b> "Names carry weight, little programmer. And yours carries unfinished code."<br>
+                <b>Achroma:</b> "Names carry weight, Hept."<br>
                 <b>Square:</b> "Hold on, are you here to help us get out of this trapdoor or side with Jocus?!"<br>
-                <b>Achroma:</b> "Neither. I seek balance. Master this triangle of extremes, and perhaps I will open the path back to the surface."<br>
+                <b>Achroma:</b> "I'll make peace to this. Maybe SET out the triangle right, and there'll be an escape hole."<br>
                 <b>Atomic:</b> "You heard them! Let's figure out these stances and break out of here!"
                 `
             },
