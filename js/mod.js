@@ -13,11 +13,17 @@ let modInfo = {
 
 // Set your version in num and name
 let VERSION = {
-	num: "0.2.3",
-	name: "Hi Hept",
+	num: "0.2.4",
+	name: "Oh dear, it's him!",
 }
 
 let changelog = `<h1>Changelog:</h1><br>
+      <h3>v0.2.3: Oh dear, it's him!</h3><br>
+	  - Added Jocus. <br>
+	  - Added the first two REALITIES. <br>
+	  - Yet another cutscene of infobox <br>
+	  - Indexed Jocus. <br>
+	  - Shutted up Fanny for apparently hating this update <br>
       <h3>v0.2.3: Hi Hept</h3><br>
 	  - Added Hept. <br>
 	  - Added Alpha and Beta + Generators (not to be confused with Terrible and Awful) <br>
