@@ -18,7 +18,7 @@ let VERSION = {
 }
 
 let changelog = `<h1>Changelog:</h1><br>
-      <h3>v0.2.3: Oh dear, it's him!</h3><br>
+      <h3>v0.2.4: Oh dear, it's him!</h3><br>
 	  - Added Jocus. <br>
 	  - Added the first two REALITIES. <br>
 	  - Yet another cutscene of infobox <br>
@@ -77,6 +77,7 @@ function getPointGen() {
 	if (hasUpgrade('p', 11)) gain = gain.times(2)
 	if (hasUpgrade('p', 12)) gain = gain.times(upgradeEffect('p', 12))
     if (hasChallenge("sq", 11)) gain = gain.times(challengeEffect("sq", 11))
+	if (hasUpgrade('jocus', 14)) gain = gain.times(upgradeEffect("jocus", 14))
 	if (hasUpgrade('jocus', 12)) gain = gain.pow(1.33333333333333333333333333333333333)
     if (inChallenge("sq", 11)) gain = gain.pow(0.75)
 	if (inChallenge("hept", 11)) gain = gain.pow(0.75)
