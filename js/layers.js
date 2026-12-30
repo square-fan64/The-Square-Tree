@@ -1012,8 +1012,7 @@ addLayer("root", {
     softcap: new Decimal(100), // Softcaps Root Access gain past 100
     softcapPower: 0.25,
     layerShown() {
-        return player.root.unlocked || player.points.gte("1e90")
-    },
+    layerShown() { return (player.root && player.root.unlocked) || player.points.gte("1e90") },    },
 
     infoboxes: {
         breach: {
@@ -1273,8 +1272,8 @@ addLayer("space", {
         player.space.spaceifies = player.space.spaceifies.plus(1)
     },
     layerShown() {
-        return player.space.unlocked || player.points.gte("1e300")
-    },
+layerShown() { return (player.space && player.space.unlocked) || player.points.gte("1e300") },
+},
     update(diff) {
         // Upgrade 32: Passive Spaceifies (1 every 5 seconds)
         if (hasUpgrade("space", 32)) {
