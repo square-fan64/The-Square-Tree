@@ -1277,57 +1277,57 @@ addLayer("space", {
     }
 },
 layerShown() { return (player.space && player.space.unlocked) || player.points.gte("1e300") },
-    update(diff) {
-        // Upgrade 32: Passive Spaceifies (1 every 5 seconds)
-        if (hasUpgrade("space", 32)) {
-            player.space.autoTimer += diff
-            if (player.space.autoTimer >= 5) {
-                let gained = Math.floor(player.space.autoTimer / 5)
-                player.space.spaceifies = player.space.spaceifies.plus(gained)
-                player.space.autoTimer %= 5
-            }
-        }
+	update(diff) {
+		// Upgrade 32: Passive Spaceifies (1 every 5 seconds)
+		if (hasUpgrade("space", 32)) {
+			player.space.autoTimer += diff
+			if (player.space.autoTimer >= 5) {
+				let gained = Math.floor(player.space.autoTimer / 5)
+				player.space.spaceifies = player.space.spaceifies.plus(gained)
+				player.space.autoTimer %= 5
+			}
+		}
 
-        // Upgrade 41: Kernel Autopilot (100% of Root Access gain per second)
-        if (hasUpgrade("space", 41) && player.root && tmp.root && tmp.root.canReset) {
-            let rootGain = getResetGain("root")
-            if (rootGain.gt(0)) {
-                player.root.points = player.root.points.add(rootGain.times(diff))
-            }
-        }
+		// Upgrade 41: Kernel Autopilot (100% of Root Access gain per second)
+		if (hasUpgrade("space", 41) && player.root && tmp.root && tmp.root.canReset) {
+			let rootGain = getResetGain("root")
+			if (rootGain.gt(0)) {
+				player.root.points = player.root.points.add(rootGain.times(diff))
+			}
+		}
 
-        // Clickable 21 (SC1 Reward): Auto-Root
-        if (hasChallenge("space", 11) && player.space.autoRoot && player.root) {
-            for (let id of) {
-                if (!hasUpgrade("root", id) && canAffordUpgrade("root", id)) {
-                    buyUpg("root", id)
-                }
-            }
-            for (let id of) {
-                if (tmp.root.buyables[id].canAfford && getBuyableAmount("root", id).lt(layers.root.buyables[id].purchaseLimit)) {
-                    layers.root.buyables[id].buy()
-                }
-            }
-        }
+		// Clickable 21 (SC1 Reward): Auto-Root
+		if (hasChallenge("space", 11) && player.space.autoRoot && player.root) {
+			for (let id of) {
+				if (!hasUpgrade("root", id) && canAffordUpgrade("root", id)) {
+					buyUpg("root", id)
+				}
+			}
+			for (let id of) {
+				if (tmp.root.buyables[id].canAfford && getBuyableAmount("root", id).lt(layers.root.buyables[id].purchaseLimit)) {
+					layers.root.buyables[id].buy()
+				}
+			}
+		}
 
-        // Clickable 22 (SC2 Reward): Auto-Jocus
-        if (hasChallenge("space", 12) && player.space.autoJocus) {
-            if (player.jocus) {
-                for (let id of) {
-                    if (!hasUpgrade("jocus", id) && canAffordUpgrade("jocus", id)) {
-                        buyUpg("jocus", id)
-                    }
-                }
-            }
-            if (player.emo) {
-                for (let id of) {
-                    if (!hasUpgrade("emo", id) && canAffordUpgrade("emo", id)) {
-                        buyUpg("emo", id)
-                    }
-                }
-            }
-        }
-    },
+		// Clickable 22 (SC2 Reward): Auto-Jocus
+		if (hasChallenge("space", 12) && player.space.autoJocus) {
+			if (player.jocus) {
+				for (let id of) {
+					if (!hasUpgrade("jocus", id) && canAffordUpgrade("jocus", id)) {
+						buyUpg("jocus", id)
+					}
+				}
+			}
+			if (player.emo) {
+				for (let id of) {
+					if (!hasUpgrade("emo", id) && canAffordUpgrade("emo", id)) {
+						buyUpg("emo", id)
+					}
+				}
+			}
+		}
+	},
 
 
     // AD-style 4x3 Infinity Upgrade Grid (Unlocks downward by column)
