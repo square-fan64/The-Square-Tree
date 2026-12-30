@@ -903,6 +903,7 @@ addLayer("emo", {
             return `Current Emotion: <b>${current}</b><br><span style="font-size:12px; color:#aaa;">HAPPY ➔ beats ➔ ANGRY ➔ beats ➔ SAD ➔ beats ➔ HAPPY</span>`
         }],
         "blank",
+		["infobox", "triangle"],
         // Triangle layout: Row 1 has HAPPY centered on top; Row 2 has ANGRY & SAD on the bottom corners
         ["row", [["clickable", 11]]],
         ["display-text", () => `<div style="font-family: monospace; line-height: 1.1; color: #ff66cc;">/ &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; \\<br>▼ &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; ▲</div>`],
@@ -910,6 +911,27 @@ addLayer("emo", {
         "blank",
         "upgrades",
     ],
+	    infoboxes: {
+        triangle: {
+            title: "The Mood Triangle",
+            body() {
+                return `
+                <b>Jocus:</b> "Welcome to the Mood Triangle! Pick an emotion—every vibe has a strength AND a weakness!"<br>
+                <b>Square:</b> "Happy beats Angry, Angry beats Sad, Sad beats Happy... wait, how does that affect our stats?!"<br>
+                <b>Atomic:</b> "Each stance supercharges one resource while cutting another. Switch wisely!"<br><br>
+                <i>*Suddenly, the glowing emotion symbols flicker, draining into pale grayscale as a calm figure floats down from the void.*</i><br><br>
+                <b>???:</b> "...Noise. Chaos. Clashing colors. You speak loudly for a guest in another's domain, Jocus."<br>
+                <b>Jocus:</b> "WHOA! Look who finally woke up from their nap! Guys, meet the meditating celestial I was talking about!"<br>
+                <b>Hept:</b> "Wait—my scanner can't read any RGB values off them at all. It's completely desaturated... Achroma?!"<br>
+                <b>Achroma:</b> "Names carry weight, little programmer. And yours carries unfinished code."<br>
+                <b>Square:</b> "Hold on, are you here to help us get out of this trapdoor or side with Jocus?!"<br>
+                <b>Achroma:</b> "Neither. I seek balance. Master this triangle of extremes, and perhaps I will open the path back to the surface."<br>
+                <b>Atomic:</b> "You heard them! Let's figure out these stances and break out of here!"
+                `
+            },
+        },
+    },
+
 })
 
 // --------------NON-RESSETABLE------------------------------------------------
@@ -1642,7 +1664,9 @@ addLayer("atomic", {
     resource: "lines of code",
     type: "none",
 layerShown() { return player.hept && player.hept.unlocked },
-update(diff) {
+		update(diff) {if (player.emo && player.emo.stance === 3) gain = gain.times(clickableEffect("emo", 22))
+if (player.emo && player.emo.stance === 2 && !hasUpgrade("emo", 14)) gain = gain.div(10)
+
     if (!player.hept) return
     let pastRow3 = (player.l3b && player.l3b.points.gte(100))
     if (!player.hept.unlocked && pastRow3) {
