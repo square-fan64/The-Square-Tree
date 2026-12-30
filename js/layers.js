@@ -1473,7 +1473,7 @@ addLayer("atomic", {
         },
 		13: {
 			title: "owowowo",
-			description: "<i>Title by col45654</i> x2 Lines of Code gain, and unlock a new tab.",
+			description: "<i>Title by col45654</i><br> x2 Lines of Code gain, and unlock a new tab.",
 			cost: new Decimal(1000),
 		},
     },
