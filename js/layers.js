@@ -933,6 +933,67 @@ addLayer("root", {
             points: new Decimal(0),
         }
     },
+	    componentStyles: {
+        "prestige-button"() {
+            return {
+                "background": "linear-gradient(180deg, #031a0e, #003319)",
+                "color": "#00ff88",
+                "border": "2px solid #00ff88",
+                "border-radius": "4px",
+                "box-shadow": "0 0 16px rgba(0, 255, 136, 0.55), inset 0 0 10px rgba(0, 255, 136, 0.25)",
+                "text-shadow": "0 0 6px #00ff88",
+                "font-family": "'Courier New', Courier, monospace",
+                "font-weight": "bold",
+                "min-height": "120px",
+                "width": "240px",
+            }
+        },
+        "infobox"() {
+            return {
+                "background": "#040d08",
+                "color": "#b8ffd9",
+                "border": "2px solid #00ff88",
+                "border-radius": "4px",
+                "box-shadow": "0 0 14px rgba(0, 255, 136, 0.3)",
+                "font-family": "'Courier New', Courier, monospace",
+            }
+        },
+        "milestone"() {
+            return {
+                "background": "#06140c",
+                "color": "#ccffe5",
+                "border": "1px solid #00cc6a",
+                "border-radius": "3px",
+                "box-shadow": "0 0 8px rgba(0, 255, 136, 0.2)",
+                "font-family": "'Courier New', Courier, monospace",
+            }
+        },
+        "buyable"() {
+            return {
+                "background": "linear-gradient(180deg, #05170e, #0a2919)",
+                "color": "#e6fff2",
+                "border": "2px dashed #00ff88",
+                "border-radius": "4px",
+                "box-shadow": "0 0 12px rgba(0, 255, 136, 0.4), inset 0 0 8px rgba(0, 255, 136, 0.15)",
+                "font-family": "'Courier New', Courier, monospace",
+                "min-height": "125px",
+                "width": "195px",
+            }
+        },
+        "upgrade"() {
+            return {
+                "background": "#05140c",
+                "color": "#d6ffea",
+                "border": "2px solid #00e676",
+                "border-radius": "4px",
+                "box-shadow": "0 0 10px rgba(0, 230, 118, 0.35)",
+                "font-family": "'Courier New', Courier, monospace",
+                "min-height": "120px",
+                "width": "150px",
+            }
+        },
+    },
+
     color: "#00ff88",
     requires: new Decimal("1e100"),
     resource: "Root Access",
@@ -1094,6 +1155,84 @@ addLayer("space", {
         autoRoot: false,
         autoJocus: false,
     }},
+	    componentStyles: {
+        "prestige-button"() {
+            return {
+                "background": "linear-gradient(135deg, #2b0057, #5900b3, #9900cc, #0077b6)",
+                "color": "#ffffff",
+                "border": "3px solid #e0aaff",
+                "border-radius": "14px",
+                "box-shadow": "0 0 18px rgba(184, 77, 255, 0.75), -4px 0 12px rgba(0, 240, 255, 0.45), 4px 0 12px rgba(255, 0, 170, 0.45)",
+                "text-shadow": "0 0 6px #ffffff",
+                "min-height": "120px",
+                "width": "240px",
+                "font-weight": "bold",
+                "letter-spacing": "0.5px",
+            }
+        },
+        "upgrade"() {
+            return {
+                "background": "linear-gradient(145deg, #1b0633, #2d0b59, #102a43)",
+                "color": "#f3e8ff",
+                "border": "2px solid #c77dff",
+                "border-radius": "10px",
+                "box-shadow": "0 0 10px rgba(184, 77, 255, 0.4), inset 0 0 8px rgba(0, 229, 255, 0.25)",
+                "min-height": "120px",
+                "width": "140px",
+            }
+        },
+        "buyable"() {
+            return {
+                "background": "linear-gradient(135deg, #1a0033, #3c096c, #005f73)",
+                "color": "#ffffff",
+                "border": "2px solid #72efdd",
+                "border-radius": "12px",
+                "box-shadow": "0 0 14px rgba(114, 239, 221, 0.45), 0 0 22px rgba(184, 77, 255, 0.35)",
+                "min-height": "120px",
+                "width": "180px",
+            }
+        },
+        "clickable"() {
+            return {
+                "background": "linear-gradient(135deg, #3a0ca3, #7209b7, #f72585)",
+                "color": "#ffffff",
+                "border": "2px solid #ff9ebb",
+                "border-radius": "10px",
+                "box-shadow": "0 0 14px rgba(247, 37, 133, 0.55), 0 0 20px rgba(76, 201, 240, 0.4)",
+                "font-weight": "bold",
+                "min-height": "95px",
+                "width": "175px",
+            }
+        },
+        "challenge"() {
+            return {
+                "background": "linear-gradient(160deg, #140526, #240046, #0b132b)",
+                "color": "#e0aaff",
+                "border": "3px double #4cc9f0",
+                "border-radius": "14px",
+                "box-shadow": "0 0 16px rgba(76, 201, 240, 0.4), inset 0 0 12px rgba(184, 77, 255, 0.35)",
+            }
+        },
+        "microtabs"() {
+            return {
+                "border": "2px solid #9d4edd",
+                "border-radius": "12px",
+                "box-shadow": "0 0 15px rgba(157, 78, 221, 0.3)",
+                "padding": "10px",
+            }
+        },
+        "tab-button"() {
+            return {
+                "background": "linear-gradient(90deg, #240046, #3c096c)",
+                "color": "#ffffff",
+                "border": "2px solid #e0aaff",
+                "border-radius": "8px",
+                "box-shadow": "0 0 8px rgba(184, 77, 255, 0.5)",
+                "font-weight": "bold",
+            }
+        },
+    },
+
     color: "#b84dff",
     requires: new Decimal("1.79e308"),
     resource: "Spaceify Points",
