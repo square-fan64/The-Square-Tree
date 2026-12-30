@@ -78,6 +78,8 @@ function getPointGen() {
 	if (hasUpgrade('p', 12)) gain = gain.times(upgradeEffect('p', 12))
     if (hasChallenge("sq", 11)) gain = gain.times(challengeEffect("sq", 11))
 	if (hasUpgrade('jocus', 14)) gain = gain.times(upgradeEffect("jocus", 14))
+	if (player.emo && player.emo.stance === 2) gain = gain.times(clickableEffect("emo", 21))
+    if (player.emo && player.emo.stance === 1 && !hasUpgrade("emo", 14)) gain = gain.div(10)
 	if (hasUpgrade('jocus', 12)) gain = gain.pow(1.33333333333333333333333333333333333)
     if (inChallenge("sq", 11)) gain = gain.pow(0.75)
 	if (inChallenge("hept", 11)) gain = gain.pow(0.75)
