@@ -993,10 +993,12 @@ addLayer("root", {
     buyables: {
         11: {
             title: "Patch 01: Booster Exponent",
-            cost(x) { return new Decimal(2).times(new Decimal(2.5).pow(x)).floor() },
+            cost(x) {
+                return new Decimal(2).times(new Decimal(2.5).pow(x)).floor()
+            },
             display() {
                 return `Slightly raise Booster Power's base exponent.<br>
-                Current: ^${format(this.effect())}<br>
+                Current: ^${format(buyableEffect(this.layer, this.id))}<br>
                 Cost: ${format(this.cost())} Root Access`
             },
             canAfford() { return player[this.layer].points.gte(this.cost()) },
@@ -1012,10 +1014,12 @@ addLayer("root", {
         },
         12: {
             title: "Patch 02: Stance Bypass",
-            cost(x) { return new Decimal(3).times(new Decimal(3).pow(x)).floor() },
+            cost(x) {
+                return new Decimal(3).times(new Decimal(3).pow(x)).floor()
+            },
             display() {
                 return `Reduce Emo Stance 3's division penalty.<br>
-                Current Divisor: /${format(this.effect())}<br>
+                Current Divisor: /${format(buyableEffect(this.layer, this.id))}<br>
                 Cost: ${format(this.cost())} Root Access`
             },
             canAfford() { return player[this.layer].points.gte(this.cost()) },
@@ -1030,6 +1034,7 @@ addLayer("root", {
             purchaseLimit: 4,
         },
     },
+
 
     upgrades: {
         11: {
