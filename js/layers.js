@@ -892,7 +892,6 @@ addLayer("emo", {
             return `Current Emotion: <b>${current}</b><br><span style="font-size:12px; color:#aaa;">HAPPY ➔ beats ➔ ANGRY ➔ beats ➔ SAD ➔ beats ➔ HAPPY</span>`
         }],
         "blank",
-		["infobox", "triangle"],
         // Triangle layout: Row 1 has HAPPY centered on top; Row 2 has ANGRY & SAD on the bottom corners
         ["row", [["clickable", 11]]],
         ["display-text", () => `<div style="font-family: monospace; line-height: 1.1; color: #ff66cc;">/ &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; \\<br>▼ &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; ▲</div>`],
