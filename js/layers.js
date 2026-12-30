@@ -752,6 +752,166 @@ addLayer("l3b", {
         doReset("l3a", true)
     },
 })
+addLayer("emo", {
+    name: "Emotion Stances",
+    symbol: "🔺",
+    position: 1,
+    row: 5,
+    branches: ["jocus"],
+    color: "#ff66cc",
+    resource: "Emotional Energy",
+    baseResource: "Fun Points",
+    baseAmount() { return player.jocus ? player.jocus.points : new Decimal(0) },
+    requires: new Decimal(1000),
+    type: "normal",
+    exponent: 0.5,
+    startData() {
+        return {
+            unlocked: false,
+            points: new Decimal(0),
+            stance: 0, // 0 = Neutral, 1 = Happy, 2 = Angry, 3 = Sad
+        }
+    },
+    layerShown() {
+        if (!player.jocus || !player.emo) return false
+        return hasUpgrade("jocus", 14) || player.emo.unlocked
+    },
+    gainMult() {
+        let mult = new Decimal(1)
+        if (hasUpgrade("emo", 11)) mult = mult.times(2)
+        if (hasUpgrade("emo", 12)) mult = mult.times(upgradeEffect("emo", 12))
+        return mult
+    },
+    infoboxes: {
+        triangle: {
+            title: "The Mood Triangle",
+            body() {
+                return `
+                <b>Jocus:</b> "Welcome to the Mood Triangle! Pick an emotion—every vibe has a strength AND a weakness!"<br>
+                <b>Square:</b> "Happy beats Angry, Angry beats Sad, Sad beats Happy... wait, how does that affect our stats?!"<br>
+                <b>Atomic:</b> "Each stance supercharges one resource while cutting another. Switch wisely!"
+                `
+            },
+        },
+    },
+    clickables: {
+        // Top vertex of the triangle: HAPPY
+        11: {
+            title: "HAPPY 😊",
+            display() {
+                let active = player.emo && player.emo.stance === 1 ? "\n[ACTIVE]" : ""
+                return `▲ Boosts Fun Points by <b>${format(this.effect())}x</b>\n▼ Cuts Points by <b>/10</b>${active}`
+            },
+            effect() {
+                if (!player.emo) return new Decimal(1)
+                let exp = hasUpgrade("emo", 13) ? 0.85 : 0.6
+                return player.emo.points.plus(1).pow(exp)
+            },
+            canClick() { return player.emo && player.emo.unlocked },
+            onClick() { player.emo.stance = (player.emo.stance === 1) ? 0 : 1 },
+            style() {
+                return {
+                    "background-color": (player.emo && player.emo.stance === 1) ? "#ffd700" : "#555555",
+                    "width": "150px",
+                    "min-height": "110px",
+                }
+            },
+        },
+        // Bottom-left vertex: ANGRY
+        21: {
+            title: "ANGRY 😡",
+            display() {
+                let active = player.emo && player.emo.stance === 2 ? "\n[ACTIVE]" : ""
+                return `▲ Boosts Points by <b>${format(this.effect())}x</b>\n▼ Cuts Lines of Code by <b>/10</b>${active}`
+            },
+            effect() {
+                if (!player.emo) return new Decimal(1)
+                let exp = hasUpgrade("emo", 13) ? 2.0 : 1.5
+                return player.emo.points.plus(1).pow(exp)
+            },
+            canClick() { return player.emo && player.emo.unlocked },
+            onClick() { player.emo.stance = (player.emo.stance === 2) ? 0 : 2 },
+            style() {
+                return {
+                    "background-color": (player.emo && player.emo.stance === 2) ? "#ff4444" : "#555555",
+                    "width": "150px",
+                    "min-height": "110px",
+                }
+            },
+        },
+        // Bottom-right vertex: SAD
+        22: {
+            title: "SAD 😢",
+            display() {
+                let active = player.emo && player.emo.stance === 3 ? "\n[ACTIVE]" : ""
+                return `▲ Boosts Lines of Code by <b>${format(this.effect())}x</b>\n▼ Cuts Fun Points by <b>/10</b>${active}`
+            },
+            effect() {
+                if (!player.emo) return new Decimal(1)
+                let exp = hasUpgrade("emo", 13) ? 2.5 : 1.75
+                return player.emo.points.plus(1).log10().plus(1).pow(exp)
+            },
+            canClick() { return player.emo && player.emo.unlocked },
+            onClick() { player.emo.stance = (player.emo.stance === 3) ? 0 : 3 },
+            style() {
+                return {
+                    "background-color": (player.emo && player.emo.stance === 3) ? "#4499ff" : "#555555",
+                    "width": "150px",
+                    "min-height": "110px",
+                }
+            },
+        },
+    },
+    upgrades: {
+        11: {
+            title: "Mood Swing",
+            description: "Double Emotional Energy gain.",
+            cost: new Decimal(5),
+        },
+        12: {
+            title: "Emotional Overflow",
+            description: "Fun Points boost Emotional Energy gain.",
+            cost: new Decimal(25),
+            effect() {
+                if (!player.jocus) return new Decimal(1)
+                return player.jocus.points.plus(1).log10().plus(1)
+            },
+            effectDisplay() { return format(upgradeEffect(this.layer, this.id)) + "x" },
+        },
+        13: {
+            title: "ECSTATIC / FURIOUS / MISERABLE",
+            description: "Tier-2 Emotions! Strengthen all 3 Mood Triangle boosts.",
+            cost: new Decimal(150),
+        },
+        14: {
+            title: "Emotional Mastery",
+            description: "Remove the /10 downside from all Mood Triangle stances.",
+            cost: new Decimal(1000),
+        },
+    },
+    tabFormat: [
+        ["display-text", () => `<h2>The Mood Triangle</h2>`],
+        "blank",
+        ["infobox", "triangle"],
+        "blank",
+        "main-display",
+        "prestige-button",
+        "blank",
+        ["display-text", () => {
+            let names = ["Neutral 😐", "HAPPY 😊", "ANGRY 😡", "SAD 😢"]
+            let current = player.emo ? names[player.emo.stance] : "Neutral 😐"
+            return `Current Emotion: <b>${current}</b><br><span style="font-size:12px; color:#aaa;">HAPPY ➔ beats ➔ ANGRY ➔ beats ➔ SAD ➔ beats ➔ HAPPY</span>`
+        }],
+        "blank",
+        // Triangle layout: Row 1 has HAPPY centered on top; Row 2 has ANGRY & SAD on the bottom corners
+        ["row", [["clickable", 11]]],
+        ["display-text", () => `<div style="font-family: monospace; line-height: 1.1; color: #ff66cc;">/ &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; \\<br>▼ &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; ▲</div>`],
+        ["row", [["clickable", 21], ["display-text", () => `<span style="padding: 0 12px; color: #ff66cc;">➔</span>`], ["clickable", 22]]],
+        "blank",
+        "upgrades",
+    ],
+})
+
 // --------------NON-RESSETABLE------------------------------------------------
 addLayer("h", {
     startData() { return {
@@ -1566,6 +1726,21 @@ addLayer("jocus", {
         return inChallenge("hept", 11) || hasChallenge("hept", 11) 
     },
     update(diff) {
+		if (player.emo && player.emo.stance === 1) gain = gain.times(clickableEffect("emo", 11))
+if (player.emo && player.emo.stance === 3 && !hasUpgrade("emo", 14)) gain = gain.div(10)
+
+			        if (hasUpgrade("jocus", 15)) {
+            const preJocusLayers = ["s", "p", "b", "s", "l3a", "l3b"] // replace with your exact pre-row-5 layer IDs
+            for (const id of preJocusLayers) {
+                if (player[id] && tmp[id] && tmp[id].canReset) {
+                    let resetGain = getResetGain(id)
+                    if (resetGain.gt(0)) {
+                        player[id].points = player[id].points.add(resetGain.times(diff))
+                    }
+                }
+            }
+        }
+
         if (!player.jocus || !player.hept) return
         if (inChallenge("hept", 11) || hasChallenge("hept", 11)) {
             if (!player.jocus.unlocked) player.jocus.unlocked = true
@@ -1627,7 +1802,12 @@ addLayer("jocus", {
                 if (!player.jocus) return new Decimal(1)
                 return player.jocus.points.plus(1).pow(2)
             },
-            effectDisplay() { return format(upgradeEffect(this.layer, this.id)) + "x" },
+			            effectDisplay() { return format(upgradeEffect(this.layer, this.id)) + "x" },
+		},
+		15: {
+			title: "Annihilation",
+			description: "Automate every single gain before this very row.",
+			cost: new Decimal(1000),
         },
     },
     tabFormat: [
@@ -1640,6 +1820,7 @@ addLayer("jocus", {
         "blank",
         "upgrades",
     ],
+
 })
 //------------------------------SUB-CURRENCY--------------------------------
 
