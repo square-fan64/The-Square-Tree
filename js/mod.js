@@ -53,9 +53,12 @@ let winText = `Congratulations! You have reached the end and beaten this current
 // (The ones here are examples, all official functions are already taken care of)
 var doNotCallTheseFunctionsEveryTick = ["blowUpEverything"]
 
-function getStartPoints(){
-    return new Decimal(modInfo.initialStartPoints)
+function getStartPoints() {
+    let start = new Decimal(modInfo.initialStartPoints)
+    if (hasUpgrade("space", 23)) start = start.max(1e10)
+    return start
 }
+
 
 // Determines if it should show points/sec
 function canGenPoints(){
@@ -80,6 +83,18 @@ function getPointGen() {
 	if (hasUpgrade('jocus', 14)) gain = gain.times(upgradeEffect("jocus", 14))
 	if (player.emo && player.emo.stance === 2) gain = gain.times(clickableEffect("emo", 21))
     if (player.emo && player.emo.stance === 1 && !hasUpgrade("emo", 14)) gain = gain.div(10)
+	// --- ROOT LAYER EFFECTS ---
+if (hasUpgrade("root", 11)) gain = gain.times(upgradeEffect("root", 11))
+
+// --- SPACE LAYER EFFECTS ---
+if (hasUpgrade("space", 11)) gain = gain.times(upgradeEffect("space", 11))
+if (hasUpgrade("space", 12)) gain = gain.times(upgradeEffect("space", 12))
+if (hasUpgrade("space", 42)) gain = gain.times(upgradeEffect("space", 42))
+if (hasChallenge("space", 11)) gain = gain.times(1000)
+
+// --- SPACE CHALLENGE 1 NERF ---
+if (inChallenge("space", 11)) gain = gain.pow(0.5)
+
 	if (hasUpgrade('jocus', 12)) gain = gain.pow(1.33333333333333333333333333333333333)
     if (inChallenge("sq", 11)) gain = gain.pow(0.75)
 	if (inChallenge("hept", 11)) gain = gain.pow(0.75)
@@ -141,4 +156,23 @@ document.addEventListener("keydown", function(e) {
     if (typeof player !== "undefined" && player && (e.key === "~" || e.code === "Backquote")) {
         player.devMode = !player.devMode
     }
+	function update(diff) {
+    // Hard cap at 1.79e308 until Space is broken
+    if (player.space && !player.space.broken && player.points.gte("1.79e308")) {
+        player.points = new Decimal("1.79e308")
+    }
+
+    // Auto-Root (unlocked by Space Challenge 1)
+    if (player.space && player.space.autoRoot) {
+        for (let id of) buyUpgrade("root", id)
+        for (let id of) buyBuyable("root", id)
+    }
+
+    // Auto-Jocus (unlocked by Space Challenge 2)
+    if (player.space && player.space.autoJocus) {
+        for (let id of) buyUpgrade("jocus", id)
+        for (let id of) buyUpgrade("emo", id)
+    }
+}
+
 })
