@@ -1242,7 +1242,7 @@ addLayer("space", {
     gainMult() {
         let mult = new Decimal(1)
         if (hasUpgrade("space", 43)) mult = mult.times(upgradeEffect("space", 43))
-        if (hasBuyable("space", 11)) mult = mult.times(buyableEffect("space", 11))
+if (getBuyableAmount("space", 11).gt(0)) mult = mult.times(buyableEffect("space", 11))
         return mult
     },
     gainExp() {
@@ -1296,37 +1296,38 @@ layerShown() { return (player.space && player.space.unlocked) || player.points.g
 			}
 		}
 
-		// Clickable 21 (SC1 Reward): Auto-Root
-		if (hasChallenge("space", 11) && player.space.autoRoot && player.root) {
-			for (let id of) {
-				if (!hasUpgrade("root", id) && canAffordUpgrade("root", id)) {
-					buyUpg("root", id)
-				}
-			}
-			for (let id of) {
-				if (tmp.root.buyables[id].canAfford && getBuyableAmount("root", id).lt(layers.root.buyables[id].purchaseLimit)) {
-					layers.root.buyables[id].buy()
-				}
-			}
-		}
+// Clickable 21 (SC1 Reward): Auto-Root
+if (hasChallenge("space", 11) && player.space.autoRoot && player.root) {
+    for (let id of) {
+        if (!hasUpgrade("root", id) && canAffordUpgrade("root", id)) {
+            buyUpg("root", id)
+        }
+    }
+    for (let id of) {
+        if (tmp.root.buyables[id].canAfford && getBuyableAmount("root", id).lt(layers.root.buyables[id].purchaseLimit)) {
+            layers.root.buyables[id].buy()
+        }
+    }
+}
 
-		// Clickable 22 (SC2 Reward): Auto-Jocus
-		if (hasChallenge("space", 12) && player.space.autoJocus) {
-			if (player.jocus) {
-				for (let id of) {
-					if (!hasUpgrade("jocus", id) && canAffordUpgrade("jocus", id)) {
-						buyUpg("jocus", id)
-					}
-				}
-			}
-			if (player.emo) {
-				for (let id of) {
-					if (!hasUpgrade("emo", id) && canAffordUpgrade("emo", id)) {
-						buyUpg("emo", id)
-					}
-				}
-			}
-		}
+// Clickable 22 (SC2 Reward): Auto-Jocus
+if (hasChallenge("space", 12) && player.space.autoJocus) {
+    if (player.jocus) {
+        for (let id of) {
+            if (!hasUpgrade("jocus", id) && canAffordUpgrade("jocus", id)) {
+                buyUpg("jocus", id)
+            }
+        }
+    }
+    if (player.emo) {
+        for (let id of) {
+            if (!hasUpgrade("emo", id) && canAffordUpgrade("emo", id)) {
+                buyUpg("emo", id)
+            }
+        }
+    }
+}
+
 	},
 
 
