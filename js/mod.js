@@ -67,39 +67,45 @@ function canGenPoints(){
 
 // Calculate points/sec!
 function getPointGen() {
-	if(!canGenPoints())
+	if (!canGenPoints())
 		return new Decimal(0)
 
 	let gain = new Decimal(0)
+
+	// --- BASE & EARLY LAYER UPGRADES ---
 	if (hasUpgrade('s', 11)) gain = gain.add(1)
-    if (hasUpgrade('sq', 11)) gain = gain.add(1)
+	if (hasUpgrade('sq', 11)) gain = gain.add(1)
 	if (hasUpgrade('s', 12)) gain = gain.times(upgradeEffect('s', 12))
 	if (hasUpgrade('s', 13)) gain = gain.times(1.5)
 	if (hasUpgrade('s', 15)) gain = gain.times(upgradeEffect('s', 15))
 	if (hasUpgrade('s', 16)) gain = gain.times(3)
 	if (hasUpgrade('p', 11)) gain = gain.times(2)
 	if (hasUpgrade('p', 12)) gain = gain.times(upgradeEffect('p', 12))
-    if (hasChallenge("sq", 11)) gain = gain.times(challengeEffect("sq", 11))
-	if (hasUpgrade('jocus', 14)) gain = gain.times(upgradeEffect("jocus", 14))
-	if (player.emo && player.emo.stance === 2) gain = gain.times(clickableEffect("emo", 21))
-    if (player.emo && player.emo.stance === 1 && !hasUpgrade("emo", 14)) gain = gain.div(10)
+	if (hasChallenge('sq', 11)) gain = gain.times(challengeEffect('sq', 11))
+	if (hasUpgrade('jocus', 14)) gain = gain.times(upgradeEffect('jocus', 14))
+
+	// --- EMO LAYER EFFECTS ---
+	if (player.emo && player.emo.stance === 2) gain = gain.times(clickableEffect('emo', 21))
+	if (player.emo && player.emo.stance === 1 && !hasUpgrade('emo', 14)) gain = gain.div(10)
+
 	// --- ROOT LAYER EFFECTS ---
-if (hasUpgrade("root", 11)) gain = gain.times(upgradeEffect("root", 11))
+	if (hasUpgrade('root', 11)) gain = gain.times(upgradeEffect('root', 11))
 
-// --- SPACE LAYER EFFECTS ---
-if (hasUpgrade("space", 11)) gain = gain.times(upgradeEffect("space", 11))
-if (hasUpgrade("space", 12)) gain = gain.times(upgradeEffect("space", 12))
-if (hasUpgrade("space", 42)) gain = gain.times(upgradeEffect("space", 42))
-if (hasChallenge("space", 11)) gain = gain.times(1000)
+	// --- SPACE LAYER EFFECTS ---
+	if (hasUpgrade('space', 11)) gain = gain.times(upgradeEffect('space', 11))
+	if (hasUpgrade('space', 12)) gain = gain.times(upgradeEffect('space', 12))
+	if (hasUpgrade('space', 42)) gain = gain.times(upgradeEffect('space', 42))
+	if (hasChallenge('space', 11)) gain = gain.times(1000)
 
-// --- SPACE CHALLENGE 1 NERF ---
-if (inChallenge("space", 11)) gain = gain.pow(0.5)
+	// --- EXPONENTS & CHALLENGE NERFS ---
+	if (inChallenge('space', 11)) gain = gain.pow(0.5)
+	if (hasUpgrade('jocus', 12)) gain = gain.pow(new Decimal(4).div(3))
+	if (inChallenge('sq', 11)) gain = gain.pow(0.75)
+	if (inChallenge('hept', 11)) gain = gain.pow(0.75)
 
-	if (hasUpgrade('jocus', 12)) gain = gain.pow(1.33333333333333333333333333333333333)
-    if (inChallenge("sq", 11)) gain = gain.pow(0.75)
-	if (inChallenge("hept", 11)) gain = gain.pow(0.75)
 	return gain
 }
+
 
 // You can add non-layer related variables that should to into "player" and be saved here, along with default values
 // Update addedPlayerData() around line 77:
