@@ -1327,6 +1327,7 @@ if (hasChallenge("space", 12) && player.space.autoJocus) {
     }
 }
 
+
 	},
 
 
