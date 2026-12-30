@@ -1004,6 +1004,8 @@ addLayer("root", {
     gainMult() {
         let mult = new Decimal(1)
         if (hasUpgrade("root", 13)) mult = mult.times(upgradeEffect("root", 13))
+		if (hasUpgrade("space", 22)) mult = mult.times(upgradeEffect("space", 22))
+        if (hasChallenge("space", 12)) mult = mult.times(10)
         return mult
     },
     gainExp() {
@@ -1267,9 +1269,13 @@ addLayer("space", {
     prestigeNotify() {
         return canReset("space")
     },
-    onPrestige(gain) {
-        player.space.spaceifies = player.space.spaceifies.plus(1)
-    },
+ onPrestige(gain) {
+    player.space.spaceifies = player.space.spaceifies.plus(1)
+    if (hasUpgrade("space", 23)) {
+        player.points = player.points.max("1e10")
+        if (player.hept) player.hept.points = player.hept.points.max(100)
+    }
+},
 layerShown() { return (player.space && player.space.unlocked) || player.points.gte("1e300") },
     update(diff) {
         // Upgrade 32: Passive Spaceifies (1 every 5 seconds)
@@ -1281,7 +1287,48 @@ layerShown() { return (player.space && player.space.unlocked) || player.points.g
                 player.space.autoTimer %= 5
             }
         }
+
+        // Upgrade 41: Kernel Autopilot (100% of Root Access gain per second)
+        if (hasUpgrade("space", 41) && player.root && tmp.root && tmp.root.canReset) {
+            let rootGain = getResetGain("root")
+            if (rootGain.gt(0)) {
+                player.root.points = player.root.points.add(rootGain.times(diff))
+            }
+        }
+
+        // Clickable 21 (SC1 Reward): Auto-Root
+        if (hasChallenge("space", 11) && player.space.autoRoot && player.root) {
+            for (let id of) {
+                if (!hasUpgrade("root", id) && canAffordUpgrade("root", id)) {
+                    buyUpg("root", id)
+                }
+            }
+            for (let id of) {
+                if (tmp.root.buyables[id].canAfford && getBuyableAmount("root", id).lt(layers.root.buyables[id].purchaseLimit)) {
+                    layers.root.buyables[id].buy()
+                }
+            }
+        }
+
+        // Clickable 22 (SC2 Reward): Auto-Jocus
+        if (hasChallenge("space", 12) && player.space.autoJocus) {
+            if (player.jocus) {
+                for (let id of) {
+                    if (!hasUpgrade("jocus", id) && canAffordUpgrade("jocus", id)) {
+                        buyUpg("jocus", id)
+                    }
+                }
+            }
+            if (player.emo) {
+                for (let id of) {
+                    if (!hasUpgrade("emo", id) && canAffordUpgrade("emo", id)) {
+                        buyUpg("emo", id)
+                    }
+                }
+            }
+        }
     },
+
 
     // AD-style 4x3 Infinity Upgrade Grid (Unlocks downward by column)
     upgrades: {
