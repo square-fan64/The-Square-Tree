@@ -1431,9 +1431,10 @@ if (hasChallenge("space", 12) && player.space.autoJocus) {
     buyables: {
         11: {
             title: "2x Space Points",
-            cost(x) {
-                return new Decimal(10).pow(x.plus(1))
-            },
+ cost(x) {
+    x = x || getBuyableAmount(this.layer, this.id)
+    return new Decimal(10).pow(x.plus(1))
+},
             display() {
                 return `Double Space Point gain from all sources.<br>
                 Current: ${format(buyableEffect(this.layer, this.id))}x<br>
