@@ -187,17 +187,17 @@ function update(diff) {
         player.points = new Decimal("1.79e308")
     }
 
-	// Auto-Root (unlocked by Space Challenge 1)
-	if (player.space && player.space.autoRoot) {
-		for (let id of) buyUpgrade("root", id)
-		for (let id of) buyBuyable("root", id)
-	}
+    // Auto-Root (unlocked by Space Challenge 1)
+    if (player.space && player.space.autoRoot) {
+        for (let id in layers.root.upgrades) buyUpgrade("root", id)
+        for (let id in layers.root.buyables) buyBuyable("root", id)
+    }
 
-	// Auto-Jocus (unlocked by Space Challenge 2)
-	if (player.space && player.space.autoJocus) {
-		for (let id of) buyUpgrade("jocus", id)
-		for (let id of) buyUpgrade("emo", id)
-	}
+    // Auto-Jocus (unlocked by Space Challenge 2)
+    if (player.space && player.space.autoJocus) {
+        for (let id in layers.jocus.upgrades) buyUpgrade("jocus", id)
+        for (let id in layers.emo.upgrades) buyUpgrade("emo", id)
+    }
 }
 
 
